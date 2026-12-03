@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wispr Marketplace | Find Your Buyer Before You List</title>
-  <meta name="description" content="Explore selling your home privately. A licensed Wispr advisor introduces your property to buyers' advisors before it is ever listed, with no commitment to list." />
+  <meta name="description" content="Agents on the Wispr network are already working with buyers. Share your address and we'll look for one for your home. No listing, no open houses, and nobody bothers you until there's a buyer." />
   <link rel="icon" type="image/png" href="images/Fav Icon.png" />
   <link rel="apple-touch-icon" href="images/Fav Icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,13 +27,12 @@
       <ul class="mk-nav__links">
         <li><a href="#how-it-works">How it works</a></li>
         <li><a href="#homeowners">Homeowners</a></li>
-        <li><a href="#buyers">Buyers</a></li>
         <li><a href="#faq">FAQ</a></li>
       </ul>
 
       <div class="mk-nav__actions">
         <a href="tel:+16197776432" class="mk-nav__phone">(619) 777-6432</a>
-        <a href="#get-matched" class="mk-btn mk-btn--navy mk-btn--sm">Request a consultation</a>
+        <a href="#get-matched" class="mk-btn mk-btn--navy mk-btn--sm">Find me a buyer</a>
       </div>
     </nav>
   </header>
@@ -50,9 +49,9 @@
           <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
           <h1 class="mk-hero__title">Find your buyer before your home hits the market.</h1>
           <p class="mk-hero__lede">
-            Explore a sale quietly. We look for buyers on the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network who want a home
-            like yours, then bring in your own agent to represent you. No public listing and
-            no open houses.
+            Agents on the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network are already working with buyers. Tell us
+            about your home and we'll look for one who wants it. No listing, no open houses,
+            and nobody bothers you until there's a buyer.
           </p>
           <dl class="mk-hero__stats">
             <div><dt>Advisors on the network</dt><dd data-count="650" data-suffix="+">650+</dd></div>
@@ -63,7 +62,7 @@
 
       <div class="mk-hero__panel" id="get-matched">
         <h2 class="mk-form__title">See who's looking for a home like yours</h2>
-        <p class="mk-form__sub">Tell us about you and your property. A member of the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team will contact you personally.</p>
+        <p class="mk-form__sub">Share your address and we'll look for a buyer who's already searching. No calls and no showings: you only hear from us when there's a buyer.</p>
 
         <form class="mk-form" data-lead-form action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace consumer lead" />
@@ -71,6 +70,7 @@
           <input type="hidden" name="_captcha" value="false" />
           <input type="hidden" name="_cc" value="tom@wisprnetwork.com" />
           <input type="hidden" name="source" value="Wispr Marketplace consumer landing page" />
+          <input type="hidden" name="interest" value="Selling" />
           <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="mk-progress" aria-live="polite">
@@ -79,15 +79,6 @@
           </div>
 
           <div class="mk-step" data-step="1">
-            <fieldset class="mk-intent">
-              <legend>I'm interested in</legend>
-              <div class="mk-intent__options">
-                <label class="mk-intent__option"><input type="radio" name="interest" value="Selling" checked /><span>Selling</span></label>
-                <label class="mk-intent__option"><input type="radio" name="interest" value="Buying" /><span>Buying</span></label>
-                <label class="mk-intent__option"><input type="radio" name="interest" value="Buying and selling" /><span>Both</span></label>
-              </div>
-            </fieldset>
-
             <div class="mk-fields">
               <div class="mk-field">
                 <label for="mk-first-name">First name</label>
@@ -154,46 +145,41 @@
           </div>
 
           <div class="mk-step" data-step="3" hidden>
-            <fieldset class="mk-intent mk-intent--two">
-              <legend>Do you already work with a real estate agent?</legend>
-              <div class="mk-intent__options">
-                <label class="mk-intent__option"><input type="radio" name="has_agent" value="Yes" required data-agent-toggle /><span>Yes</span></label>
-                <label class="mk-intent__option"><input type="radio" name="has_agent" value="No" data-agent-toggle /><span>No</span></label>
+            <div class="mk-step__intro">
+              <p class="mk-step__title">Want us to alert your agent when we find you a buyer?</p>
+              <p>If you already work with an agent, tell us who they are. They only get involved once there's a buyer. No agent? Leave this blank and a licensed <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor can help when the time comes.</p>
+            </div>
+            <div class="mk-fields">
+              <div class="mk-field">
+                <label for="mk-agent-name">Agent's name</label>
+                <input type="text" id="mk-agent-name" name="agent_name" autocomplete="off" />
               </div>
-            </fieldset>
-
-            <div class="mk-agent" data-agent-fields hidden>
-              <p class="mk-agent__note">Great. Keep working with them. When there is buyer interest, we will invite your agent to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> so they can represent you.</p>
-              <div class="mk-fields">
-                <div class="mk-field mk-field--full">
-                  <label for="mk-agent-name">Agent's name</label>
-                  <input type="text" id="mk-agent-name" name="agent_name" required disabled />
-                </div>
-                <div class="mk-field">
-                  <label for="mk-agent-phone">Agent's phone <span class="mk-optional">(optional)</span></label>
-                  <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone disabled />
-                </div>
-                <div class="mk-field">
-                  <label for="mk-agent-email">Agent's email <span class="mk-optional">(optional)</span></label>
-                  <input type="email" id="mk-agent-email" name="agent_email" disabled />
-                </div>
-                <div class="mk-field mk-field--full">
-                  <label for="mk-agent-brokerage">Brokerage <span class="mk-optional">(optional)</span></label>
-                  <input type="text" id="mk-agent-brokerage" name="agent_brokerage" disabled />
-                </div>
+              <div class="mk-field">
+                <label for="mk-agent-city">City they work in</label>
+                <input type="text" id="mk-agent-city" name="agent_city" autocomplete="off" />
+              </div>
+              <div class="mk-field mk-field--full">
+                <label for="mk-agent-brokerage">Brokerage</label>
+                <input type="text" id="mk-agent-brokerage" name="agent_brokerage" autocomplete="off" />
+              </div>
+              <div class="mk-field">
+                <label for="mk-agent-email">Agent's email</label>
+                <input type="email" id="mk-agent-email" name="agent_email" autocomplete="off" />
+              </div>
+              <div class="mk-field">
+                <label for="mk-agent-phone">Agent's phone</label>
+                <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone />
               </div>
             </div>
 
-            <p class="mk-agent__note" data-no-agent hidden>No problem. We will introduce you to a licensed <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor who knows your market.</p>
-
             <label class="mk-consent">
               <input type="checkbox" id="mk-consent" name="contact_consent" value="Yes" required />
-              <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor and the agent I named may contact me by phone, text and email about my real estate interests. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
+              <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about a buyer for my home. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
 
             <div class="mk-step__actions">
               <button type="button" class="mk-step__back" data-step-back>Back</button>
-              <button type="submit" class="mk-btn mk-btn--gold">Request private consultation</button>
+              <button type="submit" class="mk-btn mk-btn--gold">Find me a buyer</button>
             </div>
           </div>
 
@@ -226,26 +212,29 @@
     <section class="mk-section mk-process" id="how-it-works">
       <div class="mk-wrap">
         <div class="mk-section__head">
-          <h2 class="mk-h2">How it works</h2>
-          <p>Nothing about your home goes public along the way.</p>
+          <div>
+            <p class="mk-kicker">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</p>
+            <h2 class="mk-h2">A private network where agents bring buyers to you.</h2>
+          </div>
+          <p><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> is a network of licensed real estate agents who use it to find homes for the buyers they already work with. An agent can only bring you a buyer if they know you'd consider selling. Tell us about your home and agents on the network will know, without a listing, photos or showings.</p>
         </div>
 
         <ol class="mk-route">
           <li class="mk-route__stop">
             <h3>Tell us about your home</h3>
-            <p>Share your contact details, the property address and, if you have one, your agent.</p>
+            <p>Your contact details, the address and, if you want, the agent you work with.</p>
           </li>
           <li class="mk-route__stop">
-            <h3>We look for buyers</h3>
-            <p>The <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team checks the network for advisors whose buyers want a home like yours.</p>
+            <h3>Agents look for a buyer</h3>
+            <p>Agents on the network check your home against the buyers they're working with. Nobody contacts you yet.</p>
           </li>
           <li class="mk-route__stop">
-            <h3>Your agent joins in</h3>
-            <p>When there is interest, we invite your agent to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> to represent you. No agent? We introduce a licensed one in your area.</p>
+            <h3>A buyer is found</h3>
+            <p>We let you know and alert your agent so they can represent you. No agent? A licensed <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor in your area can.</p>
           </li>
           <li class="mk-route__stop">
             <h3>You decide</h3>
-            <p>You and your agent review the interest and decide if and when to move forward.</p>
+            <p>You and your agent look at the offer and decide whether to move forward.</p>
           </li>
         </ol>
       </div>
@@ -259,31 +248,13 @@
       <div class="mk-feature__body">
         <p class="mk-kicker">For homeowners</p>
         <h2 class="mk-h2">Test the market without putting your home on it.</h2>
-        <p>Find out how buyers respond to your home before it is photographed, priced and posted for everyone to see. It is shared only with advisors whose buyers are a fit, and only with your approval.</p>
+        <p>Find out how buyers respond to your home before it is photographed, priced and posted for everyone to see. It is shared only inside the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network, with agents who have buyers.</p>
         <ul class="mk-list">
           <li>Hear from real buyers before you set a price</li>
           <li>Reach buyers who are already working with an advisor</li>
           <li>No public days-on-market count or price-change history</li>
         </ul>
-        <a href="#get-matched" class="mk-link" data-interest="Selling">Start as a homeowner</a>
-      </div>
-    </section>
-
-    <!-- ── BUYERS ─────────────────────────────────────────── -->
-    <section class="mk-feature mk-feature--reverse" id="buyers">
-      <div class="mk-feature__media">
-        <img src="images/marketplace-buyers.jpg" alt="Modern brick home with warm lights at dusk" loading="lazy" width="1200" height="800" />
-      </div>
-      <div class="mk-feature__body">
-        <p class="mk-kicker">For buyers</p>
-        <h2 class="mk-h2">Looking to buy? Hear about homes before they are listed.</h2>
-        <p>The buyers on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> are what make private sales possible. Share what you are looking for, and your advisor will bring you homes from owners who are quietly exploring a sale.</p>
-        <ul class="mk-list">
-          <li>Early access to homes that match your criteria</li>
-          <li>Fewer competing offers and less pressure to overbid</li>
-          <li>A licensed advisor representing your interests throughout</li>
-        </ul>
-        <a href="#get-matched" class="mk-link" data-interest="Buying">Start as a buyer</a>
+        <a href="#get-matched" class="mk-link">Find me a buyer</a>
       </div>
     </section>
 
@@ -294,10 +265,10 @@
           <h2 class="mk-h2">Questions homeowners ask</h2>
           <p>What homeowners ask before they get in touch.</p>
           <div class="mk-faq__card">
-            <p class="mk-faq__card-kicker">Prefer to talk it through?</p>
-            <h3>Speak with the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team</h3>
-            <p>We will answer your questions and explain how a private sale could work for your home.</p>
-            <a href="#get-matched" class="mk-btn mk-btn--gold mk-btn--block">Request a consultation</a>
+            <p class="mk-faq__card-kicker">Have a question first?</p>
+            <h3>Ask the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team</h3>
+            <p>Call or email us anytime. We're happy to explain how it works before you share anything.</p>
+            <a href="#get-matched" class="mk-btn mk-btn--gold mk-btn--block">Find me a buyer</a>
             <ul class="mk-faq__contact">
               <li><a href="tel:+16197776432"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0122 16.92z"/></svg>(619) 777-6432</a></li>
               <li><a href="mailto:sales@wisprnetwork.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>sales@wisprnetwork.com</a></li>
@@ -315,11 +286,11 @@
           </details>
           <details>
             <summary>Will my home appear on Zillow or other listing sites?</summary>
-            <p>Not through the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace. Your home is shared only with advisors on the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network, and only with your approval.</p>
+            <p>No. Your home is shared only inside the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network of licensed agents. It does not appear on public listing sites.</p>
           </details>
           <details>
-            <summary>Who will contact me after I submit the form?</summary>
-            <p>A member of the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team will reach out to learn about your home, your goals and your timeline. If you named an agent, we will coordinate with them when there is buyer interest.</p>
+            <summary>Will someone call me after I fill out the form?</summary>
+            <p>No. Nobody contacts you just because you shared your address. You hear from us when there is a buyer interested in a home like yours. Then your agent, or a licensed <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor if you don't have one, takes it from there.</p>
           </details>
           <details>
             <summary>Which areas does <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> cover?</summary>
@@ -339,10 +310,10 @@
       <div class="mk-wrap mk-closing__inner">
         <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
         <h2 class="mk-h2">Find out who's looking for a home like yours.</h2>
-        <p>It starts with a short, private conversation with the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team.</p>
+        <p>Share your address. We'll look for a buyer who's already searching, and you'll only hear from us when there is one.</p>
         <div class="mk-closing__actions">
-          <a href="#get-matched" class="mk-btn mk-btn--gold">Request a consultation</a>
-          <a href="tel:+16197776432" class="mk-closing__phone">or call (619) 777-6432</a>
+          <a href="#get-matched" class="mk-btn mk-btn--gold">Find me a buyer</a>
+          <a href="tel:+16197776432" class="mk-closing__phone">Questions? (619) 777-6432</a>
         </div>
       </div>
     </section>
@@ -359,7 +330,7 @@
         <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="15" stroke="var(--gold)" stroke-width="2"/><path d="M9 16.5l4.5 4.5 9-9" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
       <h3 id="modal-title">Request received</h3>
-      <p>Thank you for your interest in the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace. A member of our team will contact you to discuss your goals and introduce you to a local advisor.</p>
+      <p>Your home is now on the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network's radar. We'll look for a buyer who wants a home like yours and let you know when there is one.</p>
       <button class="btn btn--gold contact-modal__btn" data-modal-close>Done</button>
     </div>
   </div>
@@ -398,9 +369,8 @@
       <div class="footer__col">
         <h4 class="footer__col-title">Marketplace</h4>
         <nav class="footer__nav">
-          <a href="#get-matched">Request a Consultation</a>
+          <a href="#get-matched">Find Me a Buyer</a>
           <a href="#homeowners">For Homeowners</a>
-          <a href="#buyers">For Buyers</a>
           <a href="index.html">For Agents</a>
         </nav>
       </div>
@@ -444,7 +414,7 @@
     var steps = form.querySelectorAll('[data-step]');
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
-    var LABELS = ['Your contact details', 'Your property', 'Your agent'];
+    var LABELS = ['Your contact details', 'Your home', 'Your agent (optional)'];
     var TOTAL = steps.length;
     var current = 1;
 
@@ -479,19 +449,6 @@
       b.addEventListener('click', function () { show(current - 1); focusFirst(current); });
     });
 
-    /* Agent question: show the agent fields only for "Yes". Disabled fields
-       are neither validated nor sent. */
-    var agentBox = form.querySelector('[data-agent-fields]');
-    var noAgent = form.querySelector('[data-no-agent]');
-    function syncAgent() {
-      var choice = form.querySelector('input[name="has_agent"]:checked');
-      var yes = choice && choice.value === 'Yes';
-      agentBox.hidden = !yes;
-      noAgent.hidden = !(choice && choice.value === 'No');
-      agentBox.querySelectorAll('input').forEach(function (i) { i.disabled = !yes; });
-    }
-    form.querySelectorAll('[data-agent-toggle]').forEach(function (r) { r.addEventListener('change', syncAgent); });
-
     /* Enter before the last step continues instead of submitting (runs before script.js). */
     document.addEventListener('submit', function (e) {
       if (e.target === form && current < TOTAL) {
@@ -502,20 +459,9 @@
     }, true);
 
     /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
-
-    /* "Start as a homeowner / buyer" pre-select the interest. */
-    document.querySelectorAll('[data-interest]').forEach(function (link) {
-      link.addEventListener('click', function () {
-        var radio = form.querySelector('.mk-intent input[value="' + link.getAttribute('data-interest') + '"]');
-        if (radio) radio.checked = true;
-        show(1);
-        window.setTimeout(function () { document.getElementById('mk-first-name').focus({ preventScroll: true }); }, 500);
-      });
-    });
+    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); }, 0); });
 
     show(1);
-    syncAgent();
   }());
   </script>
 
