@@ -427,7 +427,10 @@
      LIGHTBOX — click screenshot to view full size
   ───────────────────────────────────────────────────────── */
   function formatPhone(value) {
-    var digits = value.replace(/\D/g, '').slice(0, 10);
+    var digits = value.replace(/\D/g, '');
+    // Drop a leading US country code (e.g. autofilled "+1 619 …").
+    if (digits.length > 10 && digits.charAt(0) === '1') digits = digits.slice(1);
+    digits = digits.slice(0, 10);
 
     if (digits.length <= 3) {
       return digits ? '(' + digits : '';
