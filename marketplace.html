@@ -449,6 +449,13 @@
       b.addEventListener('click', function () { show(current - 1); focusFirst(current); });
     });
 
+    /* ZIP: digits only, 12345 or 12345-6789. */
+    var zip = document.getElementById('mk-zip');
+    zip.addEventListener('input', function () {
+      var d = zip.value.replace(/\D/g, '').slice(0, 9);
+      zip.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+    });
+
     /* Enter before the last step continues instead of submitting (runs before script.js). */
     document.addEventListener('submit', function (e) {
       if (e.target === form && current < TOTAL) {

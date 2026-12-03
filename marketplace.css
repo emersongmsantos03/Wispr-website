@@ -286,16 +286,16 @@
 
 .mk-fields {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 14px 12px;
 }
-.mk-field { grid-column: span 3; }
-.mk-field--full { grid-column: span 6; }
-.mk-field--street { grid-column: span 4; }
-.mk-field--unit   { grid-column: span 2; }
-.mk-field--city   { grid-column: span 3; }
-.mk-field--state  { grid-column: span 1; }
-.mk-field--zip    { grid-column: span 2; }
+.mk-field { grid-column: span 6; }
+.mk-field--full   { grid-column: span 12; }
+.mk-field--street { grid-column: span 8; }
+.mk-field--unit   { grid-column: span 4; }
+.mk-field--city   { grid-column: span 5; }
+.mk-field--state  { grid-column: span 3; }
+.mk-field--zip    { grid-column: span 4; }
 .mk-optional { font-weight: 400; color: var(--muted); }
 
 .mk-field input,
@@ -400,6 +400,7 @@
   gap: 16px;
 }
 .mk-step__actions .mk-btn { flex: 1; }
+.mk-fields + .mk-step__actions { margin-top: 22px; }
 .mk-step__back {
   min-height: 48px;
   padding: 0 6px;
