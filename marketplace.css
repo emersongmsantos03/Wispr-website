@@ -297,6 +297,7 @@
 .mk-field--state  { grid-column: span 3; }
 .mk-field--zip    { grid-column: span 4; }
 .mk-optional { font-weight: 400; color: var(--muted); }
+.mk .mk-field__hint { margin-top: 6px; font-size: .82rem; line-height: 1.4; color: var(--muted); }
 
 .mk-field input,
 .mk-field select {
@@ -744,6 +745,8 @@
 .mk .mk-hero__copy .brand-pr,
 .mk .mk-closing .brand-pr,
 .mk .mk-faq__card .brand-pr { color: #c9b07a; }
+.mk .mk-btn .brand-wis { color: var(--white); }
+.mk .mk-btn .brand-pr  { color: #f1e4c4; }
 /* Keep the larger wordmark from stretching the line it sits in. */
 .mk .brand-wis,
 .mk .brand-pr { line-height: 1; }
