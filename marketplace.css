@@ -995,3 +995,114 @@
 @media (max-width: 400px) {
   .mk-nav .mk-btn--sm { padding: 9px 12px; font-size: .86rem; }
 }
+
+/* ============================================================
+   THANK-YOU PAGE (marketplace-thanks.html)
+   Same hero as the landing page: the confirmation on the photo
+   at left, and where the form was, a card linking to the homes
+   on wisprwithlara.com. Then three next steps.
+   ============================================================ */
+.mk-thanks__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+  font-size: .95rem;
+  font-weight: 600;
+  color: #d6c39a !important;
+}
+.mk-thanks__badge svg {
+  box-sizing: content-box;
+  padding: 6px;
+  border: 1.5px solid #c9b07a;
+  border-radius: 50%;
+  color: #c9b07a;
+}
+
+.mk-thanks__card {
+  grid-column: split / content-end;
+  grid-row: 1;
+  align-self: center;
+  position: relative;
+  z-index: 1;
+  margin: 32px 0;
+  overflow: hidden;
+  background: var(--white);
+  border-radius: 6px;
+  box-shadow: 0 40px 80px -30px rgba(0,8,24,.7), 0 2px 6px rgba(0,8,24,.15);
+}
+.mk-thanks__card-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+.mk-thanks__card-body { padding: clamp(24px, 2.2vw, 34px); }
+.mk-thanks__card-body .mk-kicker { margin-bottom: 8px; }
+.mk-thanks__card-title {
+  margin-bottom: 8px;
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2vw, 1.85rem);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--navy);
+}
+.mk main .mk-thanks__card-body > p:not(.mk-kicker) { margin-bottom: 24px; font-size: 1.02rem; }
+.mk-thanks__card .mk-btn { gap: 10px; }
+
+@media (max-width: 1024px) {
+  .mk-thanks__card {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 32px 0 8px;
+    box-shadow: 0 2px 6px rgba(0,8,24,.1), 0 20px 40px -24px rgba(0,8,24,.35);
+    border: 1px solid var(--line);
+  }
+}
+
+.mk-next__title { margin-bottom: clamp(32px, 4vw, 48px); text-align: center; }
+.mk-next__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(20px, 3vw, 36px);
+  list-style: none;
+  counter-reset: next;
+}
+.mk-next__list li {
+  counter-increment: next;
+  padding: 32px 28px;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold-deep);
+  background: var(--white);
+}
+.mk-next__list li::before {
+  content: counter(next, decimal-leading-zero);
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold-deep);
+}
+.mk-next__list h3 {
+  margin-bottom: 10px;
+  font-family: var(--serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--navy);
+}
+.mk main .mk-next__list p { font-size: 1rem; line-height: 1.6; }
+.mk main .mk-next__contact { margin-top: 40px; text-align: center; }
+.mk-next__contact a { font-weight: 600; color: var(--navy); }
+.mk-next__contact a:hover { color: var(--gold-deep); }
+
+@media (max-width: 860px) {
+  .mk-next__list { grid-template-columns: 1fr; }
+  .mk-thanks { min-height: 0; }
+}
+
+@media (max-width: 860px) {
+  .mk-next__list { grid-template-columns: 1fr; }
+}

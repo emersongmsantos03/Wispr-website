@@ -496,6 +496,16 @@
     var modal = document.querySelector('[data-modal]');
     if (!form) return;
 
+    /* Coming back from the thank-you page with Back: make the button usable again. */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) return;
+      var btn = form.querySelector('button[type="submit"]');
+      if (btn) {
+        btn.disabled = false;
+        btn.classList.remove('is-loading');
+      }
+    });
+
     form.addEventListener('submit', function (e) {
       var submitButton = form.querySelector('button[type="submit"]');
       e.preventDefault();
@@ -508,6 +518,24 @@
       if (submitButton) {
         submitButton.disabled = true;
         submitButton.classList.add('is-loading');
+      }
+
+      /* Forms with data-thanks-url go to a thank-you page once the
+         hidden frame has received the submission (or after 4 seconds). */
+      var thanksUrl = form.getAttribute('data-thanks-url');
+      if (thanksUrl) {
+        var frame = document.querySelector('iframe[name="' + form.getAttribute('target') + '"]');
+        var done = false;
+        var goToThanks = function () {
+          if (done) return;
+          done = true;
+          window.location.href = thanksUrl;
+        };
+        if (frame) frame.addEventListener('load', goToThanks, { once: true });
+        window.setTimeout(goToThanks, 4000);
+        if (typeof window.wisprMarkLead === 'function') window.wisprMarkLead();
+        form.submit();
+        return;
       }
 
       openModal(modal);
