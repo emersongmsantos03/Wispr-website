@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wispr Marketplace | Sell Your Home Before You Have a Listing Agreement</title>
-  <meta name="description" content="Sell your home before you have a listing agreement. Agents on the Wispr network already have buyers. Start a rumr to let them know you're open to selling to the right buyer." />
+  <title>Wispr Marketplace | Start a rumr. Get an Offer Before You Sign a Listing Agreement</title>
+  <meta name="description" content="Start a rumr. Get an offer before you sign a listing agreement. Give us your address and the price you want, and agents on the Wispr network who are working with buyers do the rest." />
   <link rel="icon" type="image/png" href="images/Fav Icon.png" />
   <link rel="apple-touch-icon" href="images/Fav Icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -47,23 +47,18 @@
 
       <div class="mk-hero__copy">
           <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
-          <h1 class="mk-hero__title">Sell your home before you have a listing agreement.</h1>
+          <h1 class="mk-hero__title">Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>.<br /> Get an offer. <span class="mk-hero__title-sub">Before you sign a listing agreement.</span></h1>
           <p class="mk-hero__lede">
-            Agents on the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> network already have buyers. Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and your home
-            joins the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill, a private marketplace only agents with buyers can access. You set
-            the price, and your own agent hunts for buyers on the network before bringing you a
-            deal. Then you decide.
+            It's simple. Are you open to selling? Give us your address and the price you'd
+            like, and we do all the rest. Our network of agents is working with buyers looking
+            for a home like yours.
           </p>
-          <dl class="mk-hero__stats">
-            <div><dt>Advisors on the network</dt><dd data-count="650" data-suffix="+">650+</dd></div>
-            <div><dt>States with active advisors</dt><dd data-count="50">50</dd></div>
-            <div><dt>Property value shared</dt><dd data-count="7.4" data-prefix="$" data-suffix="B">$7.4B</dd></div>
-          </dl>
+          <p class="mk-hero__reach">Available in all 50 states</p>
       </div>
 
       <div class="mk-hero__panel" id="get-matched">
         <h2 class="mk-form__title">Start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span></h2>
-        <p class="mk-form__sub">Let agents with buyers know you're open to selling. No showings, no random agents and nothing to sign.</p>
+        <p class="mk-form__sub">Three pieces of information. No showings, no random agents, nothing to sign.</p>
 
         <form class="mk-form" data-lead-form action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace consumer lead" />
@@ -75,7 +70,7 @@
           <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="mk-progress" aria-live="polite">
-            <span class="mk-progress__label" data-step-label>Step 1 of 3 &middot; Your contact details</span>
+            <span class="mk-progress__label" data-step-label>Step 1 of 3 &middot; Your contact information</span>
             <span class="mk-progress__bar"><span data-step-bar></span></span>
           </div>
 
@@ -151,30 +146,54 @@
           </div>
 
           <div class="mk-step" data-step="3" hidden>
-            <div class="mk-step__intro">
-              <p class="mk-step__title">Bring your own agent</p>
-              <p>Tell us the agent you trust. We'll invite them to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> so they can hunt for buyers on the network for you. No random agents will contact you. No agent? Leave this blank: your home is simply a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>, and we'll introduce you to an agent once we've found you a buyer.</p>
+            <fieldset class="mk-choice">
+              <legend class="mk-choice__q">Do you already have a real estate agent?</legend>
+              <div class="mk-choice__opts">
+                <label class="mk-choice__opt">
+                  <input type="radio" name="has_agent" value="Yes" required data-agent-choice />
+                  <span>Yes, I do</span>
+                </label>
+                <label class="mk-choice__opt">
+                  <input type="radio" name="has_agent" value="No" data-agent-choice />
+                  <span>No, not yet</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <p class="mk-byoa" data-byoa><strong>Bring your own agent to the party.</strong> No random agents. Tell us one you trust and we'll alert them for you.</p>
+
+            <div class="mk-agent" data-agent-yes hidden>
+              <div class="mk-fields">
+                <div class="mk-field">
+                  <label for="mk-agent-name">Agent's name</label>
+                  <input type="text" id="mk-agent-name" name="agent_name" autocomplete="off" required disabled />
+                </div>
+                <div class="mk-field">
+                  <label for="mk-agent-phone">Agent's phone</label>
+                  <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" required disabled data-phone />
+                </div>
+                <div class="mk-field">
+                  <label for="mk-agent-email">Agent's email</label>
+                  <input type="email" id="mk-agent-email" name="agent_email" autocomplete="off" required disabled />
+                </div>
+                <div class="mk-field mk-field--opt">
+                  <label for="mk-agent-brokerage">Brokerage</label>
+                  <input type="text" id="mk-agent-brokerage" name="agent_brokerage" placeholder="Optional" autocomplete="off" disabled />
+                </div>
+                <div class="mk-field mk-field--opt">
+                  <label for="mk-agent-city">City</label>
+                  <input type="text" id="mk-agent-city" name="agent_city" placeholder="Optional" autocomplete="off" disabled />
+                </div>
+              </div>
             </div>
-            <div class="mk-fields">
-              <div class="mk-field">
-                <label for="mk-agent-name">Agent's name</label>
-                <input type="text" id="mk-agent-name" name="agent_name" autocomplete="off" />
-              </div>
-              <div class="mk-field">
-                <label for="mk-agent-city">City they work in</label>
-                <input type="text" id="mk-agent-city" name="agent_city" autocomplete="off" />
-              </div>
-              <div class="mk-field mk-field--full">
-                <label for="mk-agent-brokerage">Brokerage</label>
-                <input type="text" id="mk-agent-brokerage" name="agent_brokerage" autocomplete="off" />
-              </div>
-              <div class="mk-field">
-                <label for="mk-agent-email">Agent's email</label>
-                <input type="email" id="mk-agent-email" name="agent_email" autocomplete="off" />
-              </div>
-              <div class="mk-field">
-                <label for="mk-agent-phone">Agent's phone</label>
-                <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone />
+
+            <div class="mk-agent-none" data-agent-no hidden>
+              <div class="mk-trusted">
+                <span class="mk-trusted__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.3v6.2c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V5.3L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.3 2.3 4.6-4.7" fill="none" stroke="#e3d3ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                <div>
+                  <p class="mk-trusted__title">No agent? You'll get a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent.</p>
+                  <p class="mk-trusted__text">Once we've found you a buyer, we'll introduce you to one, and you decide whether to work with them.</p>
+                </div>
               </div>
             </div>
 
@@ -217,32 +236,50 @@
     <!-- ── HOW IT WORKS ───────────────────────────────────── -->
     <section class="mk-section mk-process" id="how-it-works">
       <div class="mk-wrap">
-        <div class="mk-section__head">
-          <div>
-            <p class="mk-kicker">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</p>
-            <h2 class="mk-h2">Agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> already have buyers for you.</h2>
-          </div>
-          <p><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> is a private network of licensed real estate agents who are already working with buyers. They can only bring you one if they know you'd consider selling. A <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> is how you tell them. It simply lets those agents know you're open to selling to the right buyer, and it places your home in the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill, a marketplace only agents with buyers can access. No listing, photos or showings.</p>
+
+        <div class="mk-what">
+          <h2 class="mk-h2 mk-what__title">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</h2>
+          <p class="mk-what__def">A network of agents who help buyers find properties <em>before</em> they reach Zillow.</p>
+          <p class="mk-what__lead"><strong>Agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> already have buyers for you.</strong> They can only bring you one if they know you'd consider selling.</p>
         </div>
 
-        <ol class="mk-route">
-          <li class="mk-route__stop">
-            <h3>Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span></h3>
-            <p>Your contact details, the address, your price and, if you want, the agent you trust.</p>
-          </li>
-          <li class="mk-route__stop">
-            <h3>Join the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill</h3>
-            <p>A private marketplace only agents with buyers can access. Only buyers close to your price are matched, and no random agents contact you.</p>
-          </li>
-          <li class="mk-route__stop">
-            <h3>Your agent finds the buyer</h3>
-            <p>We invite your agent to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>. They hunt for buyers on the network, then bring you the details. No agent? We introduce one once there's a buyer.</p>
-          </li>
-          <li class="mk-route__stop">
-            <h3>You decide</h3>
-            <p>Only then do you decide whether to move forward with an agreement, or not.</p>
-          </li>
-        </ol>
+        <div class="mk-what__card">
+          <h3>A <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> is how you tell them.</h3>
+          <ul>
+            <li>It simply lets those agents know you're open to selling to the right buyer.</li>
+            <li>It places your home in the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill, a marketplace only agents with buyers can access.</li>
+            <li>No listing, photos or showings.</li>
+          </ul>
+        </div>
+
+        <div class="mk-steps">
+          <div class="mk-steps__head">
+            <h3 class="mk-steps__title">3 simple steps</h3>
+            <p>Just give us three pieces of information and we'll do the rest.</p>
+          </div>
+          <ol class="mk-steps__list">
+            <li>
+              <span class="mk-steps__num" aria-hidden="true">01</span>
+              <h4>Your contact information</h4>
+              <p>So your agent can contact you after we find you a buyer.</p>
+            </li>
+            <li>
+              <span class="mk-steps__num" aria-hidden="true">02</span>
+              <h4>Your address and desired price</h4>
+              <p>Only buyers close to your price are matched.</p>
+            </li>
+            <li>
+              <span class="mk-steps__num" aria-hidden="true">03</span>
+              <h4>Your preferred agent</h4>
+              <p>If you have one. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a buyer.</p>
+            </li>
+          </ol>
+          <div class="mk-rest">
+            <p><strong>We do the rest.</strong> Your home joins the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill, agents look for a buyer close to your price, and you decide whether to move forward.</p>
+            <a href="#get-matched" class="mk-btn mk-btn--gold"><span>Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span></span></a>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -258,7 +295,7 @@
         <ul class="mk-list">
           <li>You set the price; only buyers close to it are matched</li>
           <li>No calls from agents you don't know</li>
-          <li>No agent? We introduce one once we've found you a buyer</li>
+          <li>No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent once we've found you a buyer</li>
         </ul>
         <a href="#get-matched" class="mk-link"><span>Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span></span></a>
       </div>
@@ -300,7 +337,7 @@
           </details>
           <details>
             <summary>What if I don't have an agent?</summary>
-            <p>No problem. Your home is simply a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>. We will introduce you to an agent after we have found you a buyer, and you decide whether you want to work with them or not.</p>
+            <p>No problem. Your home is simply a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>. Once we have found you a buyer, we will introduce you to a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent, and you decide whether you want to work with them or not.</p>
           </details>
           <details>
             <summary>Will my home appear on Zillow or other listing sites?</summary>
@@ -432,15 +469,17 @@
     var steps = form.querySelectorAll('[data-step]');
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
-    var LABELS = ['Your contact details', 'Your home', 'Your agent (optional)'];
+    var LABELS = ['Your contact information', 'Address and desired price', 'Your agent'];
     var TOTAL = steps.length;
     var current = 1;
+    var assure = document.querySelector('#get-matched .mk-assure');
 
     function show(n) {
       current = n;
       steps.forEach(function (el) { el.hidden = el.getAttribute('data-step') !== String(n); });
       label.textContent = 'Step ' + n + ' of ' + TOTAL + ' \u00b7 ' + LABELS[n - 1];
       bar.style.width = (n / TOTAL * 100) + '%';
+      if (assure) assure.hidden = n === TOTAL;
     }
 
     function stepValid(n) {
@@ -481,6 +520,26 @@
       price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
     });
 
+    /* "Do you have an agent?": Yes shows the agent fields (name, email and phone required); No skips them. */
+    var agentYes = form.querySelector('[data-agent-yes]');
+    var agentNo = form.querySelector('[data-agent-no]');
+    var byoa = form.querySelector('[data-byoa]');
+    var agentChoice = form.querySelectorAll('[data-agent-choice]');
+    function syncAgent() {
+      var picked = form.querySelector('[data-agent-choice]:checked');
+      var hasAgent = !!picked && picked.value === 'Yes';
+      agentYes.hidden = !hasAgent;
+      agentNo.hidden = !picked || hasAgent;
+      byoa.hidden = !!picked && !hasAgent;
+      agentYes.querySelectorAll('input').forEach(function (i) { i.disabled = !hasAgent; });
+    }
+    agentChoice.forEach(function (r) {
+      r.addEventListener('change', function () {
+        syncAgent();
+        if (r.checked && r.value === 'Yes') document.getElementById('mk-agent-name').focus();
+      });
+    });
+
     /* Enter before the last step continues instead of submitting (runs before script.js). */
     document.addEventListener('submit', function (e) {
       if (e.target === form && current < TOTAL) {
@@ -491,9 +550,10 @@
     }, true);
 
     /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); }, 0); });
+    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
 
     show(1);
+    syncAgent();
   }());
   </script>
 
