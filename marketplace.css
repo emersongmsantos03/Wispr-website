@@ -284,6 +284,10 @@
 .mk-field--state  { grid-column: span 3; }
 .mk-field--zip    { grid-column: span 4; }
 .mk-field--opt    { grid-column: span 3; }
+/* Buyer form (marketplace-buyers.html) */
+.mk-field--area   { grid-column: span 8; }
+.mk-field--pick   { grid-column: span 4; }
+.mk-field--half   { grid-column: span 6; }
 .mk-optional { font-weight: 400; color: var(--muted); }
 
 .mk .mk-field__hint { margin-top: 6px; font-size: .82rem; line-height: 1.4; color: var(--muted); }
@@ -984,6 +988,9 @@
   .mk-field--unit { grid-column: span 2; }
   .mk-field--city { grid-column: span 2; }
   .mk-field--opt { grid-column: span 1; }
+  .mk-field--area,
+  .mk-field--pick { grid-column: span 2; }
+  .mk-field--half { grid-column: span 1; }
 
   .mk-trust__brands > p { max-width: none; }
   .mk-trust__logos { flex-basis: 100%; justify-content: flex-start; gap: 20px 28px; }

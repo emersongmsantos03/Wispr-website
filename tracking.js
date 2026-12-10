@@ -1,7 +1,8 @@
 /* ============================================================
    WISPR — tracking.js
-   Ad tracking for the rumr pages (marketplace.html and
-   marketplace-thanks.html).
+   Ad tracking for the Marketplace pages: sellers (marketplace.html,
+   marketplace-thanks.html) and buyers (marketplace-buyers.html,
+   marketplace-buyers-thanks.html).
 
    1. ATTRIBUTION: always on. Reads utm_* and ad click IDs from
       the URL, keeps them for the visit, and puts them in the
@@ -106,7 +107,9 @@ var WISPR_TRACKING = {
     remove(LEAD_KEY);
     if (window.fbq) window.fbq('track', 'Lead');
     if (window.gtag) {
-      if (cfg.ga4Id) window.gtag('event', 'generate_lead', { form: 'rumr' });
+      /* data-lead-conversion="buyer" marks the buyer form; the seller page leaves it empty. */
+      var formName = document.documentElement.getAttribute('data-lead-conversion') || 'rumr';
+      if (cfg.ga4Id) window.gtag('event', 'generate_lead', { form: formName });
       if (cfg.googleAdsId && cfg.googleAdsLeadLabel) {
         window.gtag('event', 'conversion', { send_to: cfg.googleAdsId + '/' + cfg.googleAdsLeadLabel });
       }
