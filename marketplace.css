@@ -456,7 +456,8 @@
   gap: 16px;
 }
 .mk-step__actions .mk-btn { flex: 1; }
-.mk-fields + .mk-step__actions { margin-top: 20px; }
+.mk-step__actions { margin-top: 20px; }
+.mk-consent + .mk-step__actions { margin-top: 0; }
 .mk-step__back {
   min-height: 48px;
   padding: 0 6px;
@@ -968,6 +969,10 @@
   .mk-nav__actions { order: 2; }
   .mk-nav__phone { display: none; }
 
+  /* Footer links: 44px tap targets on touch screens. */
+  .mk .footer__nav { gap: 0; }
+  .mk .footer__nav a,
+  .mk .footer__legal a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (max-width: 600px) {
@@ -1001,6 +1006,8 @@
 
 @media (max-width: 400px) {
   .mk-nav .mk-btn--sm { padding: 9px 12px; font-size: .86rem; }
+  /* Let "Advisors from leading brokerages work on wispr" wrap on 320px phones. */
+  .mk-trust__brands > p { flex-shrink: 1; flex-basis: 100%; }
 }
 
 /* ============================================================
