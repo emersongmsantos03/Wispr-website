@@ -262,6 +262,8 @@
   text-wrap: balance;
 }
 .mk .mk-form__sub { font-size: .96rem; line-height: 1.5; margin-bottom: 18px; }
+/* A step without a subline keeps the same gap above the progress bar. */
+.mk-form__sub[hidden] + .mk-form { margin-top: 18px; }
 
 .mk-field label {
   display: block;

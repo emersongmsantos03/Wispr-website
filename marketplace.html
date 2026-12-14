@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261214b" />
+  <link rel="stylesheet" href="marketplace.css?v=20261214c" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -70,8 +70,8 @@
       </div>
 
       <div class="mk-hero__panel" id="get-matched">
-        <h2 class="mk-form__title">Start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span></h2>
-        <p class="mk-form__sub">Three pieces of information. No showings, no random agents, nothing to sign.</p>
+        <h2 class="mk-form__title" data-step-title>Give us your address</h2>
+        <p class="mk-form__sub" data-step-sub>And the price you'd sell for. We'll see which buyers are active right now.</p>
 
         <form class="mk-form" data-lead-form data-thanks-url="marketplace-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace consumer lead" />
@@ -95,7 +95,7 @@
           <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="mk-progress" aria-live="polite">
-            <span class="mk-progress__label" data-step-label>Step 1 of 3 &middot; Address and desired price</span>
+            <span class="mk-progress__label" data-step-label>Step 1 of 3 &middot; Your home</span>
             <span class="mk-progress__bar"><span data-step-bar></span></span>
           </div>
 
@@ -146,7 +146,7 @@
 
           <div class="mk-step" data-step="2" hidden>
             <fieldset class="mk-choice">
-              <legend class="mk-choice__q">Do you already have a real estate agent?</legend>
+              <legend class="mk-choice__q visually-hidden">Are you working with an agent?</legend>
               <div class="mk-choice__opts">
                 <label class="mk-choice__opt">
                   <input type="radio" name="has_agent" value="Yes" required data-agent-choice />
@@ -229,7 +229,7 @@
 
             <div class="mk-step__actions">
               <button type="button" class="mk-step__back" data-step-back>Back</button>
-              <button type="submit" class="mk-btn mk-btn--gold"><span>Start my <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span></span></button>
+              <button type="submit" class="mk-btn mk-btn--gold"><span>See buyers already looking</span></button>
             </div>
           </div>
 
@@ -279,24 +279,24 @@
 
         <div class="mk-steps">
           <div class="mk-steps__head">
-            <h3 class="mk-steps__title">3 simple steps</h3>
-            <p>Just give us three pieces of information and we'll do the rest.</p>
+            <h3 class="mk-steps__title">Start with your address</h3>
+            <p>We look for active buyers first. Your contact details come last.</p>
           </div>
           <ol class="mk-steps__list">
             <li>
               <span class="mk-steps__num" aria-hidden="true">01</span>
-              <h4>Your address and desired price</h4>
-              <p>Only buyers close to your price are matched.</p>
+              <h4>Give us your address</h4>
+              <p>And the price you'd sell for. We see which buyers are active near you right now.</p>
             </li>
             <li>
               <span class="mk-steps__num" aria-hidden="true">02</span>
-              <h4>Your preferred agent</h4>
+              <h4>Are you working with an agent?</h4>
               <p>If you have one. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a buyer.</p>
             </li>
             <li>
               <span class="mk-steps__num" aria-hidden="true">03</span>
-              <h4>Your contact information</h4>
-              <p>So your agent can contact you after we find you a buyer.</p>
+              <h4>Tell us who you are</h4>
+              <p>So we can alert you to the buyers already looking for a home like yours.</p>
             </li>
           </ol>
           <div class="mk-rest">
@@ -472,7 +472,15 @@
     var steps = form.querySelectorAll('[data-step]');
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
-    var LABELS = ['Address and desired price', 'Your agent', 'Your contact information'];
+    var LABELS = ['Your home', 'Your agent', 'Your contact details'];
+    var TITLES = ['Give us your address', 'Are you working with an agent?', 'Tell us who you are'];
+    var SUBS = [
+      'And the price you\'d sell for. We\'ll see which buyers are active right now.',
+      '',
+      'So we can alert you to the buyers already looking for a home like yours.'
+    ];
+    var title = document.querySelector('#get-matched [data-step-title]');
+    var sub = document.querySelector('#get-matched [data-step-sub]');
     var TOTAL = steps.length;
     var current = 1;
     var assure = document.querySelector('#get-matched .mk-assure');
@@ -482,6 +490,9 @@
       steps.forEach(function (el) { el.hidden = el.getAttribute('data-step') !== String(n); });
       label.textContent = 'Step ' + n + ' of ' + TOTAL + ' \u00b7 ' + LABELS[n - 1];
       bar.style.width = (n / TOTAL * 100) + '%';
+      title.textContent = TITLES[n - 1];
+      sub.textContent = SUBS[n - 1];
+      sub.hidden = !SUBS[n - 1];
       if (assure) assure.hidden = n === TOTAL;
     }
 
