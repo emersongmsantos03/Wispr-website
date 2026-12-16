@@ -1173,3 +1173,21 @@
   animation: mkSpin .8s linear infinite;
 }
 @keyframes mkSpin { to { transform: rotate(360deg); } }
+
+/* Phones: headline, then the form, on the first screen. */
+.mk--seller .mk-form__head { scroll-margin-top: 76px; }
+@media (max-width: 600px) {
+  .mk--seller .mk-hero__media { min-height: 0; }
+  .mk--seller .mk-hero__media::after { background: rgba(0,15,40,.78); }
+  .mk--seller .mk-hero__copy { padding: 20px 0; }
+  .mk--seller .mk-hero__title { margin-bottom: 0; font-size: 1.95rem; }
+  .mk--seller .mk-hero__title-sub { margin-top: 8px; font-size: 1.08rem; }
+  .mk--seller .mk-hero__copy .mk-kicker,
+  .mk--seller .mk-hero__lede,
+  .mk--seller .mk-hero__reach { display: none; }
+  .mk--seller .mk-hero__panel { padding: 16px 0 40px; }
+  .mk--seller .mk-form__head { margin-bottom: 16px; padding: 16px; }
+  .mk--seller .mk-form__title { margin-bottom: 4px; }
+  .mk--seller .mk-form__sub { font-size: .95rem; }
+  .mk--seller .mk-progress { margin-bottom: 14px; }
+}

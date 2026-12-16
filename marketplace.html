@@ -483,6 +483,7 @@
     ];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
+    var head = document.querySelector('#get-matched .mk-form__head');
     var TOTAL = steps.length;
     var current = 1;
     var assure = document.querySelector('#get-matched .mk-assure');
@@ -576,7 +577,7 @@
 
     function focusFirst(n) {
       var el = form.querySelector('[data-step="' + n + '"] input:not([type=radio]):not(:disabled), [data-step="' + n + '"] input[type=radio]');
-      if (el) el.focus();
+      if (el) el.focus({ preventScroll: true });
     }
 
     function next() {
@@ -653,8 +654,18 @@
     /* script.js resets the form after sending: return to step 1. */
     form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
 
+    /* "Start a rumr" links: script.js scrolls to the form; the tap also lets us open the keyboard. */
+    document.querySelectorAll('a[href="#get-matched"]').forEach(function (a) {
+      a.addEventListener('click', function () { focusFirst(current); });
+    });
+
     show(1);
     syncAgent();
+
+    /* Ads can link straight to the form. No focus here: phones only open the keyboard after a tap. */
+    if (window.location.hash === '#get-matched' || new URLSearchParams(window.location.search).get('start') === '1') {
+      head.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
   }());
   </script>
 
