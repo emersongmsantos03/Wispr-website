@@ -510,6 +510,23 @@
       sub.hidden = !SUBS[n - 1];
       document.querySelector('#get-matched [data-step-trust]').hidden = n !== 1;
       if (assure) assure.hidden = n === TOTAL;
+      if (n > 1) trackOnce('rumr_step' + n + '_view');
+    }
+
+    /* ── Funnel events, sent to the dataLayer like on wisprnetwork.com ──
+       Step events count once per visit, also after a reload. */
+    var fired = {};
+    function track(name, field) {
+      var event = { event: name };
+      if (field) event.field = field;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(event);
+    }
+    function trackOnce(name) {
+      if (fired[name]) return;
+      fired[name] = true;
+      track(name);
+      save();
     }
 
     /* ── Errors: shown under each field, in our own words ──── */
@@ -583,6 +600,7 @@
         return message;
       });
       if (!bad.length) return true;
+      track('rumr_validation_error', bad[0].name);
       bad[0].scrollIntoView({ block: 'center', behavior: 'instant' });
       bad[0].focus({ preventScroll: true });
       return false;
@@ -619,6 +637,7 @@
       }
       if (current === 1 && view === 'none' && !problem(zip)) setView('edit');
       if (!stepValid(current)) return;
+      trackOnce('rumr_step' + current + '_complete');
       show(current + 1);
       save();
       arrive(current);
@@ -770,6 +789,7 @@
         if (stepOk(n)) continue;
         e.preventDefault();
         e.stopPropagation();
+        if (!document.getElementById('mk-consent').checked) track('rumr_consent_missing');
         if (n !== current) show(n);
         stepValid(n);
         return;
@@ -815,7 +835,7 @@
         if (saved(el) && (el.type !== 'radio' || el.checked)) values[el.name] = el.value;
       });
       try {
-        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, values: values }));
+        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, values: values, fired: fired }));
       } catch (e) { /* private mode */ }
     }
 
@@ -828,6 +848,7 @@
       try { data = JSON.parse(window.sessionStorage.getItem(SAVE_KEY)); } catch (e) { /* none or unreadable */ }
       if (!data || !data.values) return 1;
       var v = data.values;
+      fired = data.fired || {};
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!saved(el) || typeof v[el.name] !== 'string') return;
         if (el.type === 'radio') el.checked = el.value === v[el.name];
@@ -849,14 +870,16 @@
       return step;
     }
 
+    form.addEventListener('input', function () { if (current === 1) trackOnce('rumr_form_start'); });
     form.addEventListener('input', save);
     form.addEventListener('change', save);
     window.addEventListener('pagehide', function () { if (submitted) clearSaved(); });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) submitted = false; });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { submitted = false; fired = {}; } });
 
     /* The hidden frame loads once the form service has answered. */
     document.querySelector('iframe[name="' + form.getAttribute('target') + '"]').addEventListener('load', function () {
       if (!submitted) return;
+      trackOnce('rumr_form_submit');
       clearSaved();
     });
 
@@ -871,6 +894,15 @@
     /* Ads can link straight to the form. No focus here: phones only open the keyboard after a tap. */
     if (window.location.hash === '#get-matched' || new URLSearchParams(window.location.search).get('start') === '1') {
       head.scrollIntoView({ block: 'start', behavior: 'instant' });
+    }
+
+    if (window.IntersectionObserver) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting && en.intersectionRatio >= 0.5; })) return;
+        trackOnce('rumr_form_view');
+        seen.disconnect();
+      }, { threshold: 0.5 });
+      seen.observe(document.getElementById('get-matched'));
     }
   }());
   </script>
