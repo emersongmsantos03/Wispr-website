@@ -620,12 +620,13 @@
       if (current === 1 && view === 'none' && !problem(zip)) setView('edit');
       if (!stepValid(current)) return;
       show(current + 1);
+      save();
       arrive(current);
     }
 
     form.querySelectorAll('[data-step-next]').forEach(function (b) { b.addEventListener('click', next); });
     form.querySelectorAll('[data-step-back]').forEach(function (b) {
-      b.addEventListener('click', function () { show(current - 1); arrive(current); });
+      b.addEventListener('click', function () { show(current - 1); save(); arrive(current); });
     });
 
     /* ZIP: digits only, 12345 or 12345-6789. */
@@ -688,6 +689,7 @@
         showError(city, '');
         showError(state, '');
         setView('found');
+        save();
       });
     }
 
@@ -772,6 +774,7 @@
         stepValid(n);
         return;
       }
+      submitted = true; /* valid: script.js sends it */
     }, true);
 
     /* A corrected field loses its error right away. */
@@ -784,13 +787,73 @@
     /* script.js resets the form after sending: return to step 1. */
     form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); }, 0); });
 
+    /* ── Progress survives a reload (in-app browsers reload often) ──
+       Kept in this tab only, cleared once sent. Consent is never
+       restored: it has to be given again. */
+    var SAVE_KEY = 'rumr_seller_form';
+    var submitted = false;
+
+    function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey' && el.name !== 'contact_consent'; }
+
+    function save() {
+      if (submitted) return;
+      var values = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (saved(el) && (el.type !== 'radio' || el.checked)) values[el.name] = el.value;
+      });
+      try {
+        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, values: values }));
+      } catch (e) { /* private mode */ }
+    }
+
+    function clearSaved() {
+      try { window.sessionStorage.removeItem(SAVE_KEY); } catch (e) { /* private mode */ }
+    }
+
+    function restore() {
+      var data = null;
+      try { data = JSON.parse(window.sessionStorage.getItem(SAVE_KEY)); } catch (e) { /* none or unreadable */ }
+      if (!data || !data.values) return 1;
+      var v = data.values;
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!saved(el) || typeof v[el.name] !== 'string') return;
+        if (el.type === 'radio') el.checked = el.value === v[el.name];
+        else el.value = v[el.name];
+      });
+      if (v.unit) openUnit();
+      if (v.agent_phone || v.agent_email || v.agent_brokerage || v.agent_city) openAgentMore();
+      syncAgent();
+      syncChips(price.value.replace(/\D/g, ''));
+      if (data.view === 'found' && city.value || data.view === 'edit') {
+        lookedUp = zip.value.slice(0, 5);
+        setView(data.view);
+      } else {
+        zipChanged(); /* reloaded in the middle of a lookup */
+      }
+      /* Never past a step that is not complete. */
+      var step = 1;
+      while (step < data.step && step < TOTAL && stepOk(step)) step++;
+      return step;
+    }
+
+    form.addEventListener('input', save);
+    form.addEventListener('change', save);
+    window.addEventListener('pagehide', function () { if (submitted) clearSaved(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) submitted = false; });
+
+    /* The hidden frame loads once the form service has answered. */
+    document.querySelector('iframe[name="' + form.getAttribute('target') + '"]').addEventListener('load', function () {
+      if (!submitted) return;
+      clearSaved();
+    });
+
     /* "Start a rumr" links: script.js scrolls to the form; the tap also lets us open the keyboard. */
     document.querySelectorAll('a[href="#get-matched"]').forEach(function (a) {
       a.addEventListener('click', function () { focusFirst(current); });
     });
 
-    show(1);
     syncAgent();
+    show(restore());
 
     /* Ads can link straight to the form. No focus here: phones only open the keyboard after a tap. */
     if (window.location.hash === '#get-matched' || new URLSearchParams(window.location.search).get('start') === '1') {
