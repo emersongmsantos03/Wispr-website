@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="(max-width: 600px) 50vw, 100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261216d" />
+  <link rel="stylesheet" href="marketplace.css?v=20261216e" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -88,12 +88,12 @@
           <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="mk-progress" aria-live="polite">
-            <span class="mk-progress__label" data-step-label>Step 1 of 4</span>
+            <span class="mk-progress__label" data-step-label>Step 1 of 3</span>
             <span class="mk-progress__bar"><span data-step-bar></span></span>
           </div>
 
           <div class="mk-form__head">
-            <h2 class="mk-form__title" data-step-title tabindex="-1">Where is your home?</h2>
+            <h2 class="mk-form__title" data-step-title tabindex="-1">Tell us about your home</h2>
             <p class="mk-form__sub" data-step-sub>Your address is never published.</p>
           </div>
 
@@ -110,7 +110,7 @@
               </div>
               <div class="mk-field mk-field--zip">
                 <label for="mk-zip">ZIP code</label>
-                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}" title="Enter a 5-digit ZIP code" maxlength="5" required enterkeyhint="done" />
+                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}" title="Enter a 5-digit ZIP code" maxlength="5" required enterkeyhint="next" />
               </div>
               <p class="mk-place" data-place aria-live="polite" hidden><span data-place-text></span> <button type="button" class="mk-add" data-place-edit aria-label="Edit city and state">Edit</button></p>
               <div class="mk-field mk-field--city" data-place-field hidden>
@@ -134,24 +134,17 @@
                   <option>WY</option>
                 </select>
               </div>
+              <div class="mk-field mk-field--full mk-field--price">
+                <label for="mk-price">What price would you sell for?</label>
+                <input type="text" id="mk-price" name="price" inputmode="numeric" placeholder="$" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="done" />
+                <p class="mk-field__hint">A rough number is fine.</p>
+              </div>
             </div>
 
             <button type="button" class="mk-btn mk-btn--gold mk-btn--block mk-step__next" data-step-next>Continue</button>
           </div>
 
           <div class="mk-step" data-step="2" hidden>
-            <div class="mk-field mk-field--price">
-              <label for="mk-price">Your price</label>
-              <input type="text" id="mk-price" name="price" inputmode="numeric" placeholder="$" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="done" />
-            </div>
-
-            <div class="mk-step__actions">
-              <button type="button" class="mk-step__back" data-step-back>Back</button>
-              <button type="button" class="mk-btn mk-btn--gold" data-step-next>Continue</button>
-            </div>
-          </div>
-
-          <div class="mk-step" data-step="3" hidden>
             <fieldset class="mk-choice">
               <legend class="mk-choice__q visually-hidden">Do you have a real estate agent?</legend>
               <div class="mk-choice__opts">
@@ -194,7 +187,7 @@
             </div>
           </div>
 
-          <div class="mk-step" data-step="4" hidden>
+          <div class="mk-step" data-step="3" hidden>
             <div class="mk-fields">
               <div class="mk-field">
                 <label for="mk-first-name">First name</label>
@@ -391,8 +384,8 @@
     var steps = form.querySelectorAll('[data-step]');
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
-    var TITLES = ['Where is your home?', 'What price would you want?', 'Do you have a real estate agent?', 'How can we reach you?'];
-    var SUBS = ['Your address is never published.', 'A rough number is fine.', 'If you do, you keep them.', 'So we can tell you when we have a buyer.'];
+    var TITLES = ['Tell us about your home', 'Do you have a real estate agent?', 'How can we reach you?'];
+    var SUBS = ['Your address is never published.', 'If you do, you keep them.', 'So we can tell you when we have a buyer.'];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
     var head = document.querySelector('#get-matched .mk-progress');
@@ -671,7 +664,7 @@
       if (!tapped) return;
       tapped = false;
       var no = e.target;
-      window.setTimeout(function () { if (current === 3 && no.checked) next(); }, 150);
+      window.setTimeout(function () { if (current === 2 && no.checked) next(); }, 150);
     });
 
     /* Enter goes to the next field, and from the last one to the button. It never sends the form. */
@@ -740,7 +733,7 @@
     /* ── Progress survives a reload (in-app browsers reload often) ──
        Kept in this tab only, cleared once sent. Consent is never
        restored: it has to be given again. */
-    var SAVE_KEY = 'rumr_seller_form_4';
+    var SAVE_KEY = 'rumr_seller_form_5';
     var submitted = false;
 
     function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey' && el.name !== 'contact_consent'; }
