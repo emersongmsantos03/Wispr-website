@@ -1274,3 +1274,32 @@
 }
 .mk-form__trust svg { flex-shrink: 0; margin-top: 2px; }
 .mk .mk-form__trust[hidden] { display: none; }
+
+/* 44px tap areas for text links; the visible size stays the same. */
+.mk--seller .mk-link {
+  margin: -10px 0 -7px;
+  padding: 10px 0;
+  border-bottom: 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(100% - 7px) / 100% 1px no-repeat;
+}
+.mk--seller .mk-faq__contact a { min-height: 44px; margin: -9px 0; padding: 9px 0; }
+.mk--seller .footer__contact a { display: inline-flex; align-items: center; min-height: 44px; margin: -8px 0; padding: 8px 0; }
+
+@media (max-width: 860px) {
+  /* FAQ: heading, questions, then the "Ask the wispr team" card */
+  .mk--seller .mk-faq .mk-split { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .mk--seller .mk-faq__intro { display: contents; }
+  .mk--seller .mk-faq__list { order: 1; margin-top: 32px; }
+  .mk--seller .mk-faq__card { order: 2; width: 100%; }
+}
+
+@media (max-width: 600px) {
+  /* Brokerage logos: two even columns, every logo in a box of the same height */
+  .mk--seller .mk-trust__logos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 24px 32px;
+  }
+  .mk--seller .mk-logo { width: 100%; height: 40px; object-fit: contain; object-position: center; }
+}
