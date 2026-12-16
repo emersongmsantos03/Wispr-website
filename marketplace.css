@@ -1303,3 +1303,20 @@
   }
   .mk--seller .mk-logo { width: 100%; height: 40px; object-fit: contain; object-position: center; }
 }
+
+/* Price: ranges, then an optional exact number */
+.mk-field__label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.mk-form--seller .mk-chips { margin-bottom: 0; }
+.mk-form--seller .mk-exact { margin-top: 16px; }
+
+/* First and last name share a row, on phones too */
+.mk-form--seller [data-step="3"] .mk-field:not(.mk-field--full) { grid-column: span 6; }
+@media (max-width: 600px) {
+  .mk-form--seller [data-step="3"] .mk-field:not(.mk-field--full) { grid-column: span 1; }
+}
