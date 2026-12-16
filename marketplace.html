@@ -23,7 +23,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="100vw" />
+  <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="(max-width: 600px) 50vw, 100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
   <link rel="stylesheet" href="marketplace.css?v=20261216a" />
   <script src="tracking.js?v=20261204c" defer></script>
@@ -55,7 +55,7 @@
     <!-- ── HERO: photo + form ─────────────────────────────── -->
     <section class="mk-hero">
       <div class="mk-hero__media">
-        <img src="images/marketplace-hero.jpg" srcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="100vw" alt="Two-story family home with lit windows at dusk" class="mk-hero__img" width="2400" height="1600" fetchpriority="high" />
+        <img src="images/marketplace-hero.jpg" srcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="(max-width: 600px) 50vw, 100vw" alt="Two-story family home with lit windows at dusk" class="mk-hero__img" width="2400" height="1600" fetchpriority="high" />
       </div>
 
       <div class="mk-hero__copy">
@@ -263,10 +263,10 @@
         <div class="mk-trust__brands">
           <p>Advisors from leading brokerages work on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span></p>
           <div class="mk-trust__logos">
-            <img src="images/partners/coldwell-banker.png" alt="Coldwell Banker" class="mk-logo mk-logo--cb" />
-            <img src="images/partners/compass-logo.png" alt="Compass" class="mk-logo mk-logo--compass" />
-            <img src="images/partners/exp-realty-logo-black.png" alt="eXp Realty" class="mk-logo mk-logo--exp" />
-            <img src="images/partners/Engel%20%26%20Volkers.png" alt="Engel &amp; Völkers" class="mk-logo mk-logo--ev" />
+            <img src="images/partners/coldwell-banker.png" alt="Coldwell Banker" class="mk-logo mk-logo--cb" loading="lazy" decoding="async" />
+            <img src="images/partners/compass-logo.png" alt="Compass" class="mk-logo mk-logo--compass" loading="lazy" decoding="async" />
+            <img src="images/partners/exp-realty-logo-black.png" alt="eXp Realty" class="mk-logo mk-logo--exp" loading="lazy" decoding="async" />
+            <img src="images/partners/Engel%20%26%20Volkers.png" alt="Engel &amp; Völkers" class="mk-logo mk-logo--ev" loading="lazy" decoding="async" />
           </div>
         </div>
       </div>
@@ -399,7 +399,7 @@
 
     <!-- ── CLOSING CTA ────────────────────────────────────── -->
     <section class="mk-closing">
-      <img src="images/marketplace-hero.jpg" srcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="100vw" alt="" class="mk-closing__img" width="2400" height="1600" loading="lazy" />
+      <img src="images/marketplace-hero.jpg" srcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="(max-width: 600px) 50vw, 100vw" alt="" class="mk-closing__img" width="2400" height="1600" loading="lazy" />
       <div class="mk-wrap mk-closing__inner">
         <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
         <h2 class="mk-h2">The buyers are already there. Let their agents know.</h2>
