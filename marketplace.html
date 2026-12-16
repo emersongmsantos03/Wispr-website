@@ -173,17 +173,20 @@
 
             <div class="mk-agent" data-agent-yes hidden>
               <div class="mk-fields">
-                <div class="mk-field">
+                <div class="mk-field mk-field--full">
                   <label for="mk-agent-name">Agent's name</label>
                   <input type="text" id="mk-agent-name" name="agent_name" autocomplete="off" required disabled />
                 </div>
+              </div>
+              <button type="button" class="mk-add" data-agent-add>+ Add agent's phone/email (optional)</button>
+              <div class="mk-fields" data-agent-more hidden>
                 <div class="mk-field">
                   <label for="mk-agent-phone">Agent's phone</label>
-                  <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" required disabled data-phone />
+                  <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" disabled data-phone />
                 </div>
                 <div class="mk-field">
                   <label for="mk-agent-email">Agent's email</label>
-                  <input type="email" id="mk-agent-email" name="agent_email" autocomplete="off" required disabled />
+                  <input type="email" id="mk-agent-email" name="agent_email" autocomplete="off" disabled />
                 </div>
                 <div class="mk-field mk-field--opt">
                   <label for="mk-agent-brokerage">Brokerage</label>
@@ -711,7 +714,7 @@
       });
     });
 
-    /* "Do you have an agent?": Yes shows the agent fields (name, email and phone required); No skips them. */
+    /* "Do you have an agent?": Yes asks for the agent's name, the rest is optional; No skips it all. */
     var agentYes = form.querySelector('[data-agent-yes]');
     var agentNo = form.querySelector('[data-agent-no]');
     var byoa = form.querySelector('[data-byoa]');
@@ -724,6 +727,15 @@
       byoa.hidden = !!picked && !hasAgent;
       agentYes.querySelectorAll('input').forEach(function (i) { i.disabled = !hasAgent; });
     }
+    var agentAdd = form.querySelector('[data-agent-add]');
+    function openAgentMore() {
+      form.querySelector('[data-agent-more]').hidden = false;
+      agentAdd.hidden = true;
+    }
+    agentAdd.addEventListener('click', function () {
+      openAgentMore();
+      document.getElementById('mk-agent-phone').focus();
+    });
     agentChoice.forEach(function (r) {
       r.addEventListener('change', function () {
         syncAgent();

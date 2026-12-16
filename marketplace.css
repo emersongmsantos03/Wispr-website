@@ -1253,3 +1253,7 @@
   box-shadow: inset 0 0 0 1px var(--navy);
   color: var(--navy);
 }
+
+/* Agent: name first, the rest on request */
+.mk-form--seller .mk-fields[hidden] { display: none; }
+.mk-form--seller [data-agent-more] { margin-top: 12px; }
