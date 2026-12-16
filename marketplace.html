@@ -73,6 +73,7 @@
         <div class="mk-form__head">
           <h2 class="mk-form__title" data-step-title tabindex="-1">Give us your address</h2>
           <p class="mk-form__sub" data-step-sub>So we can start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and find you a suitable buyer.</p>
+          <p class="mk-form__trust" data-step-trust><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Your address is never published. Only agents with active buyers can see it.</span></p>
         </div>
 
         <form class="mk-form mk-form--seller" novalidate data-lead-form data-thanks-url="marketplace-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
@@ -507,6 +508,7 @@
       title.textContent = TITLES[n - 1];
       sub.innerHTML = SUBS[n - 1]; /* fixed copy above; holds the styled rumr name */
       sub.hidden = !SUBS[n - 1];
+      document.querySelector('#get-matched [data-step-trust]').hidden = n !== 1;
       if (assure) assure.hidden = n === TOTAL;
     }
 
