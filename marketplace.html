@@ -106,20 +106,26 @@
               <div class="mk-field mk-field--street">
                 <label for="mk-street">Property address</label>
                 <input type="text" id="mk-street" name="street_address" autocomplete="address-line1" required />
+                <button type="button" class="mk-add" data-unit-add>+ Add unit/apt</button>
               </div>
-              <div class="mk-field mk-field--unit">
+              <div class="mk-field mk-field--unit" data-unit-field hidden>
                 <label for="mk-unit">Unit <span class="mk-optional">(optional)</span></label>
                 <input type="text" id="mk-unit" name="unit" autocomplete="address-line2" />
               </div>
-              <div class="mk-field mk-field--city">
+              <div class="mk-field mk-field--zip">
+                <label for="mk-zip">ZIP</label>
+                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP code" maxlength="10" required />
+              </div>
+              <p class="mk-place" data-place aria-live="polite" hidden><span data-place-text></span> <button type="button" class="mk-add" data-place-edit aria-label="Edit city and state">Edit</button></p>
+              <div class="mk-field mk-field--city" data-place-field hidden>
                 <label for="mk-city">City</label>
                 <input type="text" id="mk-city" name="city" autocomplete="address-level2" required />
               </div>
-              <div class="mk-field mk-field--state">
+              <div class="mk-field mk-field--state" data-place-field hidden>
                 <label for="mk-state">State</label>
                 <select id="mk-state" name="state" autocomplete="address-level1" required>
-                  <option value="" disabled selected></option>
-                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
+                  <option value="" disabled></option>
+                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option selected>CA</option>
                   <option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option>
                   <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option>
                   <option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
@@ -131,10 +137,6 @@
                   <option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option>
                   <option>WY</option>
                 </select>
-              </div>
-              <div class="mk-field mk-field--zip">
-                <label for="mk-zip">ZIP</label>
-                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP code" maxlength="10" required />
               </div>
               <div class="mk-field mk-field--full">
                 <label for="mk-price">What price would you consider selling for?</label>
@@ -581,7 +583,21 @@
     }
 
     function next() {
-      if (current >= TOTAL || !stepValid(current)) return;
+      if (current >= TOTAL) return;
+      if (current === 1 && lookup) { /* ZIP lookup still running: wait for it (3 seconds at most) */
+        var button = form.querySelector('[data-step="1"] [data-step-next]');
+        if (button.disabled) return;
+        button.disabled = true;
+        button.classList.add('is-loading');
+        lookup.then(function () {
+          button.disabled = false;
+          button.classList.remove('is-loading');
+          next();
+        });
+        return;
+      }
+      if (current === 1 && view === 'none' && !problem(zip)) setView('edit');
+      if (!stepValid(current)) return;
       show(current + 1);
       focusFirst(current);
     }
@@ -596,6 +612,77 @@
     zip.addEventListener('input', function () {
       var d = zip.value.replace(/\D/g, '').slice(0, 9);
       zip.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
+      zipChanged();
+    });
+
+    /* ── City and state come from the ZIP ────────────────────
+       view: 'none' (no ZIP yet), 'found' ("San Marcos, CA · Edit")
+       or 'edit' (both fields open, also when the lookup fails). */
+    var city = document.getElementById('mk-city');
+    var state = document.getElementById('mk-state');
+    var place = form.querySelector('[data-place]');
+    var view = 'none';
+    var lookedUp = '';
+    var lookup = null; /* promise while a lookup is running */
+
+    function setView(v) {
+      view = v;
+      place.hidden = v !== 'found';
+      form.querySelector('[data-place-text]').textContent = v === 'found' ? city.value + ', ' + state.value + ' \u00b7' : '';
+      form.querySelectorAll('[data-place-field]').forEach(function (el) { el.hidden = v !== 'edit'; });
+    }
+
+    /* Free ZIP service, no key. Only the ZIP is sent. Resolves to null on any failure. */
+    function findPlace(five) {
+      if (!window.fetch || !window.AbortController) return Promise.resolve(null);
+      var abort = new AbortController();
+      var timer = window.setTimeout(function () { abort.abort(); }, 3000);
+      return fetch('https://api.zippopotam.us/us/' + five, { signal: abort.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var p = data && data.places && data.places[0];
+          return p ? { city: p['place name'], state: p['state abbreviation'] } : null;
+        })
+        .catch(function () { return null; })
+        .then(function (found) { window.clearTimeout(timer); return found; });
+    }
+
+    function zipChanged() {
+      var five = zip.value.slice(0, 5);
+      if (five === lookedUp) return;
+      if (view === 'found') { city.value = ''; state.value = 'CA'; setView('none'); }
+      lookedUp = '';
+      lookup = null;
+      if (five.length < 5) return;
+      lookedUp = five;
+      var mine = lookup = findPlace(five).then(function (found) {
+        if (lookup !== mine) return; /* the ZIP changed meanwhile */
+        lookup = null;
+        var typing = document.activeElement === city || document.activeElement === state;
+        var known = found && found.city &&
+          Array.prototype.some.call(state.options, function (o) { return o.value === found.state; });
+        if (!known || typing) { setView('edit'); return; }
+        city.value = found.city;
+        state.value = found.state;
+        showError(city, '');
+        showError(state, '');
+        setView('found');
+      });
+    }
+
+    form.querySelector('[data-place-edit]').addEventListener('click', function () {
+      setView('edit');
+      city.focus();
+    });
+
+    var unitAdd = form.querySelector('[data-unit-add]');
+    function openUnit() {
+      form.querySelector('[data-unit-field]').hidden = false;
+      unitAdd.hidden = true;
+    }
+    unitAdd.addEventListener('click', function () {
+      openUnit();
+      document.getElementById('mk-unit').focus();
     });
 
     /* Price: digits only, shown as $750,000. */
@@ -652,7 +739,7 @@
     });
 
     /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
+    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); }, 0); });
 
     /* "Start a rumr" links: script.js scrolls to the form; the tap also lets us open the keyboard. */
     document.querySelectorAll('a[href="#get-matched"]').forEach(function (a) {

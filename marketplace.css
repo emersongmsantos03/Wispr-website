@@ -1191,3 +1191,38 @@
   .mk--seller .mk-form__sub { font-size: .95rem; }
   .mk--seller .mk-progress { margin-bottom: 14px; }
 }
+
+/* Step 1: street, ZIP (city and state filled in), price */
+.mk-form--seller .mk-field--street,
+.mk-form--seller .mk-field--unit { grid-column: 1 / -1; }
+.mk-form--seller .mk-field--city { grid-column: span 8; }
+.mk-form--seller .mk-field--state { grid-column: span 4; }
+.mk-add {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-family: var(--sans);
+  font-size: .92rem;
+  font-weight: 600;
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.mk-add:hover { color: var(--gold-deep); }
+.mk-add:focus-visible { outline: 3px solid rgba(0,29,72,.35); outline-offset: 2px; }
+.mk-add[hidden], .mk-place[hidden] { display: none; }
+.mk-form--seller .mk-field--street .mk-add { margin-bottom: -8px; }
+.mk .mk-place {
+  grid-column: span 8;
+  align-self: end;
+  min-height: 44px;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  .mk .mk-place { grid-column: span 1; }
+  .mk-form--seller .mk-field--city,
+  .mk-form--seller .mk-field--state { grid-column: span 1; }
+}
