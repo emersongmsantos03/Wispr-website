@@ -140,8 +140,14 @@
               </div>
               <div class="mk-field mk-field--full">
                 <label for="mk-price">What price would you consider selling for?</label>
-                <input type="text" id="mk-price" name="price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+" title="Enter the price you'd sell for" autocomplete="off" required />
-                <p class="mk-field__hint">Only buyers close to your price will be matched.</p>
+                <div class="mk-chips" role="group" aria-label="Pick a price range">
+                  <button type="button" class="mk-chip" data-price="750000" aria-pressed="false">Under $750K</button>
+                  <button type="button" class="mk-chip" data-price="1100000" aria-pressed="false">$750K&ndash;$1.5M</button>
+                  <button type="button" class="mk-chip" data-price="2000000" aria-pressed="false">$1.5M&ndash;$3M</button>
+                  <button type="button" class="mk-chip" data-price="3500000" aria-pressed="false">$3M+</button>
+                </div>
+                <input type="text" id="mk-price" name="price" inputmode="numeric" pattern="\$\d{1,3}(,\d{3})+" title="Enter the price you'd sell for" autocomplete="off" required />
+                <p class="mk-field__hint">Rough number is fine. Only buyers close to your price are matched.</p>
               </div>
             </div>
 
@@ -690,6 +696,19 @@
     price.addEventListener('input', function () {
       var d = price.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
       price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+      syncChips(d);
+    });
+
+    /* Price chips fill the box with a number the owner can still edit. */
+    var chips = form.querySelectorAll('[data-price]');
+    function syncChips(digits) {
+      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-price') === digits)); });
+    }
+    chips.forEach(function (c) {
+      c.addEventListener('click', function () {
+        price.value = c.getAttribute('data-price');
+        price.dispatchEvent(new Event('input', { bubbles: true }));
+      });
     });
 
     /* "Do you have an agent?": Yes shows the agent fields (name, email and phone required); No skips them. */
