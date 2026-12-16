@@ -1132,3 +1132,44 @@
 @media (max-width: 860px) {
   .mk-next__list { grid-template-columns: 1fr; }
 }
+
+/* ============================================================
+   SELLER FORM (marketplace.html only)
+   Everything below is scoped to .mk--seller / .mk-form--seller,
+   so the buyer and thank-you pages keep their own layout.
+   ============================================================ */
+.mk .mk-field__error {
+  margin-top: 6px;
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #b3261e;
+}
+.mk-form--seller .mk-field__error[hidden] { display: none; }
+.mk-form--seller [aria-invalid="true"] { border-color: #b3261e; }
+
+/* The whole consent row is one tap target. */
+.mk-form--seller .mk-consent {
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 44px;
+  margin: 10px 0 8px;
+  padding: 8px 0;
+}
+.mk-form--seller .mk-consent input { width: 24px; height: 24px; margin: 0; }
+.mk-form--seller .mk-consent input:focus-visible { outline: 3px solid rgba(0,29,72,.35); outline-offset: 2px; }
+.mk-form--seller .mk-consent span { font-size: .84rem; }
+.mk-form--seller .mk-consent + .mk-field__error { margin: 0 0 12px; }
+.mk-form--seller .mk-consent ~ .mk-step__actions { margin-top: 0; }
+
+.mk-form--seller .mk-btn.is-loading::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  margin-left: 10px;
+  border: 2px solid rgba(255,255,255,.45);
+  border-top-color: var(--white);
+  border-radius: 50%;
+  animation: mkSpin .8s linear infinite;
+}
+@keyframes mkSpin { to { transform: rotate(360deg); } }

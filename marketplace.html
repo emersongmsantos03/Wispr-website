@@ -25,11 +25,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261215c" />
+  <link rel="stylesheet" href="marketplace.css?v=20261216a" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
-<body class="mk">
+<body class="mk mk--seller">
 
   <!-- ── HEADER ─────────────────────────────────────────── -->
   <header class="header">
@@ -75,7 +75,7 @@
           <p class="mk-form__sub" data-step-sub>So we can start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and find you a suitable buyer.</p>
         </div>
 
-        <form class="mk-form" data-lead-form data-thanks-url="marketplace-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
+        <form class="mk-form mk-form--seller" novalidate data-lead-form data-thanks-url="marketplace-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace consumer lead" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
@@ -225,7 +225,7 @@
             </div>
 
             <label class="mk-consent">
-              <input type="checkbox" id="mk-consent" name="contact_consent" value="Yes" required />
+              <input type="checkbox" id="mk-consent" name="contact_consent" value="Yes" autocomplete="off" required />
               <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about a buyer for my home. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
 
@@ -498,12 +498,80 @@
       if (assure) assure.hidden = n === TOTAL;
     }
 
-    function stepValid(n) {
-      var fields = form.querySelectorAll('[data-step="' + n + '"] input:not(:disabled), [data-step="' + n + '"] select:not(:disabled)');
-      for (var i = 0; i < fields.length; i++) {
-        if (!fields[i].checkValidity()) { fields[i].reportValidity(); return false; }
+    /* ── Errors: shown under each field, in our own words ──── */
+    var ERRORS = {
+      street_address: 'Enter your property address',
+      zip: 'Enter a 5-digit ZIP',
+      city: 'Enter your city',
+      state: 'Choose your state',
+      price: 'Enter the full price, like $750,000',
+      has_agent: 'Choose Yes or No',
+      agent_name: 'Enter your agent\'s name',
+      agent_phone: 'Enter a valid phone number',
+      agent_email: 'Enter a valid email address',
+      first_name: 'Enter your first name',
+      last_name: 'Enter your last name',
+      email: 'Enter a valid email address',
+      phone: 'Enter a valid phone number',
+      contact_consent: 'Please check the box to continue'
+    };
+
+    function problem(el) {
+      var value = el.value.trim();
+      var ok = el.checkValidity() && !(el.required && !value);
+      if (ok && el.type === 'email' && value) ok = /\.[a-z]{2,}$/i.test(value);
+      return ok ? '' : ERRORS[el.name] || 'Please check this field';
+    }
+
+    function showError(el, message) {
+      var id = 'mk-error-' + el.name;
+      var box = document.getElementById(id);
+      if (!box) {
+        if (!message) return;
+        box = document.createElement('p');
+        box.id = id;
+        box.className = 'mk-field__error';
+        var after = el.type === 'radio' ? el.closest('.mk-choice__opts') : el.closest('.mk-consent') || el;
+        after.insertAdjacentElement('afterend', box);
       }
-      return true;
+      box.textContent = message;
+      box.hidden = !message;
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', id);
+      } else {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
+    }
+
+    function stepFields(n) {
+      var seen = {};
+      return Array.prototype.filter.call(
+        form.querySelectorAll('[data-step="' + n + '"] input:not(:disabled), [data-step="' + n + '"] select:not(:disabled)'),
+        function (el) { /* a radio group counts once */
+          if (el.type !== 'radio') return true;
+          if (seen[el.name]) return false;
+          return (seen[el.name] = true);
+        });
+    }
+
+    function stepOk(n) {
+      return stepFields(n).every(function (el) { return !problem(el); });
+    }
+
+    /* Checks the step on screen: marks every bad field and goes to the first. */
+    function stepValid(n) {
+      var bad = stepFields(n).filter(function (el) {
+        if (el.offsetParent === null) return false;
+        var message = problem(el);
+        showError(el, message);
+        return message;
+      });
+      if (!bad.length) return true;
+      bad[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      bad[0].focus({ preventScroll: true });
+      return false;
     }
 
     function focusFirst(n) {
@@ -558,12 +626,29 @@
 
     /* Enter before the last step continues instead of submitting (runs before script.js). */
     document.addEventListener('submit', function (e) {
-      if (e.target === form && current < TOTAL) {
+      if (e.target !== form) return;
+      if (current < TOTAL) {
         e.preventDefault();
         e.stopPropagation();
         next();
+        return;
+      }
+      for (var n = 1; n <= TOTAL; n++) {
+        if (stepOk(n)) continue;
+        e.preventDefault();
+        e.stopPropagation();
+        if (n !== current) show(n);
+        stepValid(n);
+        return;
       }
     }, true);
+
+    /* A corrected field loses its error right away. */
+    ['input', 'change'].forEach(function (type) {
+      form.addEventListener(type, function (e) {
+        if (e.target.name && !problem(e.target)) showError(e.target, '');
+      });
+    });
 
     /* script.js resets the form after sending: return to step 1. */
     form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
