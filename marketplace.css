@@ -1257,3 +1257,8 @@
 /* Agent: name first, the rest on request */
 .mk-form--seller .mk-fields[hidden] { display: none; }
 .mk-form--seller [data-agent-more] { margin-top: 12px; }
+
+/* Keep focused fields clear of the sticky header */
+.mk--seller .mk-form__title:focus { outline: none; }
+.mk-form--seller input,
+.mk-form--seller select { scroll-margin: 110px 0 90px; }

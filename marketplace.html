@@ -71,7 +71,7 @@
 
       <div class="mk-hero__panel" id="get-matched">
         <div class="mk-form__head">
-          <h2 class="mk-form__title" data-step-title>Give us your address</h2>
+          <h2 class="mk-form__title" data-step-title tabindex="-1">Give us your address</h2>
           <p class="mk-form__sub" data-step-sub>So we can start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and find you a suitable buyer.</p>
         </div>
 
@@ -586,9 +586,19 @@
       return false;
     }
 
+    /* First field of the step. If that is a radio group, focus the title: no keyboard, and screen readers still follow. */
     function focusFirst(n) {
-      var el = form.querySelector('[data-step="' + n + '"] input:not([type=radio]):not(:disabled), [data-step="' + n + '"] input[type=radio]');
-      if (el) el.focus({ preventScroll: true });
+      var el = form.querySelector('[data-step="' + n + '"] input');
+      (el.type === 'radio' ? title : el).focus({ preventScroll: true });
+    }
+
+    /* New step: its title goes right below the sticky header (scroll-margin-top in the CSS). */
+    function arrive(n) {
+      var top = head.getBoundingClientRect().top;
+      if (window.innerWidth <= 1024 || top < 76 || top > window.innerHeight / 2) {
+        head.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+      focusFirst(n);
     }
 
     function next() {
@@ -608,12 +618,12 @@
       if (current === 1 && view === 'none' && !problem(zip)) setView('edit');
       if (!stepValid(current)) return;
       show(current + 1);
-      focusFirst(current);
+      arrive(current);
     }
 
     form.querySelectorAll('[data-step-next]').forEach(function (b) { b.addEventListener('click', next); });
     form.querySelectorAll('[data-step-back]').forEach(function (b) {
-      b.addEventListener('click', function () { show(current - 1); focusFirst(current); });
+      b.addEventListener('click', function () { show(current - 1); arrive(current); });
     });
 
     /* ZIP: digits only, 12345 or 12345-6789. */
