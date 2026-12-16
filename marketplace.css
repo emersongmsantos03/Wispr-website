@@ -246,24 +246,31 @@
   position: relative;
   z-index: 1;
   margin: 32px 0;
-  padding: clamp(24px, 2.2vw, 34px);
+  --panel-pad: clamp(24px, 2.2vw, 34px);
+  padding: var(--panel-pad);
   background: var(--white);
   border-radius: 6px;
   box-shadow: 0 40px 80px -30px rgba(0,8,24,.7), 0 2px 6px rgba(0,8,24,.15);
   scroll-margin-top: 84px;
+}
+/* Navy band: the step's instruction and what the visitor gets for it. */
+.mk-form__head {
+  margin: calc(var(--panel-pad) * -1) calc(var(--panel-pad) * -1) 22px;
+  padding: 24px var(--panel-pad) 22px;
+  background: var(--navy);
+  border-bottom: 3px solid var(--gold);
+  border-radius: 6px 6px 0 0;
 }
 .mk-form__title {
   font-family: var(--serif);
   font-size: clamp(1.5rem, 2vw, 1.85rem);
   font-weight: 600;
   line-height: 1.2;
-  color: var(--navy);
+  color: var(--white);
   margin-bottom: 8px;
   text-wrap: balance;
 }
-.mk .mk-form__sub { font-size: .96rem; line-height: 1.5; margin-bottom: 18px; }
-/* A step without a subline keeps the same gap above the progress bar. */
-.mk-form__sub[hidden] + .mk-form { margin-top: 18px; }
+.mk .mk-form__sub { margin: 0; font-size: 1.02rem; font-weight: 600; line-height: 1.45; color: #f1e4c4; text-wrap: balance; }
 
 .mk-field label {
   display: block;
@@ -902,9 +909,11 @@
 .mk main .brand-wis { color: var(--navy); }
 .mk main .brand-pr  { color: var(--gold); }
 .mk .mk-hero__copy .brand-wis,
+.mk .mk-form__head .brand-wis,
 .mk .mk-closing .brand-wis,
 .mk .mk-faq__card .brand-wis { color: var(--white); }
 .mk .mk-hero__copy .brand-pr,
+.mk .mk-form__head .brand-pr,
 .mk .mk-closing .brand-pr,
 .mk .mk-faq__card .brand-pr { color: #c9b07a; }
 .mk .mk-btn .brand-wis { color: var(--white); }
@@ -945,6 +954,7 @@
     box-shadow: none;
     background: transparent;
   }
+  .mk-form__head { margin: 0 0 22px; padding: 20px; border-radius: 6px; }
 
   .mk-faq__intro { position: static; }
 }

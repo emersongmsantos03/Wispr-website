@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261214c" />
+  <link rel="stylesheet" href="marketplace.css?v=20261215c" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -70,8 +70,10 @@
       </div>
 
       <div class="mk-hero__panel" id="get-matched">
-        <h2 class="mk-form__title" data-step-title>Give us your address</h2>
-        <p class="mk-form__sub" data-step-sub>And the price you'd sell for. We'll see which buyers are active right now.</p>
+        <div class="mk-form__head">
+          <h2 class="mk-form__title" data-step-title>Give us your address</h2>
+          <p class="mk-form__sub" data-step-sub>So we can start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and find you a suitable buyer.</p>
+        </div>
 
         <form class="mk-form" data-lead-form data-thanks-url="marketplace-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace consumer lead" />
@@ -286,17 +288,17 @@
             <li>
               <span class="mk-steps__num" aria-hidden="true">01</span>
               <h4>Give us your address</h4>
-              <p>And the price you'd sell for. We see which buyers are active near you right now.</p>
+              <p>So we can start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and find you a suitable buyer.</p>
             </li>
             <li>
               <span class="mk-steps__num" aria-hidden="true">02</span>
               <h4>Are you working with an agent?</h4>
-              <p>If you have one. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a buyer.</p>
+              <p>If you have an agent, you can keep them. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a buyer.</p>
             </li>
             <li>
               <span class="mk-steps__num" aria-hidden="true">03</span>
               <h4>Tell us who you are</h4>
-              <p>So we can alert you to the buyers already looking for a home like yours.</p>
+              <p>It's the only way we can alert you when we have a buyer.</p>
             </li>
           </ol>
           <div class="mk-rest">
@@ -475,9 +477,9 @@
     var LABELS = ['Your home', 'Your agent', 'Your contact details'];
     var TITLES = ['Give us your address', 'Are you working with an agent?', 'Tell us who you are'];
     var SUBS = [
-      'And the price you\'d sell for. We\'ll see which buyers are active right now.',
-      '',
-      'So we can alert you to the buyers already looking for a home like yours.'
+      'So we can start your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> and find you a suitable buyer.',
+      'If you have an agent, you can keep them.',
+      'It\'s the only way we can alert you when we have a buyer.'
     ];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
@@ -491,7 +493,7 @@
       label.textContent = 'Step ' + n + ' of ' + TOTAL + ' \u00b7 ' + LABELS[n - 1];
       bar.style.width = (n / TOTAL * 100) + '%';
       title.textContent = TITLES[n - 1];
-      sub.textContent = SUBS[n - 1];
+      sub.innerHTML = SUBS[n - 1]; /* fixed copy above; holds the styled rumr name */
       sub.hidden = !SUBS[n - 1];
       if (assure) assure.hidden = n === TOTAL;
     }

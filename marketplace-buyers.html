@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/buyers-hero.jpg" imagesrcset="images/buyers-hero-800.jpg 800w, images/buyers-hero-1400.jpg 1400w, images/buyers-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261210a" />
-  <link rel="stylesheet" href="marketplace.css?v=20261214c" />
+  <link rel="stylesheet" href="marketplace.css?v=20261215c" />
   <script src="tracking.js?v=20261210a" defer></script>
 </head>
 
@@ -70,8 +70,10 @@
       </div>
 
       <div class="mk-hero__panel" id="get-matched">
-        <h2 class="mk-form__title" data-step-title>Tell us what you want</h2>
-        <p class="mk-form__sub" data-step-sub>Where you'd live and what you'd spend. We check it against homes that aren't listed yet.</p>
+        <div class="mk-form__head">
+          <h2 class="mk-form__title" data-step-title>Tell us what you want</h2>
+          <p class="mk-form__sub" data-step-sub>So we can start your search and find you a suitable home before it's listed.</p>
+        </div>
 
         <form class="mk-form" data-lead-form data-thanks-url="marketplace-buyers-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace buyer lead" />
@@ -290,17 +292,17 @@
             <li>
               <span class="mk-steps__num" aria-hidden="true">01</span>
               <h4>Tell us what you want</h4>
-              <p>Only homes close to your budget are matched.</p>
+              <p>So we can start your search and find you a suitable home before it's listed.</p>
             </li>
             <li>
               <span class="mk-steps__num" aria-hidden="true">02</span>
               <h4>Are you working with an agent?</h4>
-              <p>If you have one. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a home.</p>
+              <p>If you have an agent, you can keep them. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a home.</p>
             </li>
             <li>
               <span class="mk-steps__num" aria-hidden="true">03</span>
               <h4>Tell us who you are</h4>
-              <p>So we can alert you when a home that fits comes up.</p>
+              <p>It's the only way we can alert you when we have a home that fits.</p>
             </li>
           </ol>
           <div class="mk-rest">
@@ -479,9 +481,9 @@
     var LABELS = ['Your search', 'Your agent', 'Your contact details'];
     var TITLES = ['Tell us what you want', 'Are you working with an agent?', 'Tell us who you are'];
     var SUBS = [
-      'Where you\'d live and what you\'d spend. We check it against homes that aren\'t listed yet.',
-      '',
-      'So we can alert you when a home that fits comes up.'
+      'So we can start your search and find you a suitable home before it\'s listed.',
+      'If you have an agent, you can keep them.',
+      'It\'s the only way we can alert you when we have a home that fits.'
     ];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
@@ -495,7 +497,7 @@
       label.textContent = 'Step ' + n + ' of ' + TOTAL + ' · ' + LABELS[n - 1];
       bar.style.width = (n / TOTAL * 100) + '%';
       title.textContent = TITLES[n - 1];
-      sub.textContent = SUBS[n - 1];
+      sub.innerHTML = SUBS[n - 1]; /* fixed copy above; holds the styled rumr name */
       sub.hidden = !SUBS[n - 1];
       if (assure) assure.hidden = n === TOTAL;
     }
