@@ -1320,3 +1320,86 @@
 @media (max-width: 600px) {
   .mk-form--seller [data-step="3"] .mk-field:not(.mk-field--full) { grid-column: span 1; }
 }
+
+/* ============================================================
+   SELLER PAGE, SIMPLE VERSION
+   One question per screen, large type and large buttons.
+   ============================================================ */
+.mk--seller .mk-progress { margin-bottom: 18px; scroll-margin-top: 88px; }
+.mk--seller .mk-progress__label { font-size: 1rem; }
+.mk--seller .mk-progress__bar { height: 6px; border-radius: 6px; }
+.mk--seller .mk-form__head { margin: 0 0 20px; padding: 0; background: none; border: 0; }
+.mk--seller .mk-form__title { margin-bottom: 6px; font-size: 1.75rem; color: var(--navy); }
+.mk.mk--seller .mk-form__sub { font-size: 1.08rem; font-weight: 400; color: var(--muted); }
+
+.mk-form--seller .mk-fields { gap: 16px 12px; }
+.mk-form--seller .mk-field label { margin-bottom: 6px; font-size: 1.02rem; }
+.mk-form--seller .mk-field input,
+.mk-form--seller .mk-field select { height: 54px; font-size: 18px; border-color: #9aa3b1; }
+.mk.mk--seller .mk-field__error { font-size: 1rem; }
+.mk-form--seller .mk-btn { min-height: 58px; font-size: 1.15rem; }
+.mk-form--seller .mk-btn[hidden] { display: none; }
+.mk-form--seller .mk-add { font-size: 1.02rem; }
+.mk-form--seller .mk-step__back { font-size: 1.05rem; min-height: 58px; }
+.mk--seller .mk-assure { justify-content: flex-start; gap: 6px 24px; }
+.mk--seller .mk-assure li { font-size: 1rem; padding-left: 20px; }
+.mk--seller .mk-assure li::before { top: 8px; }
+
+/* Answers: full-width buttons, one under the other */
+.mk-form--seller .mk-chips,
+.mk-form--seller .mk-choice__opts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.mk-form--seller .mk-chip,
+.mk-form--seller .mk-choice__opt {
+  justify-content: flex-start;
+  min-height: 60px;
+  padding: 0 18px;
+  border-color: #9aa3b1;
+  font-size: 1.15rem;
+  text-align: left;
+}
+.mk-form--seller .mk-choice__opt input { width: 24px; height: 24px; }
+.mk-form--seller [data-exact-add] { margin-top: 8px; }
+.mk-form--seller .mk-exact[hidden] { display: none; }
+
+.mk-form--seller [data-step="4"] .mk-field:not(.mk-field--full) { grid-column: span 6; }
+.mk-form--seller .mk-consent span { font-size: .9rem; }
+
+/* How it works */
+.mk-easy__title { margin-bottom: 28px; }
+.mk-easy {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 40px;
+  margin: 0 0 36px;
+  padding: 0;
+  list-style: none;
+}
+.mk-easy li { display: flex; gap: 16px; }
+.mk-easy__num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--navy);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--white);
+}
+.mk-easy h3 { margin-bottom: 4px; font-size: 1.2rem; font-weight: 700; line-height: 1.3; color: var(--navy); }
+.mk .mk-easy p { font-size: 1.08rem; line-height: 1.5; color: var(--ink); }
+.mk-easy__cta { min-height: 58px; min-width: 260px; font-size: 1.15rem; }
+
+@media (max-width: 860px) {
+  .mk-easy { grid-template-columns: minmax(0, 1fr); }
+  .mk--seller .mk-section { padding-top: 48px; padding-bottom: 56px; }
+}
+@media (max-width: 600px) {
+  .mk--seller .mk-hero__lede { display: block; margin-top: 10px; font-size: 1.05rem; line-height: 1.45; }
+  .mk--seller .mk-hero__panel { padding: 22px 0 36px; }
+  .mk--seller .mk-form__title { font-size: 1.6rem; }
+  .mk--seller .mk-assure { flex-direction: row; }
+  .mk-form--seller [data-step="4"] .mk-field:not(.mk-field--full) { grid-column: span 1; }
+  .mk-easy__cta { width: 100%; }
+}
