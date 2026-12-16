@@ -777,6 +777,19 @@
       submitted = true; /* valid: script.js sends it */
     }, true);
 
+    /* Checked when leaving a field, never while typing. Empty fields wait for Continue.
+       Skipped while a button is being pressed, so the page does not move under the finger. */
+    var pressing = false;
+    form.addEventListener('pointerdown', function (e) {
+      pressing = !!e.target.closest('button');
+      if (pressing) window.setTimeout(function () { pressing = false; }, 500);
+    });
+    form.addEventListener('focusout', function (e) {
+      var el = e.target;
+      if (pressing || !el.name || el.type === 'radio' || el.type === 'checkbox' || !el.value.trim()) return;
+      showError(el, problem(el));
+    });
+
     /* A corrected field loses its error right away. */
     ['input', 'change'].forEach(function (type) {
       form.addEventListener(type, function (e) {
