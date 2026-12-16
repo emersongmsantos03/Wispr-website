@@ -1227,33 +1227,6 @@
   .mk-form--seller .mk-field--state { grid-column: span 1; }
 }
 
-/* Price chips */
-.mk-chips {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 8px;
-}
-.mk-chip {
-  min-height: 44px;
-  padding: 0 8px;
-  border: 1px solid #cfd5df;
-  border-radius: 6px;
-  background: var(--white);
-  font-family: var(--sans);
-  font-size: .95rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.mk-chip:hover { border-color: #aeb7c5; }
-.mk-chip:focus-visible { outline: 3px solid rgba(0,29,72,.35); outline-offset: 2px; }
-.mk-chip[aria-pressed="true"] {
-  border-color: var(--navy);
-  background: var(--tint);
-  box-shadow: inset 0 0 0 1px var(--navy);
-  color: var(--navy);
-}
-
 /* Agent: name first, the rest on request */
 .mk-form--seller .mk-fields[hidden] { display: none; }
 .mk-form--seller [data-agent-more] { margin-top: 12px; }
@@ -1304,17 +1277,6 @@
   .mk--seller .mk-logo { width: 100%; height: 40px; object-fit: contain; object-position: center; }
 }
 
-/* Price: ranges, then an optional exact number */
-.mk-field__label {
-  display: block;
-  margin-bottom: 5px;
-  font-size: .84rem;
-  font-weight: 600;
-  color: var(--ink);
-}
-.mk-form--seller .mk-chips { margin-bottom: 0; }
-.mk-form--seller .mk-exact { margin-top: 16px; }
-
 /* First and last name share a row, on phones too */
 .mk-form--seller [data-step="3"] .mk-field:not(.mk-field--full) { grid-column: span 6; }
 @media (max-width: 600px) {
@@ -1346,9 +1308,7 @@
 .mk--seller .mk-assure li::before { top: 8px; }
 
 /* Answers: full-width buttons, one under the other */
-.mk-form--seller .mk-chips,
 .mk-form--seller .mk-choice__opts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-.mk-form--seller .mk-chip,
 .mk-form--seller .mk-choice__opt {
   justify-content: flex-start;
   min-height: 60px;
@@ -1358,8 +1318,7 @@
   text-align: left;
 }
 .mk-form--seller .mk-choice__opt input { width: 24px; height: 24px; }
-.mk-form--seller [data-exact-add] { margin-top: 8px; }
-.mk-form--seller .mk-exact[hidden] { display: none; }
+.mk-form--seller .mk-field--price input { height: 64px; font-size: 26px; font-weight: 600; }
 
 .mk-form--seller [data-step="4"] .mk-field:not(.mk-field--full) { grid-column: span 6; }
 .mk-form--seller .mk-consent span { font-size: .9rem; }

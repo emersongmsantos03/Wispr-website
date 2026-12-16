@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="(max-width: 600px) 50vw, 100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261216c" />
+  <link rel="stylesheet" href="marketplace.css?v=20261216d" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -140,23 +140,14 @@
           </div>
 
           <div class="mk-step" data-step="2" hidden>
-            <div class="mk-chips" data-ranges role="group" aria-label="Price range">
-              <button type="button" class="mk-chip" data-range="Under $750K" aria-pressed="false">Under $750,000</button>
-              <button type="button" class="mk-chip" data-range="$750K&ndash;$1.5M" aria-pressed="false">$750,000 to $1.5 million</button>
-              <button type="button" class="mk-chip" data-range="$1.5M&ndash;$3M" aria-pressed="false">$1.5 to $3 million</button>
-              <button type="button" class="mk-chip" data-range="$3M+" aria-pressed="false">Over $3 million</button>
+            <div class="mk-field mk-field--price">
+              <label for="mk-price">Your price</label>
+              <input type="text" id="mk-price" name="price" inputmode="numeric" placeholder="$" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="done" />
             </div>
-            <button type="button" class="mk-add" data-exact-add>I have an exact price</button>
-            <div class="mk-field mk-exact" data-exact-field hidden>
-              <label for="mk-price-exact">Your price</label>
-              <input type="text" id="mk-price-exact" data-name="price_exact" inputmode="numeric" placeholder="$" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" enterkeyhint="done" />
-            </div>
-            <!-- What is sent: the exact number if there is one, otherwise the range. -->
-            <input type="hidden" id="mk-price" name="price" />
 
             <div class="mk-step__actions">
               <button type="button" class="mk-step__back" data-step-back>Back</button>
-              <button type="button" class="mk-btn mk-btn--gold" data-step-next data-exact-next hidden>Continue</button>
+              <button type="button" class="mk-btn mk-btn--gold" data-step-next>Continue</button>
             </div>
           </div>
 
@@ -401,7 +392,7 @@
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
     var TITLES = ['Where is your home?', 'What price would you want?', 'Do you have a real estate agent?', 'How can we reach you?'];
-    var SUBS = ['Your address is never published.', 'A rough idea is fine.', 'If you do, you keep them.', 'So we can tell you when we have a buyer.'];
+    var SUBS = ['Your address is never published.', 'A rough number is fine.', 'If you do, you keep them.', 'So we can tell you when we have a buyer.'];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
     var head = document.querySelector('#get-matched .mk-progress');
@@ -442,8 +433,7 @@
       zip: 'Enter a 5-digit ZIP',
       city: 'Enter your city',
       state: 'Choose your state',
-      price: 'Choose one, or type your price',
-      price_exact: 'Enter the full price, like $850,000',
+      price: 'Enter the full price, like $850,000',
       has_agent: 'Choose Yes or No',
       agent_name: 'Enter your agent\'s name',
       agent_phone: 'Enter a valid phone number',
@@ -455,20 +445,15 @@
       contact_consent: 'Please check the box to continue'
     };
 
-    /* The exact-price box has no name, so it is not sent twice; price (hidden) carries the answer. */
-    function nameOf(el) { return el.name || el.getAttribute('data-name'); }
-
     function problem(el) {
-      if (el === price) return price.value ? '' : ERRORS.price;
       var value = el.value.trim();
       var ok = el.checkValidity() && !(el.required && !value);
       if (ok && el.type === 'email' && value) ok = /\.[a-z]{2,}$/i.test(value);
-      return ok ? '' : ERRORS[nameOf(el)] || 'Please check this field';
+      return ok ? '' : ERRORS[el.name] || 'Please check this field';
     }
 
     function showError(el, message) {
-      var id = 'mk-error-' + nameOf(el);
-      if (el === price) el = ranges;
+      var id = 'mk-error-' + el.name;
       var box = document.getElementById(id);
       if (!box) {
         if (!message) return;
@@ -507,16 +492,15 @@
     /* Checks the step on screen: marks every bad field and goes to the first. */
     function stepValid(n) {
       var bad = stepFields(n).filter(function (el) {
-        if (el !== price && el.offsetParent === null) return false;
+        if (el.offsetParent === null) return false;
         var message = problem(el);
         showError(el, message);
         return message;
       });
       if (!bad.length) return true;
-      track('rumr_validation_error', nameOf(bad[0]));
-      var first = bad[0] === price ? chips[0] : bad[0];
-      first.scrollIntoView({ block: 'center', behavior: 'instant' });
-      first.focus({ preventScroll: true });
+      track('rumr_validation_error', bad[0].name);
+      bad[0].scrollIntoView({ block: 'center', behavior: 'instant' });
+      bad[0].focus({ preventScroll: true });
       return false;
     }
 
@@ -643,51 +627,12 @@
       document.getElementById('mk-unit').focus();
     });
 
-    /* ── Price: a range is enough, an exact number is optional ──
-       The exact number wins when there is one, and moves the highlight to its range. */
+    /* Price: digits only, shown as $850,000. */
     var price = document.getElementById('mk-price');
-    var exact = document.getElementById('mk-price-exact');
-    var ranges = form.querySelector('[data-ranges]');
-    var chips = ranges.querySelectorAll('[data-range]');
-    var LIMITS = [749999, 1500000, 3000000, Infinity]; /* top of each range, in button order */
-    var range = '';
-
-    function setRange(text) {
-      range = text;
-      chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c.getAttribute('data-range') === text)); });
-      price.value = exact.value || range;
-      if (price.value) showError(price, '');
-    }
-    function exactRange() {
-      var n = Number(exact.value.replace(/\D/g, ''));
-      for (var i = 0; n > LIMITS[i]; i++);
-      return chips[i].getAttribute('data-range');
-    }
-    exact.addEventListener('input', function () {
-      var d = exact.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
-      exact.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
-      setRange(range);
+    price.addEventListener('input', function () {
+      var d = price.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
+      price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
     });
-    exact.addEventListener('blur', function () {
-      if (exact.value && !problem(exact)) { setRange(exactRange()); save(); }
-    });
-    /* One tap on a range answers the question and goes on. */
-    chips.forEach(function (c) {
-      c.addEventListener('click', function () {
-        exact.value = '';
-        showError(exact, '');
-        setRange(c.getAttribute('data-range'));
-        price.dispatchEvent(new Event('input', { bubbles: true }));
-        window.setTimeout(function () { if (current === 2 && price.value) next(); }, 200);
-      });
-    });
-    var exactAdd = form.querySelector('[data-exact-add]');
-    function openExact() {
-      form.querySelector('[data-exact-field]').hidden = false;
-      form.querySelector('[data-exact-next]').hidden = false;
-      exactAdd.hidden = true;
-    }
-    exactAdd.addEventListener('click', function () { openExact(); exact.focus(); });
 
     /* "Do you have an agent?": Yes asks for the agent's name and email, the rest is optional; No skips it all. */
     var agentYes = form.querySelector('[data-agent-yes]');
@@ -735,7 +680,7 @@
       if (e.key !== 'Enter' || e.isComposing || el.tagName !== 'INPUT') return;
       e.preventDefault();
       var stops = form.querySelectorAll('[data-step="' + current + '"] input, [data-step="' + current + '"] select, ' +
-        '[data-step="' + current + '"] [data-range]:first-child, [data-step="' + current + '"] .mk-btn');
+        '[data-step="' + current + '"] .mk-btn');
       for (var i = 0; i < stops.length; i++) {
         var after = el.compareDocumentPosition(stops[i]) & Node.DOCUMENT_POSITION_FOLLOWING;
         if (!after || stops[i].offsetParent === null || stops[i].disabled || stops[i].type === 'radio') continue;
@@ -774,7 +719,7 @@
     });
     form.addEventListener('focusout', function (e) {
       var el = e.target;
-      if (!nameOf(el) || el.type === 'radio' || el.type === 'checkbox') return;
+      if (!el.name || el.type === 'radio' || el.type === 'checkbox') return;
       if (document.activeElement === el) return; /* only switched to another app or tab */
       window.setTimeout(function () {
         if (el.offsetParent === null || el.disabled || document.activeElement === el) return;
@@ -785,17 +730,17 @@
     /* A corrected field loses its error right away. */
     ['input', 'change'].forEach(function (type) {
       form.addEventListener(type, function (e) {
-        if (nameOf(e.target) && !problem(e.target)) showError(e.target, '');
+        if (e.target.name && !problem(e.target)) showError(e.target, '');
       });
     });
 
     /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); setRange(''); }, 0); });
+    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); }, 0); });
 
     /* ── Progress survives a reload (in-app browsers reload often) ──
        Kept in this tab only, cleared once sent. Consent is never
        restored: it has to be given again. */
-    var SAVE_KEY = 'rumr_seller_form_3';
+    var SAVE_KEY = 'rumr_seller_form_4';
     var submitted = false;
 
     function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey' && el.name !== 'contact_consent'; }
@@ -807,7 +752,7 @@
         if (saved(el) && (el.type !== 'radio' || el.checked)) values[el.name] = el.value;
       });
       try {
-        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, range: range, exact: exact.value, values: values, fired: fired }));
+        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, values: values, fired: fired }));
       } catch (e) { /* private mode */ }
     }
 
@@ -828,10 +773,7 @@
       });
       if (v.unit) openUnit();
       if (v.agent_phone) openAgentMore();
-      if (data.exact) openExact();
       syncAgent();
-      exact.value = data.exact || '';
-      setRange(data.range || '');
       if (data.view === 'found' && city.value || data.view === 'edit') {
         lookedUp = zip.value.slice(0, 5);
         setView(data.view);
