@@ -212,7 +212,7 @@
             </div>
 
             <label class="mk-consent">
-              <input type="checkbox" id="mk-consent" name="contact_consent" value="Yes" autocomplete="off" required />
+              <input type="checkbox" id="mk-consent" name="contact_consent" value="Yes" autocomplete="off" required checked />
               <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about a buyer for my home. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
 
@@ -736,18 +736,20 @@
     form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); }, 0); });
 
     /* ── Progress survives a reload (in-app browsers reload often) ──
-       Kept in this tab only, cleared once sent. Consent is never
-       restored: it has to be given again. */
+       Kept in this tab only, cleared once sent. The consent box starts
+       ticked, so a reload must not re-tick it for someone who cleared it. */
     var SAVE_KEY = 'rumr_seller_form_5';
     var submitted = false;
 
-    function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey' && el.name !== 'contact_consent'; }
+    function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey'; }
 
     function save() {
       if (submitted) return;
       var values = {};
       Array.prototype.forEach.call(form.elements, function (el) {
-        if (saved(el) && (el.type !== 'radio' || el.checked)) values[el.name] = el.value;
+        if (!saved(el)) return;
+        if (el.type === 'checkbox') values[el.name] = el.checked ? el.value : '';
+        else if (el.type !== 'radio' || el.checked) values[el.name] = el.value;
       });
       try {
         window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, values: values, fired: fired }));
@@ -766,7 +768,7 @@
       fired = data.fired || {};
       Array.prototype.forEach.call(form.elements, function (el) {
         if (!saved(el) || typeof v[el.name] !== 'string') return;
-        if (el.type === 'radio') el.checked = el.value === v[el.name];
+        if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === v[el.name];
         else el.value = v[el.name];
       });
       if (v.unit) openUnit();
