@@ -1368,7 +1368,9 @@
 /* Below the form */
 .mk--seller .mk-trust { border-color: var(--hair); }
 .mk--seller .mk-trust__brands > p { font-weight: 500; color: var(--muted); }
+.mk--seller .mk-about,
 .mk--seller .mk-process { background: var(--ivory); }
+.mk--seller .mk-about { padding-bottom: 0; }
 .mk-easy__photo { display: none; }
 .mk-easy__title { margin-bottom: 28px; }
 .mk-easy {
