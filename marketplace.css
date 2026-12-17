@@ -1174,7 +1174,7 @@
 }
 @keyframes mkSpin { to { transform: rotate(360deg); } }
 
-/* Phones: headline, then the form, on the first screen. */
+/* Phones: compact form and headline. */
 .mk--seller .mk-form__head { scroll-margin-top: 76px; }
 @media (max-width: 600px) {
   .mk--seller .mk-hero__media { min-height: 0; }
@@ -1420,11 +1420,18 @@
   .mk-easy { grid-template-columns: minmax(0, 1fr); }
   .mk--seller .mk-section { padding-top: 48px; padding-bottom: 52px; }
 }
+/* Tablets and phones: the form comes first, the photo and headline below it */
+@media (max-width: 1024px) {
+  .mk--seller .mk-hero__panel { grid-row: 1; border-radius: 0; box-shadow: none; }
+  .mk--seller .mk-hero__media,
+  .mk--seller .mk-hero__copy { grid-row: 2; }
+}
 @media (max-width: 600px) {
-  /* Headline on a warm white ground instead of over a dark photo */
-  .mk--seller .mk-hero__media { display: none; }
-  .mk--seller .mk-hero { background: linear-gradient(var(--ivory) 0, var(--ivory) 190px, var(--white) 250px); }
-  .mk--seller .mk-hero__copy { padding: 24px 0 0; }
+  /* Headline on a warm white band instead of over a dark photo */
+  .mk--seller .mk-hero__media { background: var(--ivory); }
+  .mk--seller .mk-hero__media::after,
+  .mk--seller .mk-hero__img { display: none; }
+  .mk--seller .mk-hero__copy { padding: 36px 0 40px; }
   .mk--seller .mk-hero__title { font-size: 1.85rem; line-height: 1.15; color: var(--navy); }
   .mk--seller .mk-hero__title-sub { margin-top: 6px; font-size: 1.05rem; color: var(--gold-deep); }
   .mk.mk--seller .mk-hero__copy .brand-wis { color: var(--navy); }

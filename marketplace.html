@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" media="(min-width: 601px)" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="(max-width: 600px) 50vw, 100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261216g" />
+  <link rel="stylesheet" href="marketplace.css?v=20261217a" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -52,7 +52,7 @@
 
   <main>
 
-    <!-- ── HERO: photo + form ─────────────────────────────── -->
+    <!-- ── HERO: form first, then headline (side by side on laptops) ── -->
     <section class="mk-hero">
       <div class="mk-hero__media">
         <picture>
@@ -60,13 +60,6 @@
           <source media="(max-width: 600px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
           <img src="images/marketplace-hero.jpg" srcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="(max-width: 600px) 50vw, 100vw" alt="Two-story family home with lit windows at dusk" class="mk-hero__img" width="2400" height="1600" fetchpriority="high" />
         </picture>
-      </div>
-
-      <div class="mk-hero__copy">
-          <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
-          <h1 class="mk-hero__title">Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>.<br /> Get an offer. <span class="mk-hero__title-sub">Before you sign a listing agreement.</span></h1>
-          <p class="mk-hero__lede">Thinking of selling? We look for a buyer before you list your home.</p>
-          <p class="mk-hero__reach">Available in all 50 states</p>
       </div>
 
       <div class="mk-hero__panel" id="get-matched">
@@ -228,6 +221,13 @@
           </ul>
         </form>
         <iframe class="form-frame" name="marketplace-submit-frame" title="Form submission" aria-hidden="true"></iframe>
+      </div>
+
+      <div class="mk-hero__copy">
+          <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
+          <h1 class="mk-hero__title">Start a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>.<br /> Get an offer. <span class="mk-hero__title-sub">Before you sign a listing agreement.</span></h1>
+          <p class="mk-hero__lede">Thinking of selling? We look for a buyer before you list your home.</p>
+          <p class="mk-hero__reach">Available in all 50 states</p>
       </div>
     </section>
 
@@ -437,8 +437,8 @@
     var steps = form.querySelectorAll('[data-step]');
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
-    var TITLES = ['Tell us about your home', 'Do you have a real estate agent?', 'How can we reach you?'];
-    var SUBS = ['Your address is never published.', 'If you do, you keep them.', 'So we can tell you when we have a buyer.'];
+    var TITLES = ['Tell us about your home', 'Do you have a real estate agent?', 'Last step!'];
+    var SUBS = ['Your address is never published.', 'If you do, you keep them.', 'We need your contact info when we find you a buyer.'];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
     var head = document.querySelector('#get-matched .mk-progress');
