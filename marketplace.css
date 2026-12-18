@@ -452,7 +452,8 @@
   color: var(--navy);
 }
 .mk .mk-trusted__text { font-size: .86rem; line-height: 1.5; color: var(--ink); }
-[data-step="3"] .mk-fields { margin-bottom: 0; }
+[data-step="3"] .mk-fields,
+.mk-form--seller [data-step="2"] .mk-fields { margin-bottom: 0; }
 .mk-step { animation: mkStepIn .3s var(--ease); }
 @keyframes mkStepIn {
   from { opacity: 0; transform: translateX(10px); }
@@ -1192,11 +1193,6 @@
   .mk--seller .mk-progress { margin-bottom: 14px; }
 }
 
-/* Step 1: street, ZIP (city and state filled in), price */
-.mk-form--seller .mk-field--street,
-.mk-form--seller .mk-field--unit { grid-column: 1 / -1; }
-.mk-form--seller .mk-field--city { grid-column: span 8; }
-.mk-form--seller .mk-field--state { grid-column: span 4; }
 .mk-add {
   display: inline-flex;
   align-items: center;
@@ -1210,22 +1206,7 @@
 }
 .mk-add:hover { color: var(--gold-deep); }
 .mk-add:focus-visible { outline: 3px solid rgba(0,29,72,.35); outline-offset: 2px; }
-.mk-add[hidden], .mk-place[hidden] { display: none; }
-.mk-form--seller .mk-field--street .mk-add { margin-bottom: -8px; }
-.mk .mk-place {
-  grid-column: span 8;
-  align-self: end;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink);
-}
-@media (max-width: 600px) {
-  .mk .mk-place { grid-column: span 1; }
-  .mk-form--seller .mk-field--city,
-  .mk-form--seller .mk-field--state { grid-column: span 1; }
-}
+.mk-add[hidden] { display: none; }
 
 /* Agent: name first, the rest on request */
 .mk-form--seller .mk-fields[hidden] { display: none; }
@@ -1278,9 +1259,9 @@
 }
 
 /* First and last name share a row, on phones too */
-.mk-form--seller [data-step="3"] .mk-field:not(.mk-field--full) { grid-column: span 6; }
+.mk-form--seller [data-step="2"] .mk-field:not(.mk-field--full) { grid-column: span 6; }
 @media (max-width: 600px) {
-  .mk-form--seller [data-step="3"] .mk-field:not(.mk-field--full) { grid-column: span 1; }
+  .mk-form--seller [data-step="2"] .mk-field:not(.mk-field--full) { grid-column: span 1; }
 }
 
 /* ============================================================
@@ -1339,14 +1320,9 @@
 .mk-form--seller .mk-btn[hidden] { display: none; }
 .mk-form--seller .mk-add { font-size: .92rem; font-weight: 500; color: var(--gold-deep); text-decoration: none; }
 .mk-form--seller .mk-add:hover { text-decoration: underline; }
-.mk.mk--seller .mk-place { font-size: .98rem; font-weight: 500; }
 .mk-form--seller .mk-step__back { min-height: 52px; font-size: 1rem; font-weight: 500; color: var(--muted); }
 .mk--seller .mk-assure { justify-content: flex-start; gap: 6px 22px; margin-top: 16px; padding-top: 0; border-top: 0; }
 .mk--seller .mk-assure li { font-size: .9rem; }
-
-/* "Add unit" sits on the label line, so address, ZIP and price fit the first screen */
-.mk-form--seller .mk-field--street { position: relative; }
-.mk-form--seller .mk-field--street .mk-add { position: absolute; top: -11px; right: 0; margin: 0; }
 
 /* Agent: two full-width answers */
 .mk-form--seller .mk-choice__opts { grid-template-columns: minmax(0, 1fr); gap: 10px; }
