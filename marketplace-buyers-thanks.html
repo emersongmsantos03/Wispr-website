@@ -55,6 +55,9 @@
           Agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> can now see what you're looking for and check it against
           homes that aren't listed yet. You haven't signed anything.
         </p>
+        <p class="mk-hero__lede mk-thanks__redirect">
+          Taking you to <a href="https://wisprwithlara.com">wisprwithlara.com</a> to see homes for sale…
+        </p>
       </div>
 
       <aside class="mk-thanks__card" aria-labelledby="browse-title">
@@ -96,6 +99,21 @@
   </main>
 
   <script src="script.js?v=20261210a" defer></script>
+  <script>
+    /* Send the buyer on to wisprwithlara.com. Wait for the page (and the
+       ad pixels in tracking.js) to load so the Lead conversion still counts. */
+    (function () {
+      var LARA_URL = 'https://wisprwithlara.com';
+      var gone = false;
+      function go() {
+        if (gone) return;
+        gone = true;
+        window.location.replace(LARA_URL);
+      }
+      window.addEventListener('load', function () { window.setTimeout(go, 1500); });
+      window.setTimeout(go, 6000);
+    })();
+  </script>
 
   <!-- ── FOOTER ────────────────────────────────────────── -->
   <footer class="footer">
