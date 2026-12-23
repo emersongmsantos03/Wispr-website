@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wispr Marketplace | Start a rumr. Get an Offer Before You Sign a Listing Agreement</title>
-  <meta name="description" content="Start a rumr. Get an offer before you sign a listing agreement. Tell us how to reach you, and agents on the Wispr network who are working with buyers do the rest." />
+  <meta name="description" content="Start a rumr. Get an offer before you sign a listing agreement. Give us your address and the price you want, and agents on the Wispr network who are working with buyers do the rest." />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Wispr Marketplace" />
   <meta property="og:title" content="Start a rumr. Get an offer before you sign a listing agreement." />
-  <meta property="og:description" content="Tell agents with buyers you'd consider selling. No listing, no showings, nothing to sign." />
+  <meta property="og:description" content="Tell agents with buyers you'd consider selling. Give us your address and price. No listing, no showings, nothing to sign." />
   <meta property="og:url" content="https://emersongmsantos03.github.io/Wispr-website/marketplace.html" />
   <meta property="og:image" content="https://emersongmsantos03.github.io/Wispr-website/images/rumr-share.jpg" />
   <meta property="og:image:width" content="1200" />
@@ -16,7 +16,7 @@
   <meta property="og:image:alt" content="Two-story family home with lit windows at dusk" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Start a rumr. Get an offer before you sign a listing agreement." />
-  <meta name="twitter:description" content="Tell agents with buyers you'd consider selling. No listing, no showings, nothing to sign." />
+  <meta name="twitter:description" content="Tell agents with buyers you'd consider selling. Give us your address and price. No listing, no showings, nothing to sign." />
   <meta name="twitter:image" content="https://emersongmsantos03.github.io/Wispr-website/images/rumr-share.jpg" />
   <link rel="icon" type="image/png" href="images/Fav Icon.png" />
   <link rel="apple-touch-icon" href="images/Fav Icon.png" />
@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" media="(min-width: 601px)" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="(max-width: 600px) 50vw, 100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261218a" />
+  <link rel="stylesheet" href="marketplace.css?v=20261222a" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -85,16 +85,63 @@
           <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
           <div class="mk-progress" aria-live="polite">
-            <span class="mk-progress__label" data-step-label>Step 1 of 2</span>
+            <span class="mk-progress__label" data-step-label>Step 1 of 3</span>
             <span class="mk-progress__bar"><span data-step-bar></span></span>
           </div>
 
           <div class="mk-form__head">
-            <h2 class="mk-form__title" data-step-title tabindex="-1">Do you have a real estate agent?</h2>
-            <p class="mk-form__sub" data-step-sub>If you do, you keep them.</p>
+            <h2 class="mk-form__title" data-step-title tabindex="-1">Tell us about your home</h2>
+            <p class="mk-form__sub" data-step-sub>Your address is never published.</p>
           </div>
 
           <div class="mk-step" data-step="1">
+            <div class="mk-fields">
+              <div class="mk-field mk-field--street">
+                <label for="mk-street">Home Address <span class="mk-req" aria-hidden="true">*</span></label>
+                <input type="text" id="mk-street" name="street_address" autocomplete="street-address" required enterkeyhint="next" />
+                <button type="button" class="mk-add" data-unit-add>+ Add Unit/Apt</button>
+              </div>
+              <div class="mk-field mk-field--unit" data-unit-field hidden>
+                <label for="mk-unit">Unit <span class="mk-optional">(optional)</span></label>
+                <input type="text" id="mk-unit" name="unit" autocomplete="address-line2" enterkeyhint="next" />
+              </div>
+              <div class="mk-field mk-field--zip">
+                <label for="mk-zip">ZIP Code <span class="mk-req" aria-hidden="true">*</span></label>
+                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}" title="Enter a 5-digit ZIP code" maxlength="5" required enterkeyhint="next" />
+              </div>
+              <p class="mk-place" data-place aria-live="polite" hidden><span data-place-text></span> <button type="button" class="mk-add" data-place-edit aria-label="Edit city and state">Edit</button></p>
+              <div class="mk-field mk-field--city" data-place-field hidden>
+                <label for="mk-city">City</label>
+                <input type="text" id="mk-city" name="city" autocomplete="address-level2" required enterkeyhint="next" />
+              </div>
+              <div class="mk-field mk-field--state" data-place-field hidden>
+                <label for="mk-state">State</label>
+                <select id="mk-state" name="state" autocomplete="address-level1" required>
+                  <option value="" disabled></option>
+                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option selected>CA</option>
+                  <option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option>
+                  <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option>
+                  <option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
+                  <option>MD</option><option>MA</option><option>MI</option><option>MN</option><option>MS</option>
+                  <option>MO</option><option>MT</option><option>NE</option><option>NV</option><option>NH</option>
+                  <option>NJ</option><option>NM</option><option>NY</option><option>NC</option><option>ND</option>
+                  <option>OH</option><option>OK</option><option>OR</option><option>PA</option><option>RI</option>
+                  <option>SC</option><option>SD</option><option>TN</option><option>TX</option><option>UT</option>
+                  <option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option>
+                  <option>WY</option>
+                </select>
+              </div>
+              <div class="mk-field mk-field--full mk-field--price">
+                <label for="mk-price">What price would you sell for? <span class="mk-req" aria-hidden="true">*</span></label>
+                <input type="text" id="mk-price" name="price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="done" />
+                <p class="mk-field__hint">A rough number is fine.</p>
+              </div>
+            </div>
+
+            <button type="button" class="mk-btn mk-btn--gold mk-btn--block mk-step__next" data-step-next>Continue</button>
+          </div>
+
+          <div class="mk-step" data-step="2" hidden>
             <fieldset class="mk-choice">
               <legend class="mk-choice__q visually-hidden">Do you have a real estate agent?</legend>
               <div class="mk-choice__opts">
@@ -132,11 +179,12 @@
             </div>
 
             <div class="mk-step__actions">
+              <button type="button" class="mk-step__back" data-step-back>Back</button>
               <button type="button" class="mk-btn mk-btn--gold" data-step-next data-agent-next hidden>Continue</button>
             </div>
           </div>
 
-          <div class="mk-step" data-step="2" hidden>
+          <div class="mk-step" data-step="3" hidden>
             <div class="mk-fields">
               <div class="mk-field">
                 <label for="mk-first-name">First name</label>
@@ -226,7 +274,7 @@
         <ol class="mk-easy">
           <li>
             <span class="mk-easy__num" aria-hidden="true">1</span>
-            <div><h3>Tell us how to reach you</h3><p>Your contact details, and your agent's if you have one.</p></div>
+            <div><h3>Tell us about your home</h3><p>Your address and the price you'd want.</p></div>
           </li>
           <li>
             <span class="mk-easy__num" aria-hidden="true">2</span>
@@ -389,8 +437,8 @@
     var steps = form.querySelectorAll('[data-step]');
     var label = form.querySelector('[data-step-label]');
     var bar = form.querySelector('[data-step-bar]');
-    var TITLES = ['Do you have a real estate agent?', 'Last Step!'];
-    var SUBS = ['If you do, you keep them.', 'How do we contact you with a buyer?'];
+    var TITLES = ['Tell us about your home', 'Do you have a real estate agent?', 'Last Step!'];
+    var SUBS = ['Your address is never published.', 'If you do, you keep them.', 'How do we contact you with a buyer?'];
     var title = document.querySelector('#get-matched [data-step-title]');
     var sub = document.querySelector('#get-matched [data-step-sub]');
     var head = document.querySelector('#get-matched .mk-progress');
@@ -427,6 +475,11 @@
 
     /* ── Errors: shown under each field, in our own words ──── */
     var ERRORS = {
+      street_address: 'Enter your property address',
+      zip: 'Enter a 5-digit ZIP',
+      city: 'Enter your city',
+      state: 'Choose your state',
+      price: 'Enter the full price, like $850,000',
       has_agent: 'Choose Yes or No',
       agent_name: 'Enter your agent\'s name',
       agent_phone: 'Enter a valid phone number',
@@ -517,6 +570,19 @@
 
     function next() {
       if (current >= TOTAL) return;
+      if (current === 1 && lookup) { /* ZIP lookup still running: wait for it (3 seconds at most) */
+        var button = form.querySelector('[data-step="1"] [data-step-next]');
+        if (button.disabled) return;
+        button.disabled = true;
+        button.classList.add('is-loading');
+        lookup.then(function () {
+          button.disabled = false;
+          button.classList.remove('is-loading');
+          next();
+        });
+        return;
+      }
+      if (current === 1 && view === 'none' && !problem(zip)) setView('edit');
       if (!stepValid(current)) return;
       trackOnce('rumr_step' + current + '_complete');
       show(current + 1);
@@ -527,6 +593,91 @@
     form.querySelectorAll('[data-step-next]').forEach(function (b) { b.addEventListener('click', next); });
     form.querySelectorAll('[data-step-back]').forEach(function (b) {
       b.addEventListener('click', function () { show(current - 1); save(); arrive(current); });
+    });
+
+    /* ZIP: 5 digits. */
+    var zip = document.getElementById('mk-zip');
+    zip.addEventListener('input', function () {
+      zip.value = zip.value.replace(/\D/g, '').slice(0, 5);
+      zipChanged();
+    });
+
+    /* ── City and state come from the ZIP ────────────────────
+       view: 'none' (no ZIP yet), 'found' ("San Marcos, CA · Edit")
+       or 'edit' (both fields open, also when the lookup fails). */
+    var city = document.getElementById('mk-city');
+    var state = document.getElementById('mk-state');
+    var place = form.querySelector('[data-place]');
+    var view = 'none';
+    var lookedUp = '';
+    var lookup = null; /* promise while a lookup is running */
+
+    function setView(v) {
+      view = v;
+      place.hidden = v !== 'found';
+      form.querySelector('[data-place-text]').textContent = v === 'found' ? city.value + ', ' + state.value + ' \u00b7' : '';
+      form.querySelectorAll('[data-place-field]').forEach(function (el) { el.hidden = v !== 'edit'; });
+    }
+
+    /* Free ZIP service, no key. Only the ZIP is sent. Resolves to null on any failure. */
+    function findPlace(five) {
+      if (!window.fetch || !window.AbortController) return Promise.resolve(null);
+      var abort = new AbortController();
+      var timer = window.setTimeout(function () { abort.abort(); }, 3000);
+      return fetch('https://api.zippopotam.us/us/' + five, { signal: abort.signal, credentials: 'omit', referrerPolicy: 'no-referrer' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          var p = data && data.places && data.places[0];
+          return p ? { city: p['place name'], state: p['state abbreviation'] } : null;
+        })
+        .catch(function () { return null; })
+        .then(function (found) { window.clearTimeout(timer); return found; });
+    }
+
+    function zipChanged() {
+      var five = zip.value.slice(0, 5);
+      if (five === lookedUp) return;
+      if (view === 'found') { city.value = ''; state.value = 'CA'; setView('none'); }
+      lookedUp = '';
+      lookup = null;
+      if (five.length < 5) return;
+      lookedUp = five;
+      var mine = lookup = findPlace(five).then(function (found) {
+        if (lookup !== mine) return; /* the ZIP changed meanwhile */
+        lookup = null;
+        var typing = document.activeElement === city || document.activeElement === state;
+        var known = found && found.city &&
+          Array.prototype.some.call(state.options, function (o) { return o.value === found.state; });
+        if (!known || typing) { setView('edit'); return; }
+        city.value = found.city;
+        state.value = found.state;
+        showError(city, '');
+        showError(state, '');
+        setView('found');
+        save();
+      });
+    }
+
+    form.querySelector('[data-place-edit]').addEventListener('click', function () {
+      setView('edit');
+      city.focus();
+    });
+
+    var unitAdd = form.querySelector('[data-unit-add]');
+    function openUnit() {
+      form.querySelector('[data-unit-field]').hidden = false;
+      unitAdd.hidden = true;
+    }
+    unitAdd.addEventListener('click', function () {
+      openUnit();
+      document.getElementById('mk-unit').focus();
+    });
+
+    /* Price: digits only, shown as $850,000. */
+    var price = document.getElementById('mk-price');
+    price.addEventListener('input', function () {
+      var d = price.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
+      price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
     });
 
     /* "Do you have an agent?": Yes asks for the agent's name and email, the rest is optional; No skips it all. */
@@ -566,7 +717,7 @@
       if (!tapped) return;
       tapped = false;
       var no = e.target;
-      window.setTimeout(function () { if (current === 1 && no.checked) next(); }, 150);
+      window.setTimeout(function () { if (current === 2 && no.checked) next(); }, 150);
     });
 
     /* Enter goes to the next field, and from the last one to the button. It never sends the form. */
@@ -630,12 +781,12 @@
     });
 
     /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
+    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); }, 0); });
 
     /* ── Progress survives a reload (in-app browsers reload often) ──
        Kept in this tab only, cleared once sent. The consent box starts
        ticked, so a reload must not re-tick it for someone who cleared it. */
-    var SAVE_KEY = 'rumr_seller_form_6';
+    var SAVE_KEY = 'rumr_seller_form_5';
     var submitted = false;
 
     function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey'; }
@@ -649,7 +800,7 @@
         else if (el.type !== 'radio' || el.checked) values[el.name] = el.value;
       });
       try {
-        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, values: values, fired: fired }));
+        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ step: current, view: view, values: values, fired: fired }));
       } catch (e) { /* private mode */ }
     }
 
@@ -668,8 +819,15 @@
         if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === v[el.name];
         else el.value = v[el.name];
       });
+      if (v.unit) openUnit();
       if (v.agent_phone) openAgentMore();
       syncAgent();
+      if (data.view === 'found' && city.value || data.view === 'edit') {
+        lookedUp = zip.value.slice(0, 5);
+        setView(data.view);
+      } else {
+        zipChanged(); /* reloaded in the middle of a lookup */
+      }
       /* Never past a step that is not complete. */
       var step = 1;
       while (step < data.step && step < TOTAL && stepOk(step)) step++;
