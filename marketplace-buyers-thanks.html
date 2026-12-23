@@ -110,8 +110,13 @@
         gone = true;
         window.location.replace(LARA_URL);
       }
-      window.addEventListener('load', function () { window.setTimeout(go, 1500); });
-      window.setTimeout(go, 6000);
+      /* Show the thank-you page for 2 seconds, then go (or as soon as the
+         page finishes loading after that), never later than 4 seconds. */
+      window.setTimeout(function () {
+        if (document.readyState === 'complete') go();
+        else window.addEventListener('load', go);
+      }, 2000);
+      window.setTimeout(go, 4000);
     })();
   </script>
 
