@@ -1192,11 +1192,12 @@
   .mk--seller .mk-progress { margin-bottom: 14px; }
 }
 
-/* Step 1: street, ZIP (city and state filled in), price */
+/* Step 1: street; ZIP | State | City (State and City open once the ZIP is in); price */
 .mk-form--seller .mk-field--street,
 .mk-form--seller .mk-field--unit { grid-column: 1 / -1; }
-.mk-form--seller .mk-field--city { grid-column: span 8; }
-.mk-form--seller .mk-field--state { grid-column: span 4; }
+.mk-form--seller .mk-field--zip { grid-column: span 4; }
+.mk-form--seller .mk-field--state { grid-column: span 3; }
+.mk-form--seller .mk-field--city { grid-column: span 5; }
 .mk-add {
   display: inline-flex;
   align-items: center;
@@ -1210,21 +1211,13 @@
 }
 .mk-add:hover { color: var(--gold-deep); }
 .mk-add:focus-visible { outline: 3px solid rgba(0,29,72,.35); outline-offset: 2px; }
-.mk-add[hidden], .mk-place[hidden] { display: none; }
+.mk-add[hidden] { display: none; }
 .mk-form--seller .mk-field--street .mk-add { margin-bottom: -8px; }
-.mk .mk-place {
-  grid-column: span 8;
-  align-self: end;
-  min-height: 44px;
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: var(--ink);
-}
+/* Phones: ZIP and State share a row, City gets the full width */
 @media (max-width: 600px) {
-  .mk .mk-place { grid-column: span 1; }
-  .mk-form--seller .mk-field--city,
+  .mk-form--seller .mk-field--zip,
   .mk-form--seller .mk-field--state { grid-column: span 1; }
+  .mk-form--seller .mk-field--city { grid-column: 1 / -1; }
 }
 
 /* Agent: name first, the rest on request */
@@ -1339,7 +1332,6 @@
 .mk-form--seller .mk-btn[hidden] { display: none; }
 .mk-form--seller .mk-add { font-size: .92rem; font-weight: 500; color: var(--gold-deep); text-decoration: none; }
 .mk-form--seller .mk-add:hover { text-decoration: underline; }
-.mk.mk--seller .mk-place { font-size: .98rem; font-weight: 500; }
 .mk-form--seller .mk-step__back { min-height: 52px; font-size: 1rem; font-weight: 500; color: var(--muted); }
 .mk--seller .mk-assure { justify-content: flex-start; gap: 6px 22px; margin-top: 16px; padding-top: 0; border-top: 0; }
 .mk--seller .mk-assure li { font-size: .9rem; }

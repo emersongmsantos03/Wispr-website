@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" media="(min-width: 601px)" href="images/marketplace-hero.jpg" imagesrcset="images/marketplace-hero-800.jpg 800w, images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" imagesizes="(max-width: 600px) 50vw, 100vw" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="marketplace.css?v=20261222a" />
+  <link rel="stylesheet" href="marketplace.css?v=20261222b" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -107,18 +107,13 @@
               </div>
               <div class="mk-field mk-field--zip">
                 <label for="mk-zip">ZIP Code <span class="mk-req" aria-hidden="true">*</span></label>
-                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}" title="Enter a 5-digit ZIP code" maxlength="5" required enterkeyhint="next" />
-              </div>
-              <p class="mk-place" data-place aria-live="polite" hidden><span data-place-text></span> <button type="button" class="mk-add" data-place-edit aria-label="Edit city and state">Edit</button></p>
-              <div class="mk-field mk-field--city" data-place-field hidden>
-                <label for="mk-city">City</label>
-                <input type="text" id="mk-city" name="city" autocomplete="address-level2" required enterkeyhint="next" />
+                <input type="text" id="mk-zip" name="zip" autocomplete="postal-code" inputmode="numeric" pattern="\d{5}(-\d{4})?" title="Enter a 5-digit ZIP code" maxlength="10" required enterkeyhint="next" />
               </div>
               <div class="mk-field mk-field--state" data-place-field hidden>
-                <label for="mk-state">State</label>
+                <label for="mk-state">State <span class="mk-req" aria-hidden="true">*</span></label>
                 <select id="mk-state" name="state" autocomplete="address-level1" required>
-                  <option value="" disabled></option>
-                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option selected>CA</option>
+                  <option value="" disabled selected></option>
+                  <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
                   <option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option>
                   <option>GA</option><option>HI</option><option>ID</option><option>IL</option><option>IN</option>
                   <option>IA</option><option>KS</option><option>KY</option><option>LA</option><option>ME</option>
@@ -130,6 +125,10 @@
                   <option>VT</option><option>VA</option><option>WA</option><option>WV</option><option>WI</option>
                   <option>WY</option>
                 </select>
+              </div>
+              <div class="mk-field mk-field--city" data-place-field hidden>
+                <label for="mk-city">City <span class="mk-req" aria-hidden="true">*</span></label>
+                <input type="text" id="mk-city" name="city" autocomplete="address-level2" required enterkeyhint="next" />
               </div>
               <div class="mk-field mk-field--full mk-field--price">
                 <label for="mk-price">What price would you sell for? <span class="mk-req" aria-hidden="true">*</span></label>
@@ -582,7 +581,7 @@
         });
         return;
       }
-      if (current === 1 && view === 'none' && !problem(zip)) setView('edit');
+      if (current === 1 && view === 'none') setView('edit');
       if (!stepValid(current)) return;
       trackOnce('rumr_step' + current + '_complete');
       show(current + 1);
@@ -595,27 +594,25 @@
       b.addEventListener('click', function () { show(current - 1); save(); arrive(current); });
     });
 
-    /* ZIP: 5 digits. */
+    /* ZIP: 5 digits, or ZIP+4 (12345-6789). */
     var zip = document.getElementById('mk-zip');
     zip.addEventListener('input', function () {
-      zip.value = zip.value.replace(/\D/g, '').slice(0, 5);
+      var d = zip.value.replace(/\D/g, '').slice(0, 9);
+      zip.value = d.length > 5 ? d.slice(0, 5) + '-' + d.slice(5) : d;
       zipChanged();
     });
 
-    /* ── City and state come from the ZIP ────────────────────
-       view: 'none' (no ZIP yet), 'found' ("San Marcos, CA · Edit")
-       or 'edit' (both fields open, also when the lookup fails). */
+    /* ── State and City: they open next to the ZIP once it has 5 digits,
+       and are filled in from the ZIP. What the person typed is kept. ── */
     var city = document.getElementById('mk-city');
     var state = document.getElementById('mk-state');
-    var place = form.querySelector('[data-place]');
-    var view = 'none';
+    var view = 'none'; /* 'none' (no ZIP yet) or 'edit' (State and City open) */
     var lookedUp = '';
     var lookup = null; /* promise while a lookup is running */
+    var filled = { city: '', state: '' }; /* what the lookup put in */
 
     function setView(v) {
       view = v;
-      place.hidden = v !== 'found';
-      form.querySelector('[data-place-text]').textContent = v === 'found' ? city.value + ', ' + state.value + ' \u00b7' : '';
       form.querySelectorAll('[data-place-field]').forEach(function (el) { el.hidden = v !== 'edit'; });
     }
 
@@ -636,8 +633,8 @@
 
     function zipChanged() {
       var five = zip.value.slice(0, 5);
+      if (five.length === 5 && view === 'none') setView('edit');
       if (five === lookedUp) return;
-      if (view === 'found') { city.value = ''; state.value = 'CA'; setView('none'); }
       lookedUp = '';
       lookup = null;
       if (five.length < 5) return;
@@ -645,23 +642,20 @@
       var mine = lookup = findPlace(five).then(function (found) {
         if (lookup !== mine) return; /* the ZIP changed meanwhile */
         lookup = null;
-        var typing = document.activeElement === city || document.activeElement === state;
-        var known = found && found.city &&
-          Array.prototype.some.call(state.options, function (o) { return o.value === found.state; });
-        if (!known || typing) { setView('edit'); return; }
-        city.value = found.city;
-        state.value = found.state;
-        showError(city, '');
-        showError(state, '');
-        setView('found');
+        if (!found || !found.city) return;
+        var known = Array.prototype.some.call(state.options, function (o) { return o.value === found.state; });
+        /* Only replace an empty value or one we filled in ourselves. */
+        if (known && (!state.value || state.value === filled.state)) {
+          state.value = filled.state = found.state;
+          showError(state, '');
+        }
+        if (!city.value.trim() || city.value === filled.city) {
+          city.value = filled.city = found.city;
+          showError(city, '');
+        }
         save();
       });
     }
-
-    form.querySelector('[data-place-edit]').addEventListener('click', function () {
-      setView('edit');
-      city.focus();
-    });
 
     var unitAdd = form.querySelector('[data-unit-add]');
     function openUnit() {
@@ -781,12 +775,12 @@
     });
 
     /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; setView('none'); }, 0); });
+    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); lookedUp = ''; lookup = null; filled = { city: '', state: '' }; setView('none'); }, 0); });
 
     /* ── Progress survives a reload (in-app browsers reload often) ──
        Kept in this tab only, cleared once sent. The consent box starts
        ticked, so a reload must not re-tick it for someone who cleared it. */
-    var SAVE_KEY = 'rumr_seller_form_5';
+    var SAVE_KEY = 'rumr_seller_form_7';
     var submitted = false;
 
     function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey'; }
@@ -822,9 +816,9 @@
       if (v.unit) openUnit();
       if (v.agent_phone) openAgentMore();
       syncAgent();
-      if (data.view === 'found' && city.value || data.view === 'edit') {
+      if (data.view === 'edit' || city.value) {
         lookedUp = zip.value.slice(0, 5);
-        setView(data.view);
+        setView('edit');
       } else {
         zipChanged(); /* reloaded in the middle of a lookup */
       }
