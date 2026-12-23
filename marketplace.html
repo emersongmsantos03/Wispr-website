@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/seller-hero.jpg" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="seller.css?v=20261223b" />
+  <link rel="stylesheet" href="seller.css?v=20261223c" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -191,7 +191,7 @@
             <div class="sl-fields">
               <div class="sl-field">
                 <label for="sl-street">Street address</label>
-                <input type="text" id="sl-street" name="street_address" placeholder="Start typing your address" autocomplete="street-address" required enterkeyhint="next" />
+                <input type="text" id="sl-street" name="street_address" placeholder="123 Main St" autocomplete="street-address" required enterkeyhint="next" />
               </div>
               <div class="sl-field">
                 <label for="sl-city">City</label>
@@ -221,7 +221,7 @@
             </div>
 
             <label class="sl-consent">
-              <input type="checkbox" id="sl-consent" name="contact_consent" value="Yes" autocomplete="off" required checked />
+              <input type="checkbox" id="sl-consent" name="contact_consent" value="Yes" autocomplete="off" required />
               <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about a buyer for my home. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
 
@@ -677,8 +677,8 @@
 
     /* ── What was typed survives a reload (in-app browsers reload often) ──
        Kept in this tab only, cleared once sent. The consent box starts
-       ticked, so a reload must not re-tick it for someone who cleared it. */
-    var SAVE_KEY = 'rumr_seller_form_8';
+       unticked: the person ticks it themselves. */
+    var SAVE_KEY = 'rumr_seller_form_9';
 
     function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey'; }
 

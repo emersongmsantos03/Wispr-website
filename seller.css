@@ -173,7 +173,7 @@
   text-decoration: none;
 }
 .sl-menu .sl-menu__cta { margin-top: 12px; border-top: 0; }
-.sl-menu .sl-menu__cta a { color: #fff; padding: 14px 24px; }
+.sl-menu .sl-menu__cta a { display: flex; color: #fff; padding: 14px 24px; }
 
 .sl-links { display: none; }
 @media (min-width: 900px) {
