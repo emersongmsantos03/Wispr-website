@@ -1213,11 +1213,22 @@
 .mk-add:focus-visible { outline: 3px solid rgba(0,29,72,.35); outline-offset: 2px; }
 .mk-add[hidden] { display: none; }
 .mk-form--seller .mk-field--street .mk-add { margin-bottom: -8px; }
-/* Phones: ZIP and State share a row, City gets the full width */
+/* Phones: ZIP | State | City stay on one row, as on desktop */
 @media (max-width: 600px) {
-  .mk-form--seller .mk-field--zip,
-  .mk-form--seller .mk-field--state { grid-column: span 1; }
-  .mk-form--seller .mk-field--city { grid-column: 1 / -1; }
+  .mk-form--seller [data-step="1"] .mk-fields { grid-template-columns: minmax(0, 10fr) minmax(0, 6fr) minmax(0, 10fr); column-gap: 8px; }
+  .mk-form--seller [data-step="1"] .mk-field { grid-column: 1 / -1; }
+  .mk-form--seller [data-step="1"] .mk-field--zip { grid-column: 1; }
+  .mk-form--seller [data-step="1"] .mk-field--state { grid-column: 2; }
+  .mk-form--seller [data-step="1"] .mk-field--city { grid-column: 3; }
+  .mk-form--seller [data-step="1"] .mk-field--zip input,
+  .mk-form--seller [data-step="1"] .mk-field--city input { padding-left: 10px; padding-right: 6px; font-size: 16px; }
+  .mk-form--seller [data-step="1"] .mk-field--state select { padding-left: 10px; padding-right: 20px; font-size: 16px; background-position: right 6px center; }
+  .mk-form--seller [data-step="1"] .mk-field--zip label,
+  .mk-form--seller [data-step="1"] .mk-field--state label,
+  .mk-form--seller [data-step="1"] .mk-field--city label,
+  .mk-form--seller [data-step="1"] .mk-field--zip .mk-field__error,
+  .mk-form--seller [data-step="1"] .mk-field--state .mk-field__error,
+  .mk-form--seller [data-step="1"] .mk-field--city .mk-field__error { white-space: nowrap; }
 }
 
 /* Agent: name first, the rest on request */
@@ -1326,7 +1337,7 @@
 .mk-form--seller .mk-field input:focus,
 .mk-form--seller .mk-field select:focus { border-color: var(--gold-btn); box-shadow: 0 0 0 3px rgba(138,115,69,.16); }
 .mk-form--seller .mk-field [aria-invalid="true"] { border-color: #b3261e; }
-.mk.mk--seller .mk-field__error { font-size: .92rem; font-weight: 500; }
+.mk.mk--seller .mk-field__error { font-size: .88rem; font-weight: 400; color: #d0342c; }
 .mk.mk--seller .mk-field__hint { font-size: .9rem; }
 .mk-form--seller .mk-btn { min-height: 52px; font-size: 1.05rem; }
 .mk-form--seller .mk-btn[hidden] { display: none; }
