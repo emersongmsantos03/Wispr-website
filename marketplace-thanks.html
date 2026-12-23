@@ -55,6 +55,9 @@
           Your <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> is now in the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill. Agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> who are working with buyers can
           see it. Nothing is listed, and you haven't signed anything.
         </p>
+        <p class="mk-hero__lede mk-thanks__redirect">
+          Taking you to <a href="https://wisprwithlara.com">wisprwithlara.com</a>…
+        </p>
       </div>
 
       <aside class="mk-thanks__card" aria-labelledby="browse-title">
@@ -96,6 +99,21 @@
   </main>
 
   <script src="script.js?v=20261204c" defer></script>
+  <script>
+    /* Send the seller on to wisprwithlara.com. Wait for the page (and the
+       ad pixels in tracking.js) to load so the Lead conversion still counts. */
+    (function () {
+      var LARA_URL = 'https://wisprwithlara.com';
+      var gone = false;
+      function go() {
+        if (gone) return;
+        gone = true;
+        window.location.replace(LARA_URL);
+      }
+      window.addEventListener('load', function () { window.setTimeout(go, 1500); });
+      window.setTimeout(go, 6000);
+    })();
+  </script>
 
   <!-- ── FOOTER ────────────────────────────────────────── -->
   <footer class="footer">
