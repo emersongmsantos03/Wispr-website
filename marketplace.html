@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/seller-hero.jpg" />
   <link rel="stylesheet" href="index.css?v=20261204c" />
-  <link rel="stylesheet" href="seller.css?v=20261223c" />
+  <link rel="stylesheet" href="seller.css?v=20261223d" />
   <script src="tracking.js?v=20261204c" defer></script>
 </head>
 
@@ -74,7 +74,11 @@
     <!-- ── HERO: photo, headline, price; the form screens open here ── -->
     <section class="sl-hero">
       <div class="sl-hero__media">
-        <img src="images/seller-hero.jpg" alt="White cottage-style home with black shutters and flower boxes" width="780" height="392" fetchpriority="high" />
+        <!-- Phones: the cottage photo above the headline. Laptops: the dusk photo behind the headline and form. -->
+        <picture>
+          <source media="(min-width: 900px)" srcset="images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="100vw" />
+          <img src="images/seller-hero.jpg" alt="" width="780" height="392" fetchpriority="high" />
+        </picture>
       </div>
 
       <div class="sl-hero__body">
@@ -232,6 +236,19 @@
       </div>
     </section>
 
+    <!-- ── BROKERAGES (laptops only) ──────────────────────── -->
+    <section class="sl-trust" aria-label="The wispr network">
+      <div class="sl-wrap sl-trust__inner">
+        <p>Advisors from leading brokerages work on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span></p>
+        <div class="sl-trust__logos">
+          <img src="images/partners/coldwell-banker.png" alt="Coldwell Banker" class="sl-logo--cb" loading="lazy" decoding="async" />
+          <img src="images/partners/compass-logo.png" alt="Compass" class="sl-logo--compass" loading="lazy" decoding="async" />
+          <img src="images/partners/exp-realty-logo-black.png" alt="eXp Realty" class="sl-logo--exp" loading="lazy" decoding="async" />
+          <img src="images/partners/Engel%20%26%20Volkers.png" alt="Engel &amp; Völkers" class="sl-logo--ev" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+
     <!-- ── WHAT IS A RUMR + KEEP IT SECRET ────────────────── -->
     <section class="sl-rumr" id="what-is-rumr">
       <div class="sl-rumr__what">
@@ -239,7 +256,10 @@
         <p class="sl-lead">It tells agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> that you're open to sell, and at what price. If one has a buyer, you hear about it before you sign a listing agreement.</p>
       </div>
       <div class="sl-rumr__photo">
-        <img src="images/seller-door.jpg" alt="A homeowner opens her front door to two smiling young women" width="780" height="500" loading="lazy" decoding="async" />
+        <picture>
+          <source media="(min-width: 900px)" srcset="images/marketplace-sellers.jpg" />
+          <img src="images/seller-door.jpg" alt="" width="780" height="500" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <div class="sl-rumr__secret">
         <h2>Keep it secret from your nosy neighbors.</h2>
@@ -303,7 +323,10 @@
     <!-- ── CLOSING ────────────────────────────────────────── -->
     <section class="sl-closing">
       <div class="sl-closing__photo">
-        <img src="images/seller-closing.jpg" alt="" width="780" height="440" loading="lazy" decoding="async" />
+        <picture>
+          <source media="(min-width: 900px)" srcset="images/marketplace-hero-1400.jpg 1400w, images/marketplace-hero.jpg 2400w" sizes="100vw" />
+          <img src="images/seller-closing.jpg" alt="" width="780" height="440" loading="lazy" decoding="async" />
+        </picture>
       </div>
       <div class="sl-closing__body sl-dark">
         <h2 class="sl-h2">Open to sell?</h2>

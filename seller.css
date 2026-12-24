@@ -4,7 +4,9 @@
    Loads after index.css (reset, brand wordmark, footer).
 
    PHONE   one column: photo, headline, price, then the sections.
-   LAPTOP  the same sections, side by side where they pair up.
+   LAPTOP  the same sections; photos as on the live page: behind the
+           hero (form in a card), half-bleed beside "What is a rumr",
+           behind the closing. Brokerage logos under the hero.
    FORM    the price is asked on the page. "Find a buyer" opens
            three screens (agent, contact, home) that replace the
            page, with a back arrow and a progress bar on top.
@@ -42,6 +44,7 @@
 .sl main p { font-family: var(--sans); color: var(--muted); line-height: 1.6; }
 .sl h1, .sl h2, .sl h3 { font-family: var(--serif); color: var(--navy); letter-spacing: -.01em; text-wrap: balance; }
 .sl main img { height: auto; }
+.sl main picture { display: block; }
 
 /* Wordmark: navy on white, white on navy */
 .sl .brand-wis { color: var(--navy); }
@@ -236,22 +239,94 @@
 }
 .sl-note .brand-wis, .sl-note .brand-pr { font-size: 1.1em; }
 
+/* Laptop: the photo fills the hero behind a navy wash, the headline
+   sits on it in white and the price goes in a white card on the right. */
 @media (min-width: 900px) {
   .sl-hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy);
+  }
+  .sl-hero__media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .sl-hero__media picture { height: 100%; }
+  .sl .sl-hero__media img {
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: center 60%;
+  }
+  .sl-hero__media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 26, 73, .82) 0%, rgba(0, 26, 73, .6) 45%, rgba(0, 26, 73, .22) 100%);
+  }
+  .sl-hero__body {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 56px var(--gutter) 72px;
-    gap: 64px;
+    grid-template-columns: minmax(0, 1fr) 440px;
+    gap: 72px;
     align-items: center;
+    max-width: var(--max);
+    min-height: min(720px, calc(100vh - var(--head-h)));
+    margin: 0 auto;
+    padding: 88px var(--gutter) 96px;
   }
-  .sl-hero__media { order: 2; }
-  .sl-hero__media img {
-    aspect-ratio: 3 / 2;
-    border-radius: 4px;
+  .sl-hero__intro { max-width: 560px; }
+  .sl .sl-hero__title { color: #fff; }
+  .sl .sl-hero__lede {
+    margin-top: 18px;
+    color: rgba(255, 255, 255, .88);
+    font-size: 1.1875rem;
   }
-  .sl-hero__body { padding: 0; max-width: 500px; }
+  .sl-form {
+    padding: 36px 32px 30px;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 60px rgba(0, 10, 30, .28);
+  }
+  .sl-price { margin-top: 0; }
+}
+
+/* Brokerage logos under the hero (laptops only) */
+.sl-trust { display: none; }
+@media (min-width: 900px) {
+  .sl-trust {
+    display: block;
+    padding: 36px 0;
+    border-bottom: 1px solid var(--hair);
+  }
+  .sl-trust__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+  }
+  .sl-trust p {
+    flex: none;
+    max-width: 210px;
+    font-size: .9rem;
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .sl-trust__logos {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  .sl .sl-trust__logos img {
+    width: auto;
+    filter: grayscale(1) contrast(1.1);
+    opacity: .75;
+  }
+  .sl .sl-logo--cb      { height: 30px; }
+  .sl .sl-logo--compass { height: 22px; }
+  .sl .sl-logo--exp     { height: 46px; }
+  .sl .sl-logo--ev      { height: 42px; }
 }
 
 /* ── Fields (price and the three screens) ───────────────── */
@@ -403,10 +478,19 @@
   max-width: 560px;
   margin: 0 auto;
   padding: 0;
+  background: none;
 }
 .sl.is-flow .sl-hero__body {
+  display: block;
+  min-height: 0;
   max-width: none;
   padding: 36px var(--gutter) 56px;
+}
+.sl.is-flow .sl-form {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
 }
 @media (min-width: 900px) {
   .sl.is-flow .sl-hero__body { padding-top: 64px; }
@@ -438,19 +522,23 @@
 }
 .sl-rumr__secret p { margin-top: 12px; }
 
+/* Laptop: the photo runs to the left edge of the screen, half the width */
 @media (min-width: 900px) {
   .sl-rumr {
-    grid-template-areas: "what photo" "secret photo";
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    --edge-pad: max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter)));
+    grid-template-areas: "photo what" "photo secret";
+    grid-template-columns: 1fr 1fr;
     grid-template-rows: auto 1fr;
-    column-gap: 64px;
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 96px var(--gutter);
+    border-top: 0;
   }
-  .sl-rumr__what { padding: 0 0 48px; }
-  .sl-rumr__secret { padding: 48px 0 0; border-top: 1px solid var(--hair); }
-  .sl .sl-rumr__photo img { height: 100%; min-height: 420px; border-radius: 4px; }
+  .sl-rumr__what { padding: 104px var(--edge-pad) 44px 80px; }
+  .sl-rumr__secret {
+    margin: 0 var(--edge-pad) 0 80px;
+    padding: 44px 0 104px;
+    border-top: 1px solid var(--hair);
+  }
+  .sl-rumr__photo picture { height: 100%; }
+  .sl .sl-rumr__photo img { height: 100%; min-height: 560px; aspect-ratio: auto; }
 }
 
 /* Navy band: Buyers first, agreements second */
@@ -551,17 +639,36 @@
 .sl-closing__body h2 { font-size: clamp(2.3rem, 1.8rem + 2vw, 3.4rem); }
 .sl-closing__body p { margin-top: 10px; color: rgba(255,255,255,.82) !important; }
 .sl-closing__body .sl-btn { margin-top: 30px; }
+/* Laptop: the photo fills the band behind a navy wash, text centred on it */
 @media (min-width: 900px) {
-  .sl-closing { display: grid; grid-template-columns: 1fr 1fr; }
-  .sl .sl-closing__photo img { height: 100%; min-height: 440px; aspect-ratio: auto; }
-  .sl-closing__body {
+  .sl-closing {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy);
+  }
+  .sl-closing__photo {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .sl-closing__photo picture { height: 100%; }
+  .sl .sl-closing__photo img { height: 100%; aspect-ratio: auto; object-position: center 60%; }
+  .sl-closing__photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 26, 73, .72);
+  }
+  .sl .sl-closing__body {
     display: flex;
     flex-direction: column;
-    justify-content: center;
-    padding: 72px max(var(--gutter), calc((100vw - var(--max)) / 2 + var(--gutter))) 72px 72px;
+    align-items: center;
+    padding: 150px var(--gutter);
+    background: none;
+    text-align: center;
   }
-  .sl-closing__body > * { max-width: 440px; }
-  .sl-closing__body .sl-btn { width: auto; align-self: flex-start; min-width: 240px; }
+  .sl-closing__body > * { max-width: 640px; }
+  .sl-closing__body .sl-btn { width: auto; min-width: 240px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
