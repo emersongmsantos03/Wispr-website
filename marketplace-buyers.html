@@ -3,79 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Wispr Marketplace | Find a Home Before It Hits Zillow</title>
-  <meta name="description" content="Tell us where you want to live and what you'd spend. Agents on the Wispr network know homeowners who'd sell to the right buyer, before those homes are ever listed." />
+  <title>Find a Home Before It Hits Zillow | wispr</title>
+  <meta name="description" content="Open to buy? Agents on wispr know homeowners who would sell to the right buyer. Tell us the most you would spend. wispr is a private network of agents." />
   <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Wispr Marketplace" />
-  <meta property="og:title" content="Tell us what you want. See it first. Before it hits Zillow." />
-  <meta property="og:description" content="Agents on Wispr know homeowners who'd sell to the right buyer. Tell us where you want to live and your budget. Nothing to sign." />
+  <meta property="og:site_name" content="wispr" />
+  <meta property="og:title" content="Find a home before it hits Zillow." />
+  <meta property="og:description" content="Open to buy? Agents on wispr know homeowners who'd sell to the right buyer." />
   <meta property="og:url" content="https://emersongmsantos03.github.io/Wispr-website/marketplace-buyers.html" />
   <meta property="og:image" content="https://emersongmsantos03.github.io/Wispr-website/images/buyers-share.jpg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Family home with a three-car garage and lit windows at dusk" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Tell us what you want. See it first. Before it hits Zillow." />
-  <meta name="twitter:description" content="Agents on Wispr know homeowners who'd sell to the right buyer. Tell us where you want to live and your budget. Nothing to sign." />
+  <meta name="twitter:title" content="Find a home before it hits Zillow." />
+  <meta name="twitter:description" content="Open to buy? Agents on wispr know homeowners who'd sell to the right buyer." />
   <meta name="twitter:image" content="https://emersongmsantos03.github.io/Wispr-website/images/buyers-share.jpg" />
   <link rel="icon" type="image/png" href="images/Fav Icon.png" />
   <link rel="apple-touch-icon" href="images/Fav Icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;800;900&family=Public+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/buyers-hero.jpg" imagesrcset="images/buyers-hero-800.jpg 800w, images/buyers-hero-1400.jpg 1400w, images/buyers-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261210a" />
-  <link rel="stylesheet" href="marketplace.css?v=20261215c" />
+  <link rel="stylesheet" href="seller.css?v=20261223d" />
   <script src="tracking.js?v=20261210a" defer></script>
 </head>
 
-<body class="mk">
+<body class="sl">
 
-  <!-- ── HEADER ─────────────────────────────────────────── -->
-  <header class="header">
-    <nav class="nav mk-nav" aria-label="Main">
-      <a href="index.html" class="nav__logo">
-        <img src="images/wispr_navy.png" alt="Wispr" class="nav__logo-img" id="nav-logo" />
-      </a>
+  <!-- ── HEADER: logo and menu; on the form screens, back arrow and progress ── -->
+  <header class="sl-header">
+    <div class="sl-header__bar">
+      <button type="button" class="sl-back" data-step-back aria-label="Back">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
 
-      <ul class="mk-nav__links">
+      <a href="marketplace-buyers.html" class="sl-logo"><img src="images/wispr_navy.png" alt="wispr" width="1920" height="780" /></a>
+
+      <nav class="sl-links" aria-label="Main">
+        <ul>
+          <li><a href="#what-is-rumr">What is a rumr?</a></li>
+          <li><a href="#how-it-works">How it works</a></li>
+          <li><a href="#faq">Good to know</a></li>
+        </ul>
+        <a href="#get-matched" class="sl-btn">Find a home</a>
+      </nav>
+
+      <button type="button" class="sl-menu-btn" aria-expanded="false" aria-controls="sl-menu" aria-label="Menu" data-menu-btn>
+        <svg class="sl-bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 6.5h18M3 12h18M3 17.5h18"/></svg>
+        <svg class="sl-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="sl-menu" id="sl-menu" hidden>
+      <ul>
+        <li><a href="#what-is-rumr">What is a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>?</a></li>
         <li><a href="#how-it-works">How it works</a></li>
-        <li><a href="#your-agent">Your agent</a></li>
-        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#what-is-wispr">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</a></li>
+        <li><a href="#faq">Good to know</a></li>
+        <li><a href="marketplace.html">Looking to sell?</a></li>
+        <li class="sl-menu__cta"><a href="#get-matched" class="sl-btn">Find a home</a></li>
       </ul>
+    </div>
 
-      <div class="mk-nav__actions">
-        <a href="#get-matched" class="mk-btn mk-btn--navy mk-btn--sm"><span>Start your search</span></a>
-      </div>
-    </nav>
+    <div class="sl-progress" aria-hidden="true"><span data-step-bar></span></div>
   </header>
 
   <main>
 
-    <!-- ── HERO: photo + form ─────────────────────────────── -->
-    <section class="mk-hero">
-      <div class="mk-hero__media">
-        <img src="images/buyers-hero.jpg" srcset="images/buyers-hero-800.jpg 800w, images/buyers-hero-1400.jpg 1400w, images/buyers-hero.jpg 2400w" sizes="100vw" alt="Family home with a three-car garage and lit windows at dusk" class="mk-hero__img" width="2400" height="1600" fetchpriority="high" />
+    <!-- ── HERO: photo, headline, price; the form screens open here ── -->
+    <section class="sl-hero">
+      <div class="sl-hero__media">
+        <!-- Phones: above the headline. Laptops: behind the headline and form. -->
+        <picture>
+          <img src="images/buyers-hero.jpg" srcset="images/buyers-hero-800.jpg 800w, images/buyers-hero-1400.jpg 1400w, images/buyers-hero.jpg 2400w" sizes="100vw" alt="" width="2400" height="1600" fetchpriority="high" />
+        </picture>
       </div>
 
-      <div class="mk-hero__copy">
-          <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
-          <h1 class="mk-hero__title">Tell us what you want.<br /> See it first. <span class="mk-hero__title-sub">Before it hits Zillow.</span></h1>
-          <p class="mk-hero__lede">
-            It's simple. Tell us where you want to live and what you'd spend, and we do
-            the rest. Our network of agents knows homeowners who'd sell to the right buyer,
-            before those homes are ever listed.
-          </p>
-          <p class="mk-hero__reach">Available in all 50 states</p>
-      </div>
-
-      <div class="mk-hero__panel" id="get-matched">
-        <div class="mk-form__head">
-          <h2 class="mk-form__title" data-step-title>Tell us what you want</h2>
-          <p class="mk-form__sub" data-step-sub>So we can start your search and find you a suitable home before it's listed.</p>
+      <div class="sl-hero__body">
+        <div class="sl-hero__intro">
+          <h1 class="sl-hero__title">Find a home before it hits Zillow.</h1>
+          <p class="sl-hero__lede">Open to buy? Our agents know homeowners who'd sell to the right buyer.</p>
         </div>
 
-        <form class="mk-form" data-lead-form data-thanks-url="marketplace-buyers-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
+        <form class="sl-form" novalidate data-lead-form data-thanks-url="marketplace-buyers-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
           <input type="hidden" name="_subject" value="New Wispr Marketplace buyer lead" />
           <input type="hidden" name="_template" value="table" />
           <input type="hidden" name="_captcha" value="false" />
@@ -96,20 +107,29 @@
           <input type="hidden" name="referrer" data-attribution />
           <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
 
-          <div class="mk-progress" aria-live="polite">
-            <span class="mk-progress__label" data-step-label>Step 1 of 3 &middot; Your search</span>
-            <span class="mk-progress__bar"><span data-step-bar></span></span>
+          <p class="visually-hidden" aria-live="polite" data-step-live></p>
+
+          <!-- 1. Budget, on the page -->
+          <div class="sl-price" data-step="1" id="get-matched">
+            <label for="sl-price" class="sl-price__label">What's the most you'd spend? <span>Rough is fine.</span></label>
+            <input type="text" id="sl-price" name="max_price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="go" />
+            <button type="button" class="sl-btn" data-step-next>Find a home</button>
+            <p class="sl-note"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> is a private network of agents. These homes aren't publicly listed.</p>
           </div>
 
-          <div class="mk-step" data-step="1">
-            <div class="mk-fields">
-              <div class="mk-field mk-field--area">
-                <label for="mk-area">Where do you want to live?</label>
-                <input type="text" id="mk-area" name="area" placeholder="City, neighborhood or ZIP" autocomplete="off" required />
+          <!-- 2. The search -->
+          <div class="sl-step" data-step="2" hidden>
+            <h2 class="sl-step__title" tabindex="-1">Where do you want to live?</h2>
+            <p class="sl-step__sub">So agents can check for homes that fit, before they're listed.</p>
+
+            <div class="sl-fields">
+              <div class="sl-field">
+                <label for="sl-area">City, neighborhood or ZIP</label>
+                <input type="text" id="sl-area" name="area" autocomplete="off" required enterkeyhint="next" />
               </div>
-              <div class="mk-field mk-field--pick">
-                <label for="mk-state">State</label>
-                <select id="mk-state" name="state" required>
+              <div class="sl-field">
+                <label for="sl-state">State</label>
+                <select id="sl-state" name="state" autocomplete="address-level1" required>
                   <option value="" disabled selected></option>
                   <option>AL</option><option>AK</option><option>AZ</option><option>AR</option><option>CA</option>
                   <option>CO</option><option>CT</option><option>DE</option><option>DC</option><option>FL</option>
@@ -124,281 +144,203 @@
                   <option>WY</option>
                 </select>
               </div>
-              <div class="mk-field mk-field--full">
-                <label for="mk-price">What's the most you'd spend?</label>
-                <input type="text" id="mk-price" name="max_price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+" title="Enter your budget" autocomplete="off" required />
-                <p class="mk-field__hint">Only homes close to your budget will be matched.</p>
-              </div>
-              <div class="mk-field mk-field--half">
-                <label for="mk-beds">Bedrooms</label>
-                <select id="mk-beds" name="beds">
+              <div class="sl-field sl-field--half">
+                <label for="sl-beds">Bedrooms</label>
+                <select id="sl-beds" name="beds">
                   <option selected>Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option><option>5+</option>
                 </select>
               </div>
-              <div class="mk-field mk-field--half">
-                <label for="mk-baths">Bathrooms</label>
-                <select id="mk-baths" name="baths">
+              <div class="sl-field sl-field--half">
+                <label for="sl-baths">Bathrooms</label>
+                <select id="sl-baths" name="baths">
                   <option selected>Any</option><option>1+</option><option>2+</option><option>3+</option><option>4+</option>
                 </select>
               </div>
-              <div class="mk-field mk-field--full">
-                <label for="mk-must">Must-haves <span class="mk-optional">(optional)</span></label>
-                <input type="text" id="mk-must" name="must_haves" placeholder="Pool, big yard, school district..." autocomplete="off" />
+              <div class="sl-field">
+                <label for="sl-must">Must-haves <span class="sl-optional">(optional)</span></label>
+                <input type="text" id="sl-must" name="must_haves" placeholder="Pool, big yard, school district" autocomplete="off" enterkeyhint="done" />
               </div>
             </div>
 
-            <button type="button" class="mk-btn mk-btn--gold mk-btn--block mk-step__next" data-step-next>Continue</button>
+            <button type="button" class="sl-btn" data-step-next>Continue</button>
           </div>
 
-          <div class="mk-step" data-step="2" hidden>
-            <fieldset class="mk-choice">
-              <legend class="mk-choice__q visually-hidden">Are you working with an agent?</legend>
-              <div class="mk-choice__opts">
-                <label class="mk-choice__opt">
+          <!-- 3. Agent -->
+          <div class="sl-step" data-step="3" hidden>
+            <h2 class="sl-step__title" tabindex="-1">Are you working with an agent?</h2>
+            <p class="sl-step__sub">If you do, you keep them.</p>
+
+            <fieldset class="sl-choice">
+              <legend class="visually-hidden">Are you working with an agent?</legend>
+              <div class="sl-choice__opts">
+                <label class="sl-choice__opt">
                   <input type="radio" name="has_agent" value="Yes" required data-agent-choice />
                   <span>Yes, I do</span>
                 </label>
-                <label class="mk-choice__opt">
+                <label class="sl-choice__opt">
                   <input type="radio" name="has_agent" value="No" data-agent-choice />
                   <span>No, not yet</span>
                 </label>
               </div>
             </fieldset>
 
-            <p class="mk-byoa" data-byoa><strong>Bring your own agent to the party.</strong> No random agents. Tell us one you trust and we'll alert them for you.</p>
-
-            <div class="mk-agent" data-agent-yes hidden>
-              <div class="mk-fields">
-                <div class="mk-field">
-                  <label for="mk-agent-name">Agent's name</label>
-                  <input type="text" id="mk-agent-name" name="agent_name" autocomplete="off" required disabled />
+            <div class="sl-agent" data-agent-yes hidden>
+              <div class="sl-fields">
+                <div class="sl-field">
+                  <label for="sl-agent-name">Agent's name</label>
+                  <input type="text" id="sl-agent-name" name="agent_name" autocomplete="off" required disabled enterkeyhint="next" />
                 </div>
-                <div class="mk-field">
-                  <label for="mk-agent-phone">Agent's phone</label>
-                  <input type="tel" id="mk-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" required disabled data-phone />
+                <div class="sl-field">
+                  <label for="sl-agent-email">Agent's email</label>
+                  <input type="email" id="sl-agent-email" name="agent_email" autocomplete="off" required disabled enterkeyhint="done" />
                 </div>
-                <div class="mk-field">
-                  <label for="mk-agent-email">Agent's email</label>
-                  <input type="email" id="mk-agent-email" name="agent_email" autocomplete="off" required disabled />
-                </div>
-                <div class="mk-field mk-field--opt">
-                  <label for="mk-agent-brokerage">Brokerage</label>
-                  <input type="text" id="mk-agent-brokerage" name="agent_brokerage" placeholder="Optional" autocomplete="off" disabled />
-                </div>
-                <div class="mk-field mk-field--opt">
-                  <label for="mk-agent-city">City</label>
-                  <input type="text" id="mk-agent-city" name="agent_city" placeholder="Optional" autocomplete="off" disabled />
+              </div>
+              <button type="button" class="sl-add" data-agent-add>+ Add agent's phone (optional)</button>
+              <div class="sl-fields" data-agent-more hidden>
+                <div class="sl-field">
+                  <label for="sl-agent-phone">Agent's phone <span class="sl-optional">(optional)</span></label>
+                  <input type="tel" id="sl-agent-phone" name="agent_phone" inputmode="tel" placeholder="(555) 000-0000" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" disabled data-phone enterkeyhint="done" />
                 </div>
               </div>
             </div>
 
-            <div class="mk-agent-none" data-agent-no hidden>
-              <div class="mk-trusted">
-                <span class="mk-trusted__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2.5 4.5 5.3v6.2c0 4.6 3.2 8.6 7.5 10 4.3-1.4 7.5-5.4 7.5-10V5.3L12 2.5Z" fill="currentColor"/><path d="m8.6 12.2 2.3 2.3 4.6-4.7" fill="none" stroke="#e3d3ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-                <div>
-                  <p class="mk-trusted__title">No agent? You'll get a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent.</p>
-                  <p class="mk-trusted__text">Once we've found a home that fits, we'll introduce you to one, and you decide whether to work with them.</p>
-                </div>
-              </div>
-            </div>
-
-            <div class="mk-step__actions">
-              <button type="button" class="mk-step__back" data-step-back>Back</button>
-              <button type="button" class="mk-btn mk-btn--gold" data-step-next>Continue</button>
-            </div>
+            <button type="button" class="sl-btn" data-step-next data-agent-next hidden>Continue</button>
           </div>
 
-          <div class="mk-step" data-step="3" hidden>
-            <div class="mk-fields">
-              <div class="mk-field">
-                <label for="mk-first-name">First name</label>
-                <input type="text" id="mk-first-name" name="first_name" autocomplete="given-name" required />
+          <!-- 4. Contact -->
+          <div class="sl-step" data-step="4" hidden>
+            <h2 class="sl-step__title" tabindex="-1">How can we reach you?</h2>
+            <p class="sl-step__sub">So we can tell you when an agent has a home that fits.</p>
+
+            <div class="sl-fields">
+              <div class="sl-field sl-field--half">
+                <label for="sl-first-name">First name</label>
+                <input type="text" id="sl-first-name" name="first_name" autocomplete="given-name" required enterkeyhint="next" />
               </div>
-              <div class="mk-field">
-                <label for="mk-last-name">Last name</label>
-                <input type="text" id="mk-last-name" name="last_name" autocomplete="family-name" required />
+              <div class="sl-field sl-field--half">
+                <label for="sl-last-name">Last name</label>
+                <input type="text" id="sl-last-name" name="last_name" autocomplete="family-name" required enterkeyhint="next" />
               </div>
-              <div class="mk-field mk-field--full">
-                <label for="mk-email">Email</label>
-                <input type="email" id="mk-email" name="email" autocomplete="email" required />
+              <div class="sl-field">
+                <label for="sl-phone">Phone</label>
+                <input type="tel" id="sl-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone required enterkeyhint="next" />
               </div>
-              <div class="mk-field mk-field--full">
-                <label for="mk-phone">Phone</label>
-                <input type="tel" id="mk-phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" inputmode="tel" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone required />
+              <div class="sl-field">
+                <label for="sl-email">Email</label>
+                <input type="email" id="sl-email" name="email" autocomplete="email" required enterkeyhint="done" />
               </div>
             </div>
 
-            <label class="mk-consent">
-              <input type="checkbox" id="mk-consent" name="contact_consent" value="Yes" required checked />
+            <label class="sl-consent">
+              <input type="checkbox" id="sl-consent" name="contact_consent" value="Yes" autocomplete="off" required />
               <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about homes that match my search. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
 
-            <div class="mk-step__actions">
-              <button type="button" class="mk-step__back" data-step-back>Back</button>
-              <button type="submit" class="mk-btn mk-btn--gold"><span>Start my search</span></button>
-            </div>
+            <button type="submit" class="sl-btn"><span>Start my search</span></button>
           </div>
-
-          <ul class="mk-assure">
-            <li>No commitment to buy</li>
-            <li>Bring your own agent</li>
-            <li>Never sold</li>
-          </ul>
         </form>
         <iframe class="form-frame" name="marketplace-submit-frame" title="Form submission" aria-hidden="true"></iframe>
       </div>
     </section>
 
-    <!-- ── TRUST BAND ─────────────────────────────────────── -->
-    <section class="mk-trust" aria-label="The Wispr network">
-      <div class="mk-wrap mk-trust__inner">
-        <div class="mk-trust__brands">
-          <p>Advisors from leading brokerages work on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span></p>
-          <div class="mk-trust__logos">
-            <img src="images/partners/coldwell-banker.png" alt="Coldwell Banker" class="mk-logo mk-logo--cb" />
-            <img src="images/partners/compass-logo.png" alt="Compass" class="mk-logo mk-logo--compass" />
-            <img src="images/partners/exp-realty-logo-black.png" alt="eXp Realty" class="mk-logo mk-logo--exp" />
-            <img src="images/partners/Engel%20%26%20Volkers.png" alt="Engel &amp; Völkers" class="mk-logo mk-logo--ev" />
-          </div>
+    <!-- ── BROKERAGES (laptops only) ──────────────────────── -->
+    <section class="sl-trust" aria-label="The wispr network">
+      <div class="sl-wrap sl-trust__inner">
+        <p>Advisors from leading brokerages work on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span></p>
+        <div class="sl-trust__logos">
+          <img src="images/partners/coldwell-banker.png" alt="Coldwell Banker" class="sl-logo--cb" loading="lazy" decoding="async" />
+          <img src="images/partners/compass-logo.png" alt="Compass" class="sl-logo--compass" loading="lazy" decoding="async" />
+          <img src="images/partners/exp-realty-logo-black.png" alt="eXp Realty" class="sl-logo--exp" loading="lazy" decoding="async" />
+          <img src="images/partners/Engel%20%26%20Volkers.png" alt="Engel &amp; Völkers" class="sl-logo--ev" loading="lazy" decoding="async" />
         </div>
+      </div>
+    </section>
+
+    <!-- ── WHAT IS A RUMR + YOUR AGENT ────────────────────── -->
+    <section class="sl-rumr" id="what-is-rumr">
+      <div class="sl-rumr__what">
+        <h2 class="sl-h2">What is a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>?</h2>
+        <p class="sl-lead">A home whose owner is open to sell but hasn't listed it. Only agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> see it. If one fits your search, you hear about it before it's on the market.</p>
+      </div>
+      <div class="sl-rumr__photo">
+        <picture>
+          <img src="images/buyers-feature.jpg" alt="" width="1200" height="800" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="sl-rumr__secret" id="your-agent">
+        <h2>Bring your own agent to the party.</h2>
+        <p>No random agents calling you. Tell us who you trust and we'll invite them to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>.</p>
       </div>
     </section>
 
     <!-- ── HOW IT WORKS ───────────────────────────────────── -->
-    <section class="mk-section mk-process" id="how-it-works">
-      <div class="mk-wrap">
-
-        <div class="mk-what">
-          <h2 class="mk-h2 mk-what__title">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</h2>
-          <p class="mk-what__def">A network of agents who help buyers find properties <em>before</em> they reach Zillow.</p>
-          <p class="mk-what__lead"><strong>Agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> know homeowners who'd sell to the right buyer.</strong> Those homes aren't listed anywhere, so agents can only bring you one if they know what you're looking for.</p>
-        </div>
-
-        <div class="mk-what__card">
-          <h3>Your search is how you tell them.</h3>
-          <ul>
-            <li>It lets those agents know where you want to live, what you'd spend and what you need.</li>
-            <li>They match it against the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill: homes whose owners are open to selling but haven't listed.</li>
-            <li>No refreshing Zillow or racing to open houses.</li>
-          </ul>
-        </div>
-
-        <div class="mk-steps">
-          <div class="mk-steps__head">
-            <h3 class="mk-steps__title">Start with what you want</h3>
-            <p>We look for homes that fit first. Your contact details come last.</p>
-          </div>
-          <ol class="mk-steps__list">
-            <li>
-              <span class="mk-steps__num" aria-hidden="true">01</span>
-              <h4>Tell us what you want</h4>
-              <p>So we can start your search and find you a suitable home before it's listed.</p>
-            </li>
-            <li>
-              <span class="mk-steps__num" aria-hidden="true">02</span>
-              <h4>Are you working with an agent?</h4>
-              <p>If you have an agent, you can keep them. No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent after we find you a home.</p>
-            </li>
-            <li>
-              <span class="mk-steps__num" aria-hidden="true">03</span>
-              <h4>Tell us who you are</h4>
-              <p>It's the only way we can alert you when we have a home that fits.</p>
-            </li>
-          </ol>
-          <div class="mk-rest">
-            <p><strong>We do the rest.</strong> Your search goes out to agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>, they look in the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill for homes that fit, and you decide whether to move forward.</p>
-            <a href="#get-matched" class="mk-btn mk-btn--gold"><span>Start your search</span></a>
-          </div>
-        </div>
-
+    <section class="sl-how sl-dark" id="how-it-works">
+      <div class="sl-wrap">
+        <h2 class="sl-h2">Homes first, agreements second.</h2>
+        <ol class="sl-how__list">
+          <li>You name your budget.</li>
+          <li>Agents check homes that aren't listed.</li>
+          <li>When one fits, you decide what happens next.</li>
+        </ol>
       </div>
     </section>
 
-    <!-- ── YOUR AGENT ─────────────────────────────────────── -->
-    <section class="mk-feature" id="your-agent">
-      <div class="mk-feature__media">
-        <img src="images/buyers-feature.jpg" alt="Modern hillside home with an infinity pool at sunset" loading="lazy" width="1200" height="800" />
-      </div>
-      <div class="mk-feature__body">
-        <p class="mk-kicker">Bring your own agent</p>
-        <h2 class="mk-h2">Bring your own agent to the party.</h2>
-        <p>One of the best parts of <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>: no random agents calling you. Tell us the agent you already trust and we'll invite them to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>. They search the network for homes that fit before they reach out, and they represent you from there.</p>
-        <ul class="mk-list">
-          <li>You set the budget; only homes close to it are matched</li>
-          <li>No calls from agents you don't know</li>
-          <li>No agent? We introduce a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent once we've found you a home</li>
-        </ul>
-        <a href="#get-matched" class="mk-link"><span>Start your search</span></a>
+    <!-- ── WHAT IS WISPR ──────────────────────────────────── -->
+    <section class="sl-about" id="what-is-wispr">
+      <div class="sl-wrap">
+        <div>
+          <h2 class="sl-h2">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</h2>
+          <p class="sl-lead">A private network where agents share homes and buyers before they go public.</p>
+        </div>
+        <div class="sl-stats">
+          <div class="sl-stat">
+            <span class="sl-stat__num">650+</span>
+            <p class="sl-stat__text">agents in 50 states, from Compass, Sotheby's, Keller Williams, Engel &amp; Völkers and more</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- ── FAQ ────────────────────────────────────────────── -->
-    <section class="mk-section mk-faq" id="faq">
-      <div class="mk-wrap mk-split mk-split--top">
-        <div class="mk-faq__intro">
-          <h2 class="mk-h2">Questions home buyers ask</h2>
-          <p>What buyers ask before they get in touch.</p>
-          <div class="mk-faq__card">
-            <p class="mk-faq__card-kicker">Have a question first?</p>
-            <h3>Ask the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team</h3>
-            <p>Email us anytime. We're happy to explain how it works before you share anything.</p>
-            <a href="#get-matched" class="mk-btn mk-btn--gold mk-btn--block"><span>Start your search</span></a>
-            <ul class="mk-faq__contact">
-              <li><a href="mailto:sales@wisprnetwork.com"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>sales@wisprnetwork.com</a></li>
-            </ul>
-          </div>
-        </div>
-        <div class="mk-faq__list">
+    <!-- ── GOOD TO KNOW ───────────────────────────────────── -->
+    <section class="sl-faq" id="faq">
+      <div class="sl-wrap">
+        <h2 class="sl-h2">Good to know</h2>
+        <div class="sl-faq__list">
           <details>
-            <summary>What homes will I find through <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</summary>
-            <p>Homes that aren't listed yet. Agents on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> share homeowners who'd consider selling to the right buyer. Each one is a <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span>, and they sit in the <span class="brand-rumr"><span class="brand-wis">ru</span><span class="brand-pr">mr</span></span> Mill, a marketplace only agents working with buyers can access. Your search tells those agents what to look for.</p>
+            <summary><span>I already have an agent</span></summary>
+            <p>Good, you keep them. Tell us who they are and we invite them to <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>, so they can look for homes for you on the network. Your agent keeps the relationship.</p>
           </details>
           <details>
-            <summary>Are these homes on Zillow?</summary>
-            <p>No. They haven't been listed, so they aren't on Zillow or any other listing site. That's the point: you hear about them first.</p>
+            <summary><span>Are these homes on Zillow?</span></summary>
+            <p>No. They haven't been listed, so they aren't on Zillow or any other listing site. You hear about them first.</p>
           </details>
           <details>
-            <summary>Who sets the budget?</summary>
-            <p>You do. Tell us the most you'd spend, and only homes close to that price are matched with your search.</p>
+            <summary><span>When do I sign something?</span></summary>
+            <p>Not to start a search. When there's a home you want to see or make an offer on, your agent will walk you through any agreement, and you decide whether to go ahead.</p>
           </details>
           <details>
-            <summary>Do I sign anything when I start a search?</summary>
-            <p>No. You are not required to sign anything to start a search on <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>. When there's a home you want to see or make an offer on, your agent will walk you through any agreement, and you decide whether to move forward.</p>
+            <summary><span>Who will contact me?</span></summary>
+            <p>The agent you named, or the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team. If you don't have an agent, we introduce you to a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent once we've found a home that fits, and you decide whether to work with them. We never sell your information.</p>
           </details>
           <details>
-            <summary>I already have a real estate agent. Can I still use <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</summary>
-            <p>Yes, and we encourage it. Tell us who your agent is. We invite them to join <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> so they can represent you, and they will search the network for homes that fit before they reach out to you. Your agent keeps the relationship.</p>
-          </details>
-          <details>
-            <summary>What if I don't have an agent?</summary>
-            <p>No problem. Once we have found a home that fits, we will introduce you to a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Trusted Agent, and you decide whether you want to work with them or not.</p>
-          </details>
-          <details>
-            <summary>Will anyone contact me after I fill out the form?</summary>
-            <p>No random agents will. If you named an agent, they may contact you to learn more about what you're looking for. If you didn't, no one contacts you until we've found you a home.</p>
-          </details>
-          <details>
-            <summary>Which areas does <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> cover?</summary>
-            <p><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisors are active in all 50 states and come from many brokerages. We look for homes through advisors who serve the area you want.</p>
-          </details>
-          <details>
-            <summary>Will my information be shared or sold?</summary>
-            <p>No. We never sell your information. Your details are shared only with the <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> team and the agents working with you.</p>
+            <summary><span>Does <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> take a commission?</span></summary>
+            <p>No. <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> never takes a cut of a commission. Agents pay a flat monthly subscription to be on the network.</p>
           </details>
         </div>
       </div>
     </section>
 
-    <!-- ── CLOSING CTA ────────────────────────────────────── -->
-    <section class="mk-closing">
-      <img src="images/buyers-closing.jpg" srcset="images/buyers-closing-800.jpg 800w, images/buyers-closing-1400.jpg 1400w, images/buyers-closing.jpg 2400w" sizes="100vw" alt="" class="mk-closing__img" width="2400" height="1600" loading="lazy" />
-      <div class="mk-wrap mk-closing__inner">
-        <p class="mk-kicker mk-kicker--light"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Marketplace</p>
-        <h2 class="mk-h2">The homes are already there. Before they hit Zillow.</h2>
-        <p>Start your search in two minutes. You set the budget, bring your own agent, and sign nothing to get started.</p>
-        <div class="mk-closing__actions">
-          <a href="#get-matched" class="mk-btn mk-btn--gold"><span>Start your search</span></a>
-        </div>
+    <!-- ── CLOSING ────────────────────────────────────────── -->
+    <section class="sl-closing">
+      <div class="sl-closing__photo">
+        <picture>
+          <img src="images/buyers-closing.jpg" srcset="images/buyers-closing-800.jpg 800w, images/buyers-closing-1400.jpg 1400w, images/buyers-closing.jpg 2400w" sizes="100vw" alt="" width="2400" height="1600" loading="lazy" decoding="async" />
+        </picture>
+      </div>
+      <div class="sl-closing__body sl-dark">
+        <h2 class="sl-h2">Open to buy?</h2>
+        <p>See it first. Before it hits Zillow.</p>
+        <a href="#get-matched" class="sl-btn">Find a home</a>
       </div>
     </section>
 
@@ -440,7 +382,6 @@
         <nav class="footer__nav">
           <a href="#get-matched">Find a Home</a>
           <a href="marketplace.html">Sell Your Home</a>
-          <a href="#your-agent">Bring Your Own Agent</a>
           <a href="index.html">For Agents</a>
         </nav>
       </div>
@@ -473,100 +414,394 @@
 
   <script>
   (function () {
-    var form = document.querySelector('.mk-form');
+    var form = document.querySelector('.sl-form');
     if (!form) return;
+    var page = document.body;
     var steps = form.querySelectorAll('[data-step]');
-    var label = form.querySelector('[data-step-label]');
-    var bar = form.querySelector('[data-step-bar]');
-    var LABELS = ['Your search', 'Your agent', 'Your contact details'];
-    var TITLES = ['Tell us what you want', 'Are you working with an agent?', 'Tell us who you are'];
-    var SUBS = [
-      'So we can start your search and find you a suitable home before it\'s listed.',
-      'If you have an agent, you can keep them.',
-      'It\'s the only way we can alert you when we have a home that fits.'
-    ];
-    var title = document.querySelector('#get-matched [data-step-title]');
-    var sub = document.querySelector('#get-matched [data-step-sub]');
-    var TOTAL = steps.length;
+    var TOTAL = steps.length; /* 1 budget, 2 search, 3 agent, 4 contact */
+    var bar = document.querySelector('[data-step-bar]');
+    var live = form.querySelector('[data-step-live]');
+    var priceBox = document.getElementById('get-matched');
     var current = 1;
-    var assure = document.querySelector('#get-matched .mk-assure');
 
+    function title(n) { return form.querySelector('[data-step="' + n + '"] .sl-step__title'); }
+
+    /* Step 1 is the budget on the page. Steps 2 to 4 replace the page. */
     function show(n) {
       current = n;
       steps.forEach(function (el) { el.hidden = el.getAttribute('data-step') !== String(n); });
-      label.textContent = 'Step ' + n + ' of ' + TOTAL + ' · ' + LABELS[n - 1];
+      page.classList.toggle('is-flow', n > 1);
       bar.style.width = (n / TOTAL * 100) + '%';
-      title.textContent = TITLES[n - 1];
-      sub.innerHTML = SUBS[n - 1]; /* fixed copy above; holds the styled rumr name */
-      sub.hidden = !SUBS[n - 1];
-      if (assure) assure.hidden = n === TOTAL;
+      live.textContent = n > 1 ? 'Step ' + n + ' of ' + TOTAL : '';
+      closeMenu();
+      if (n > 1) trackOnce('buyer_step' + n + '_view');
     }
 
-    function stepValid(n) {
-      var fields = form.querySelectorAll('[data-step="' + n + '"] input:not(:disabled), [data-step="' + n + '"] select:not(:disabled)');
-      for (var i = 0; i < fields.length; i++) {
-        if (!fields[i].checkValidity()) { fields[i].reportValidity(); return false; }
+    /* Each screen gets a history entry, so the phone's back button goes back one screen. */
+    function go(n, how) {
+      show(n);
+      try {
+        if (how === 'push') window.history.pushState({ searchStep: n, pushed: true }, '');
+        else window.history.replaceState({ searchStep: n }, '');
+      } catch (e) { /* history not available */ }
+      save();
+    }
+
+    /* ── Funnel events, sent to the dataLayer like on wisprnetwork.com ──
+       Step events count once per visit, also after a reload. */
+    var fired = {};
+    function track(name, field) {
+      var event = { event: name };
+      if (field) event.field = field;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push(event);
+    }
+    function trackOnce(name) {
+      if (fired[name]) return;
+      fired[name] = true;
+      track(name);
+      save();
+    }
+
+    /* ── Errors: shown under each field, in our own words ──── */
+    var ERRORS = {
+      max_price: 'Enter your full budget, like $850,000',
+      has_agent: 'Choose Yes or No',
+      agent_name: 'Enter your agent\'s name',
+      agent_phone: 'Enter a valid phone number',
+      agent_email: 'Enter a valid email address',
+      first_name: 'Enter your first name',
+      last_name: 'Enter your last name',
+      email: 'Enter a valid email address',
+      phone: 'Enter a valid phone number',
+      area: 'Enter a city, neighborhood or ZIP',
+      state: 'Choose your state',
+      contact_consent: 'Please check the box to continue'
+    };
+
+    function problem(el) {
+      var value = el.value.trim();
+      var ok = el.checkValidity() && !(el.required && !value);
+      if (ok && el.type === 'email' && value) ok = /\.[a-z]{2,}$/i.test(value);
+      return ok ? '' : ERRORS[el.name] || 'Please check this field';
+    }
+
+    function showError(el, message) {
+      var id = 'sl-error-' + el.name;
+      var box = document.getElementById(id);
+      if (!box) {
+        if (!message) return;
+        box = document.createElement('p');
+        box.id = id;
+        box.className = 'sl-field__error';
+        var after = el.type === 'radio' ? el.closest('.sl-choice__opts') : el.closest('.sl-consent') || el;
+        after.insertAdjacentElement('afterend', box);
       }
-      return true;
+      box.textContent = message;
+      box.hidden = !message;
+      if (message) {
+        el.setAttribute('aria-invalid', 'true');
+        el.setAttribute('aria-describedby', id);
+      } else {
+        el.removeAttribute('aria-invalid');
+        el.removeAttribute('aria-describedby');
+      }
     }
 
-    function focusFirst(n) {
-      var el = form.querySelector('[data-step="' + n + '"] input:not([type=radio]):not(:disabled), [data-step="' + n + '"] input[type=radio]');
-      if (el) el.focus();
+    function stepFields(n) {
+      var seen = {};
+      return Array.prototype.filter.call(
+        form.querySelectorAll('[data-step="' + n + '"] input:not(:disabled), [data-step="' + n + '"] select:not(:disabled)'),
+        function (el) { /* a radio group counts once */
+          if (el.type !== 'radio') return true;
+          if (seen[el.name]) return false;
+          return (seen[el.name] = true);
+        });
+    }
+
+    function stepOk(n) {
+      return stepFields(n).every(function (el) { return !problem(el); });
+    }
+
+    /* Checks the step on screen: marks every bad field and goes to the first. */
+    function stepValid(n) {
+      var bad = stepFields(n).filter(function (el) {
+        if (el.offsetParent === null && el.type !== 'radio') return false;
+        var message = problem(el);
+        showError(el, message);
+        return message;
+      });
+      if (!bad.length) return true;
+      track('buyer_validation_error', bad[0].name);
+      var target = bad[0].type === 'radio' ? bad[0].closest('.sl-choice') : bad[0];
+      target.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (bad[0].type !== 'radio') bad[0].focus({ preventScroll: true });
+      return false;
+    }
+
+    var touch = window.matchMedia('(max-width: 1024px), (pointer: coarse)');
+
+    /* A new screen starts at the top. Phones get no field focus: the keyboard would cover it. */
+    function arrive(n) {
+      if (n === 1) {
+        priceBox.scrollIntoView({ block: 'center', behavior: 'instant' });
+        return;
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      var first = form.querySelector('[data-step="' + n + '"] input:not([type="radio"]):not(:disabled)');
+      if (touch.matches || !first) title(n).focus({ preventScroll: true });
+      else first.focus({ preventScroll: true });
     }
 
     function next() {
-      if (current >= TOTAL || !stepValid(current)) return;
-      show(current + 1);
-      focusFirst(current);
+      if (current >= TOTAL) return;
+      if (!stepValid(current)) return;
+      trackOnce('buyer_step' + current + '_complete');
+      go(current + 1, 'push');
+      arrive(current);
     }
 
-    form.querySelectorAll('[data-step-next]').forEach(function (b) { b.addEventListener('click', next); });
-    form.querySelectorAll('[data-step-back]').forEach(function (b) {
-      b.addEventListener('click', function () { show(current - 1); focusFirst(current); });
+    /* Back arrow: one screen back. Uses the browser history when this screen added an entry. */
+    function back() {
+      if (current <= 1) return;
+      var state = window.history.state;
+      if (state && state.pushed && state.searchStep === current) {
+        window.history.back();
+        return;
+      }
+      go(current - 1, 'replace');
+      arrive(current);
+    }
+
+    window.addEventListener('popstate', function (e) {
+      var n = (e.state && e.state.searchStep) || 1;
+      for (var s = 1; s < n; s++) if (!stepOk(s)) { n = s; break; } /* never past an incomplete step */
+      show(n);
+      save();
+      arrive(n);
     });
 
-    /* Budget: digits only, shown as $750,000. */
-    var price = document.getElementById('mk-price');
+    form.querySelectorAll('[data-step-next]').forEach(function (b) { b.addEventListener('click', next); });
+    document.querySelector('[data-step-back]').addEventListener('click', back);
+
+    /* Budget: digits only, shown as $850,000. */
+    var price = document.getElementById('sl-price');
     price.addEventListener('input', function () {
       var d = price.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
       price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
     });
 
-    /* "Do you have an agent?": Yes shows the agent fields (name, email and phone required); No skips them. */
+    /* "Are you working with an agent?": Yes asks for the agent's name and email, phone is optional; No skips it all. */
     var agentYes = form.querySelector('[data-agent-yes]');
-    var agentNo = form.querySelector('[data-agent-no]');
-    var byoa = form.querySelector('[data-byoa]');
-    var agentChoice = form.querySelectorAll('[data-agent-choice]');
     function syncAgent() {
       var picked = form.querySelector('[data-agent-choice]:checked');
       var hasAgent = !!picked && picked.value === 'Yes';
       agentYes.hidden = !hasAgent;
-      agentNo.hidden = !picked || hasAgent;
-      byoa.hidden = !!picked && !hasAgent;
-      agentYes.querySelectorAll('input').forEach(function (i) { i.disabled = !hasAgent; });
+      form.querySelector('[data-agent-next]').hidden = !picked;
+      agentYes.querySelectorAll('input').forEach(function (i) {
+        i.disabled = !hasAgent;
+        if (!hasAgent) showError(i, '');
+      });
     }
-    agentChoice.forEach(function (r) {
+    var agentAdd = form.querySelector('[data-agent-add]');
+    function openAgentMore() {
+      form.querySelector('[data-agent-more]').hidden = false;
+      agentAdd.hidden = true;
+      document.getElementById('sl-agent-email').setAttribute('enterkeyhint', 'next');
+    }
+    agentAdd.addEventListener('click', function () {
+      openAgentMore();
+      document.getElementById('sl-agent-phone').focus();
+    });
+    form.querySelectorAll('[data-agent-choice]').forEach(function (r) {
       r.addEventListener('change', function () {
         syncAgent();
-        if (r.checked && r.value === 'Yes') document.getElementById('mk-agent-name').focus();
+        showError(r, '');
+        if (r.checked && r.value === 'Yes') document.getElementById('sl-agent-name').focus();
       });
     });
 
-    /* Enter before the last step continues instead of submitting (runs before script.js). */
+    /* A tap on "No, not yet" goes on by itself. With a keyboard, arrow keys also pick
+       a radio, so there the choice waits for Continue. */
+    var tapped = false;
+    var opts = form.querySelector('.sl-choice__opts');
+    opts.addEventListener('pointerdown', function () { tapped = true; });
+    opts.addEventListener('keydown', function () { tapped = false; });
+    opts.querySelector('[value="No"]').addEventListener('click', function (e) {
+      if (!tapped) return;
+      tapped = false;
+      var no = e.target;
+      window.setTimeout(function () { if (current === 3 && no.checked) next(); }, 150);
+    });
+
+    /* Enter goes to the next field. After the last field it continues, but never sends the form:
+       on the last screen it stops on the "Start my search" button. */
+    form.addEventListener('keydown', function (e) {
+      var el = e.target;
+      if (e.key !== 'Enter' || e.isComposing || el.tagName !== 'INPUT') return;
+      e.preventDefault();
+      var stops = form.querySelectorAll('[data-step="' + current + '"] input, [data-step="' + current + '"] select, ' +
+        '[data-step="' + current + '"] .sl-btn');
+      for (var i = 0; i < stops.length; i++) {
+        var after = el.compareDocumentPosition(stops[i]) & Node.DOCUMENT_POSITION_FOLLOWING;
+        if (!after || stops[i].offsetParent === null || stops[i].disabled || stops[i].type === 'radio') continue;
+        if (stops[i].hasAttribute('data-step-next')) next();
+        else stops[i].focus();
+        return;
+      }
+    });
+
+    /* Before the last screen, a submit continues instead (runs before script.js). */
+    var submitted = false;
     document.addEventListener('submit', function (e) {
-      if (e.target === form && current < TOTAL) {
+      if (e.target !== form) return;
+      if (current < TOTAL) {
         e.preventDefault();
         e.stopPropagation();
         next();
+        return;
       }
+      for (var n = 1; n <= TOTAL; n++) {
+        if (stepOk(n)) continue;
+        e.preventDefault();
+        e.stopPropagation();
+        if (!document.getElementById('sl-consent').checked) track('buyer_consent_missing');
+        if (n !== current) go(n, 'replace');
+        stepValid(n);
+        return;
+      }
+      submitted = true; /* valid: script.js sends it */
     }, true);
 
-    /* script.js resets the form after sending: return to step 1. */
-    form.addEventListener('reset', function () { window.setTimeout(function () { show(1); syncAgent(); }, 0); });
+    /* Checked when leaving a field, never while typing. If a button or the consent row is being
+       pressed, the check waits for the tap to finish, so the page does not move under the finger. */
+    var pressing = false;
+    document.addEventListener('pointerdown', function (e) {
+      pressing = !!e.target.closest('button, .sl-consent, .sl-choice');
+      if (pressing) window.setTimeout(function () { pressing = false; }, 500);
+    });
+    form.addEventListener('focusout', function (e) {
+      var el = e.target;
+      if (!el.name || el.type === 'radio' || el.type === 'checkbox') return;
+      if (document.activeElement === el) return; /* only switched to another app or tab */
+      window.setTimeout(function () {
+        if (el.offsetParent === null || el.disabled || document.activeElement === el) return;
+        if (el.name === 'max_price' && !el.value) return; /* someone just looking at the page */
+        showError(el, problem(el));
+      }, pressing ? 350 : 0);
+    });
 
-    show(1);
-    syncAgent();
+    /* A corrected field loses its error right away. */
+    ['input', 'change'].forEach(function (type) {
+      form.addEventListener(type, function (e) {
+        if (e.target.name && !problem(e.target)) showError(e.target, '');
+      });
+    });
+
+    /* ── What was typed survives a reload (in-app browsers reload often) ──
+       Kept in this tab only, cleared once sent. The consent box starts
+       unticked: the person ticks it themselves. */
+    var SAVE_KEY = 'wispr_buyer_form_1';
+
+    function saved(el) { return el.name && el.type !== 'hidden' && el.name !== '_honey'; }
+
+    function save() {
+      if (submitted) return;
+      var values = {};
+      Array.prototype.forEach.call(form.elements, function (el) {
+        if (!saved(el)) return;
+        if (el.type === 'checkbox') values[el.name] = el.checked ? el.value : '';
+        else if (el.type !== 'radio' || el.checked) values[el.name] = el.value;
+      });
+      try {
+        window.sessionStorage.setItem(SAVE_KEY, JSON.stringify({ values: values, fired: fired }));
+      } catch (e) { /* private mode */ }
+    }
+
+    function clearSaved() {
+      try { window.sessionStorage.removeItem(SAVE_KEY); } catch (e) { /* private mode */ }
+    }
+
+    /* Returns the screen to open: the one this history entry was on, if every screen before it is complete. */
+    function restore() {
+      var data = null;
+      try { data = JSON.parse(window.sessionStorage.getItem(SAVE_KEY)); } catch (e) { /* none or unreadable */ }
+      if (data && data.values) {
+        var v = data.values;
+        fired = data.fired || {};
+        Array.prototype.forEach.call(form.elements, function (el) {
+          if (!saved(el) || typeof v[el.name] !== 'string') return;
+          if (el.type === 'radio' || el.type === 'checkbox') el.checked = el.value === v[el.name];
+          else el.value = v[el.name];
+        });
+        if (v.agent_phone) openAgentMore();
+      }
+      syncAgent();
+      var state = window.history.state;
+      var want = (state && state.searchStep) || 1;
+      var step = 1;
+      while (step < want && step < TOTAL && stepOk(step)) step++;
+      return step;
+    }
+
+    form.addEventListener('input', function () { if (current === 1) trackOnce('buyer_form_start'); });
+    form.addEventListener('input', save);
+    form.addEventListener('change', save);
+    window.addEventListener('pagehide', function () { if (submitted) clearSaved(); });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { submitted = false; fired = {}; } });
+
+    /* The hidden frame loads once the form service has answered. */
+    document.querySelector('iframe[name="' + form.getAttribute('target') + '"]').addEventListener('load', function () {
+      if (!submitted) return;
+      trackOnce('buyer_form_submit');
+      clearSaved();
+    });
+
+    /* ── Menu (phones and tablets) ─────────────────────────── */
+    var menuBtn = document.querySelector('[data-menu-btn]');
+    var menu = document.getElementById('sl-menu');
+    function closeMenu() {
+      if (!menu || menu.hidden) return;
+      menu.hidden = true;
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+    menuBtn.addEventListener('click', function () {
+      var open = menu.hidden;
+      menu.hidden = !open;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) closeMenu(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
+    document.addEventListener('click', function (e) {
+      if (!e.target.closest('.sl-header')) closeMenu();
+    });
+
+    /* "Find a home" links: script.js scrolls to the budget; the tap also lets us open the keyboard. */
+    document.querySelectorAll('a[href="#get-matched"]').forEach(function (a) {
+      a.addEventListener('click', function () { price.focus({ preventScroll: true }); });
+    });
+
+    var start = restore();
+    show(start);
+    try {
+      var st = window.history.state;
+      if (!st || st.searchStep !== start) window.history.replaceState({ searchStep: start }, '');
+    } catch (e) { /* history not available */ }
+    if (start > 1) window.scrollTo({ top: 0, behavior: 'instant' });
+
+    /* Ads can link straight to the budget. No focus here: phones only open the keyboard after a tap. */
+    if (start === 1 && (window.location.hash === '#get-matched' || new URLSearchParams(window.location.search).get('start') === '1')) {
+      priceBox.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+
+    if (window.IntersectionObserver) {
+      var seen = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting && en.intersectionRatio >= 0.5; })) return;
+        trackOnce('buyer_form_view');
+        seen.disconnect();
+      }, { threshold: 0.5 });
+      seen.observe(priceBox);
+    }
   }());
   </script>
 
