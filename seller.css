@@ -355,6 +355,8 @@
   background-repeat: no-repeat;
   background-position: right 16px center;
 }
+/* Hidden anti-spam field: keep it 1px, or it makes the page wider than the phone. */
+.sl input.form-honey[type="text"] { width: 1px; height: 1px; padding: 0; border: 0; }
 .sl input::placeholder { color: #8b93a3; opacity: 1; }
 .sl input:focus,
 .sl select:focus {
