@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/buyers-hero.jpg" imagesrcset="images/buyers-hero-800.jpg 800w, images/buyers-hero-1400.jpg 1400w, images/buyers-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261210a" />
-  <link rel="stylesheet" href="seller.css?v=20261228a" />
+  <link rel="stylesheet" href="seller.css?v=20261230a" />
   <script src="tracking.js?v=20261210a" defer></script>
 </head>
 
@@ -46,7 +46,7 @@
           <li><a href="#how-it-works">How it works</a></li>
           <li><a href="#faq">Good to know</a></li>
         </ul>
-        <a href="#get-matched" class="sl-btn">Find a home</a>
+        <a href="#get-matched" class="sl-btn">Start my search</a>
       </nav>
 
       <button type="button" class="sl-menu-btn" aria-expanded="false" aria-controls="sl-menu" aria-label="Menu" data-menu-btn>
@@ -62,7 +62,7 @@
         <li><a href="#what-is-wispr">What is <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span>?</a></li>
         <li><a href="#faq">Good to know</a></li>
         <li><a href="marketplace.html">Looking to sell?</a></li>
-        <li class="sl-menu__cta"><a href="#get-matched" class="sl-btn">Find a home</a></li>
+        <li class="sl-menu__cta"><a href="#get-matched" class="sl-btn">Start my search</a></li>
       </ul>
     </div>
 
@@ -83,7 +83,7 @@
       <div class="sl-hero__body">
         <div class="sl-hero__intro">
           <h1 class="sl-hero__title">Find a home before it hits Zillow.</h1>
-          <p class="sl-hero__lede">Open to buy? Our agents know homeowners who'd sell to the right buyer.</p>
+          <p class="sl-hero__lede">Tell us what you're looking for. Our agents know homeowners who'd sell to the right buyer.</p>
         </div>
 
         <form class="sl-form" novalidate data-lead-form data-thanks-url="marketplace-buyers-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
@@ -111,9 +111,17 @@
 
           <!-- 1. Budget, on the page -->
           <div class="sl-price" data-step="1" id="get-matched">
-            <label for="sl-price" class="sl-price__label">What's the most you'd spend? <span>Rough is fine.</span></label>
+            <label for="sl-price" class="sl-price__label">What's your top budget? <span>Tap one or type your own.</span></label>
+            <div class="sl-chips" role="group" aria-label="Quick budgets">
+              <button type="button" data-budget="$300,000" aria-pressed="false">$300K</button>
+              <button type="button" data-budget="$500,000" aria-pressed="false">$500K</button>
+              <button type="button" data-budget="$750,000" aria-pressed="false">$750K</button>
+              <button type="button" data-budget="$1,000,000" aria-pressed="false">$1M</button>
+              <button type="button" data-budget="$1,500,000" aria-pressed="false">$1.5M</button>
+              <button type="button" data-budget="$2,000,000" aria-pressed="false">$2M</button>
+            </div>
             <input type="text" id="sl-price" name="max_price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="go" />
-            <button type="button" class="sl-btn" data-step-next>Find a home</button>
+            <button type="button" class="sl-btn" data-step-next>Start my search</button>
             <p class="sl-note"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> is a private network of agents. These homes aren't publicly listed.</p>
           </div>
 
@@ -126,8 +134,9 @@
               <div class="sl-field">
                 <label for="sl-area">City, neighborhood or ZIP</label>
                 <input type="text" id="sl-area" name="area" autocomplete="off" required enterkeyhint="next" />
+                <p class="sl-hint" data-state-hint hidden>State: <b data-state-name></b> <button type="button" data-state-change aria-label="Change state">Change</button></p>
               </div>
-              <div class="sl-field">
+              <div class="sl-field" data-state-field>
                 <label for="sl-state">State</label>
                 <select id="sl-state" name="state" autocomplete="address-level1" required>
                   <option value="" disabled selected></option>
@@ -144,6 +153,10 @@
                   <option>WY</option>
                 </select>
               </div>
+            </div>
+
+            <button type="button" class="sl-add" data-details-add>+ Add more details (optional)</button>
+            <div class="sl-fields" data-details-more hidden>
               <div class="sl-field sl-field--half">
                 <label for="sl-beds">Bedrooms</label>
                 <select id="sl-beds" name="beds">
@@ -157,7 +170,7 @@
                 </select>
               </div>
               <div class="sl-field">
-                <label for="sl-must">Must-haves <span class="sl-optional">(optional)</span></label>
+                <label for="sl-must">Must-haves</label>
                 <input type="text" id="sl-must" name="must_haves" placeholder="Pool, big yard, school district" autocomplete="off" enterkeyhint="done" />
               </div>
             </div>
@@ -167,14 +180,14 @@
 
           <!-- 3. Agent -->
           <div class="sl-step" data-step="3" hidden>
-            <h2 class="sl-step__title" tabindex="-1">Are you working with an agent?</h2>
-            <p class="sl-step__sub">If you do, you keep them.</p>
+            <h2 class="sl-step__title" tabindex="-1">Already have an agent?</h2>
+            <p class="sl-step__sub">You keep them. We'll invite them to look for homes for you.</p>
 
             <fieldset class="sl-choice">
-              <legend class="visually-hidden">Are you working with an agent?</legend>
+              <legend class="visually-hidden">Already have an agent?</legend>
               <div class="sl-choice__opts">
                 <label class="sl-choice__opt">
-                  <input type="radio" name="has_agent" value="Yes" required data-agent-choice />
+                  <input type="radio" name="has_agent" value="Yes" data-agent-choice />
                   <span>Yes, I do</span>
                 </label>
                 <label class="sl-choice__opt">
@@ -187,12 +200,12 @@
             <div class="sl-agent" data-agent-yes hidden>
               <div class="sl-fields">
                 <div class="sl-field">
-                  <label for="sl-agent-name">Agent's name</label>
-                  <input type="text" id="sl-agent-name" name="agent_name" autocomplete="off" required disabled enterkeyhint="next" />
+                  <label for="sl-agent-name">Agent's name <span class="sl-optional">(optional)</span></label>
+                  <input type="text" id="sl-agent-name" name="agent_name" autocomplete="off" disabled enterkeyhint="next" />
                 </div>
                 <div class="sl-field">
-                  <label for="sl-agent-email">Agent's email</label>
-                  <input type="email" id="sl-agent-email" name="agent_email" autocomplete="off" required disabled enterkeyhint="done" />
+                  <label for="sl-agent-email">Agent's email <span class="sl-optional">(optional)</span></label>
+                  <input type="email" id="sl-agent-email" name="agent_email" autocomplete="off" disabled enterkeyhint="done" />
                 </div>
               </div>
               <button type="button" class="sl-add" data-agent-add>+ Add agent's phone (optional)</button>
@@ -205,21 +218,18 @@
             </div>
 
             <button type="button" class="sl-btn" data-step-next data-agent-next hidden>Continue</button>
+            <button type="button" class="sl-skip" data-agent-skip>Skip for now</button>
           </div>
 
           <!-- 4. Contact -->
           <div class="sl-step" data-step="4" hidden>
-            <h2 class="sl-step__title" tabindex="-1">How can we reach you?</h2>
-            <p class="sl-step__sub">So we can tell you when an agent has a home that fits.</p>
+            <h2 class="sl-step__title" tabindex="-1">Where should we send your matches?</h2>
+            <p class="sl-step__sub">We'll reach out when an agent has a home that fits.</p>
 
             <div class="sl-fields">
-              <div class="sl-field sl-field--half">
+              <div class="sl-field">
                 <label for="sl-first-name">First name</label>
                 <input type="text" id="sl-first-name" name="first_name" autocomplete="given-name" required enterkeyhint="next" />
-              </div>
-              <div class="sl-field sl-field--half">
-                <label for="sl-last-name">Last name</label>
-                <input type="text" id="sl-last-name" name="last_name" autocomplete="family-name" required enterkeyhint="next" />
               </div>
               <div class="sl-field">
                 <label for="sl-phone">Phone</label>
@@ -236,7 +246,7 @@
               <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about homes that match my search. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
 
-            <button type="submit" class="sl-btn"><span>Start my search</span></button>
+            <button type="submit" class="sl-btn"><span>Send me matches</span></button>
           </div>
         </form>
         <iframe class="form-frame" name="marketplace-submit-frame" title="Form submission" aria-hidden="true"></iframe>
@@ -340,7 +350,7 @@
       <div class="sl-closing__body sl-dark">
         <h2 class="sl-h2">Open to buy?</h2>
         <p>See it first. Before it hits Zillow.</p>
-        <a href="#get-matched" class="sl-btn">Find a home</a>
+        <a href="#get-matched" class="sl-btn">Start my search</a>
       </div>
     </section>
 
@@ -466,12 +476,9 @@
     /* ── Errors: shown under each field, in our own words ──── */
     var ERRORS = {
       max_price: 'Enter your full budget, like $850,000',
-      has_agent: 'Choose Yes or No',
-      agent_name: 'Enter your agent\'s name',
       agent_phone: 'Enter a valid phone number',
       agent_email: 'Enter a valid email address',
       first_name: 'Enter your first name',
-      last_name: 'Enter your last name',
       email: 'Enter a valid email address',
       phone: 'Enter a valid phone number',
       area: 'Enter a city, neighborhood or ZIP',
@@ -555,6 +562,7 @@
 
     function next() {
       if (current >= TOTAL) return;
+      if (current === 2) syncState();
       if (!stepValid(current)) return;
       trackOnce('buyer_step' + current + '_complete');
       go(current + 1, 'push');
@@ -589,9 +597,139 @@
     price.addEventListener('input', function () {
       var d = price.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
       price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+      syncBudget();
     });
 
-    /* "Are you working with an agent?": Yes asks for the agent's name and email, phone is optional; No skips it all. */
+    /* Quick-tap budgets fill the field; the amount can still be edited. */
+    var budgets = form.querySelectorAll('[data-budget]');
+    function syncBudget() {
+      budgets.forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b.getAttribute('data-budget') === price.value));
+      });
+    }
+    budgets.forEach(function (b) {
+      b.addEventListener('click', function () {
+        price.value = b.getAttribute('data-budget');
+        price.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    });
+
+    /* ── State: filled in from the ZIP, "City, ST" or a large city, and then hidden.
+       Worked out here in the page, no outside service. "Change" brings the field back. */
+    var area = document.getElementById('sl-area');
+    var state = document.getElementById('sl-state');
+    var stateField = form.querySelector('[data-state-field]');
+    var stateHint = form.querySelector('[data-state-hint]');
+    var stateFilled = false; /* true: we filled it in, not the person */
+    var stateFor = null;     /* the area text the person chose a state for */
+
+    /* First and last 3-digit ZIP prefix of each state. The first match wins. */
+    var ZIPS = ('005-005NY 010-027MA 028-029RI 030-038NH 039-049ME 055-055MA 050-059VT 060-069CT 070-089NJ ' +
+      '100-149NY 150-196PA 197-199DE 201-201VA 200-205DC 206-219MD 220-246VA 247-268WV 270-289NC 290-299SC ' +
+      '398-399GA 300-319GA 320-339FL 341-349FL 350-369AL 370-385TN 386-397MS 400-427KY 430-459OH 460-479IN ' +
+      '480-499MI 500-528IA 530-549WI 550-567MN 570-577SD 580-588ND 590-599MT 600-629IL 630-658MO 660-679KS ' +
+      '680-693NE 700-714LA 716-729AR 733-733TX 730-749OK 750-799TX 800-816CO 820-831WY 832-838ID 840-847UT ' +
+      '850-865AZ 870-884NM 885-885TX 889-898NV 900-961CA 967-968HI 970-979OR 980-994WA 995-999AK').split(' ');
+    var NAMES = { alabama: 'AL', alaska: 'AK', arizona: 'AZ', arkansas: 'AR', california: 'CA', colorado: 'CO',
+      connecticut: 'CT', delaware: 'DE', florida: 'FL', georgia: 'GA', hawaii: 'HI', idaho: 'ID', illinois: 'IL',
+      indiana: 'IN', iowa: 'IA', kansas: 'KS', kentucky: 'KY', louisiana: 'LA', maine: 'ME', maryland: 'MD',
+      massachusetts: 'MA', michigan: 'MI', minnesota: 'MN', mississippi: 'MS', missouri: 'MO', montana: 'MT',
+      nebraska: 'NE', nevada: 'NV', 'new hampshire': 'NH', 'new jersey': 'NJ', 'new mexico': 'NM', 'new york': 'NY',
+      'north carolina': 'NC', 'north dakota': 'ND', ohio: 'OH', oklahoma: 'OK', oregon: 'OR', pennsylvania: 'PA',
+      'rhode island': 'RI', 'south carolina': 'SC', 'south dakota': 'SD', tennessee: 'TN', texas: 'TX', utah: 'UT',
+      vermont: 'VT', virginia: 'VA', washington: 'WA', 'west virginia': 'WV', wisconsin: 'WI', wyoming: 'WY' };
+    /* Large cities whose name points to one state. Names shared by several (Portland, Columbus) are left out. */
+    var CITIES = { 'new york': 'NY', 'new york city': 'NY', nyc: 'NY', brooklyn: 'NY', manhattan: 'NY',
+      'los angeles': 'CA', 'san diego': 'CA', 'san francisco': 'CA', 'san jose': 'CA', sacramento: 'CA',
+      'long beach': 'CA', oakland: 'CA', 'santa monica': 'CA', 'beverly hills': 'CA', chicago: 'IL', houston: 'TX',
+      dallas: 'TX', austin: 'TX', 'san antonio': 'TX', 'fort worth': 'TX', 'el paso': 'TX', phoenix: 'AZ',
+      scottsdale: 'AZ', tucson: 'AZ', philadelphia: 'PA', pittsburgh: 'PA', miami: 'FL', 'miami beach': 'FL',
+      orlando: 'FL', tampa: 'FL', 'fort lauderdale': 'FL', 'boca raton': 'FL', 'west palm beach': 'FL',
+      sarasota: 'FL', atlanta: 'GA', charlotte: 'NC', raleigh: 'NC', nashville: 'TN', memphis: 'TN', denver: 'CO',
+      boulder: 'CO', seattle: 'WA', boston: 'MA', baltimore: 'MD', detroit: 'MI', minneapolis: 'MN',
+      milwaukee: 'WI', indianapolis: 'IN', cincinnati: 'OH', 'las vegas': 'NV', 'salt lake city': 'UT',
+      'new orleans': 'LA', honolulu: 'HI', albuquerque: 'NM', omaha: 'NE', 'oklahoma city': 'OK', tulsa: 'OK' };
+
+    function hasState(code) {
+      return Array.prototype.some.call(state.options, function (o) { return o.value === code; });
+    }
+
+    function findState(text) {
+      var t = text.trim().replace(/\s+/g, ' ').replace(/[.,]+$/, '');
+      var zip = t.match(/(?:^|[ ,])(\d{3})\d{2}(?:-\d{4})?$/);
+      if (zip) {
+        for (var i = 0; i < ZIPS.length; i++) {
+          if (zip[1] >= ZIPS[i].slice(0, 3) && zip[1] <= ZIPS[i].slice(4, 7)) return ZIPS[i].slice(7);
+        }
+        return '';
+      }
+      var parts = t.split(',');
+      var last = parts.length > 1 ? parts.pop().trim() : '';
+      if (last) {
+        if (NAMES.hasOwnProperty(last.toLowerCase())) return NAMES[last.toLowerCase()];
+        return hasState(last.toUpperCase()) ? last.toUpperCase() : '';
+      }
+      if (CITIES.hasOwnProperty(t.toLowerCase())) return CITIES[t.toLowerCase()];
+      /* "austin tx" without a comma, but not "near me" or "downtown LA" */
+      var end = t.match(/ ([a-z]{2})$/i);
+      var code = end ? end[1].toUpperCase() : '';
+      return code && !/^(LA|IN|OR|ME|HI|OK)$/.test(code) && hasState(code) ? code : '';
+    }
+
+    function syncState() {
+      window.clearTimeout(stateTimer);
+      var text = area.value.trim();
+      if (stateFor !== null && stateFor === text) return; /* the person's own choice stays */
+      var found = findState(text);
+      if (found) {
+        state.value = found;
+        stateFilled = true;
+        stateFor = null;
+        showError(state, '');
+      } else if (stateFilled) {
+        state.value = '';
+        stateFilled = false;
+      }
+      showState(!stateFilled);
+      save();
+    }
+
+    function showState(open) {
+      if (document.activeElement === state) open = true; /* never hide the field in use */
+      stateField.hidden = !open;
+      stateHint.hidden = open;
+      form.querySelector('[data-state-name]').textContent = state.value;
+    }
+
+    /* Waits for a pause in typing, so the field does not come and go with every letter. */
+    var stateTimer;
+    area.addEventListener('input', function () {
+      window.clearTimeout(stateTimer);
+      stateTimer = window.setTimeout(syncState, 500);
+    });
+    state.addEventListener('change', function () {
+      stateFilled = false;
+      stateFor = area.value.trim();
+    });
+    form.querySelector('[data-state-change]').addEventListener('click', function () {
+      stateFilled = false;
+      stateFor = area.value.trim();
+      showState(true);
+      state.focus();
+    });
+
+    /* Bedrooms, bathrooms and must-haves stay folded until asked for. */
+    var detailsAdd = form.querySelector('[data-details-add]');
+    function openDetails() {
+      form.querySelector('[data-details-more]').hidden = false;
+      detailsAdd.hidden = true;
+    }
+    detailsAdd.addEventListener('click', function () {
+      openDetails();
+      document.getElementById('sl-beds').focus();
+    });
+
+    /* "Already have an agent?": Yes offers the agent's name, email and phone, all optional; No hides them. */
     var agentYes = form.querySelector('[data-agent-yes]');
     function syncAgent() {
       var picked = form.querySelector('[data-agent-choice]:checked');
@@ -621,6 +759,15 @@
       });
     });
 
+    /* "Skip for now": goes on without agent details. A Yes already given is kept. */
+    form.querySelector('[data-agent-skip]').addEventListener('click', function () {
+      agentYes.querySelectorAll('input').forEach(function (i) {
+        i.value = '';
+        showError(i, '');
+      });
+      next();
+    });
+
     /* A tap on "No, not yet" goes on by itself. With a keyboard, arrow keys also pick
        a radio, so there the choice waits for Continue. */
     var tapped = false;
@@ -635,11 +782,12 @@
     });
 
     /* Enter goes to the next field. After the last field it continues, but never sends the form:
-       on the last screen it stops on the "Start my search" button. */
+       on the last screen it stops on the "Send me matches" button. */
     form.addEventListener('keydown', function (e) {
       var el = e.target;
       if (e.key !== 'Enter' || e.isComposing || el.tagName !== 'INPUT') return;
       e.preventDefault();
+      if (el === area) syncState();
       var stops = form.querySelectorAll('[data-step="' + current + '"] input, [data-step="' + current + '"] select, ' +
         '[data-step="' + current + '"] .sl-btn');
       for (var i = 0; i < stops.length; i++) {
@@ -735,10 +883,14 @@
           else el.value = v[el.name];
         });
         if (v.agent_phone) openAgentMore();
+        if (v.must_haves || (v.beds && v.beds !== 'Any') || (v.baths && v.baths !== 'Any')) openDetails();
       }
+      syncBudget();
+      if (state.value && state.value !== findState(area.value)) stateFor = area.value.trim();
+      syncState();
       syncAgent();
-      var state = window.history.state;
-      var want = (state && state.searchStep) || 1;
+      var entry = window.history.state;
+      var want = (entry && entry.searchStep) || 1;
       var step = 1;
       while (step < want && step < TOTAL && stepOk(step)) step++;
       return step;
@@ -776,7 +928,7 @@
       if (!e.target.closest('.sl-header')) closeMenu();
     });
 
-    /* "Find a home" links: script.js scrolls to the budget; the tap also lets us open the keyboard. */
+    /* "Start my search" links: script.js scrolls to the budget; the tap also lets us open the keyboard. */
     document.querySelectorAll('a[href="#get-matched"]').forEach(function (a) {
       a.addEventListener('click', function () { price.focus({ preventScroll: true }); });
     });
