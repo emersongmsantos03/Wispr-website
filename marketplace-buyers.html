@@ -25,7 +25,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&family=Public+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="preload" as="image" href="images/buyers-hero.jpg" imagesrcset="images/buyers-hero-800.jpg 800w, images/buyers-hero-1400.jpg 1400w, images/buyers-hero.jpg 2400w" imagesizes="100vw" />
   <link rel="stylesheet" href="index.css?v=20261210a" />
-  <link rel="stylesheet" href="seller.css?v=20261230a" />
+  <link rel="stylesheet" href="seller.css?v=20261230b" />
   <script src="tracking.js?v=20261210a" defer></script>
 </head>
 
@@ -83,7 +83,7 @@
       <div class="sl-hero__body">
         <div class="sl-hero__intro">
           <h1 class="sl-hero__title">Find a home before it hits Zillow.</h1>
-          <p class="sl-hero__lede">Tell us what you're looking for. Our agents know homeowners who'd sell to the right buyer.</p>
+          <p class="sl-hero__lede">Tell us your budget and area. Agents check homes that aren't listed yet.</p>
         </div>
 
         <form class="sl-form" novalidate data-lead-form data-thanks-url="marketplace-buyers-thanks.html" action="https://formsubmit.co/emerson@wisprnetwork.com" method="POST" target="marketplace-submit-frame">
@@ -111,24 +111,22 @@
 
           <!-- 1. Budget, on the page -->
           <div class="sl-price" data-step="1" id="get-matched">
-            <label for="sl-price" class="sl-price__label">What's your top budget? <span>Tap one or type your own.</span></label>
+            <label for="sl-price" class="sl-price__label">What's your top budget? <span>A rough number is fine.</span></label>
             <div class="sl-chips" role="group" aria-label="Quick budgets">
-              <button type="button" data-budget="$300,000" aria-pressed="false">$300K</button>
               <button type="button" data-budget="$500,000" aria-pressed="false">$500K</button>
               <button type="button" data-budget="$750,000" aria-pressed="false">$750K</button>
               <button type="button" data-budget="$1,000,000" aria-pressed="false">$1M</button>
-              <button type="button" data-budget="$1,500,000" aria-pressed="false">$1.5M</button>
-              <button type="button" data-budget="$2,000,000" aria-pressed="false">$2M</button>
+              <button type="button" data-budget="$1,500,000+" aria-pressed="false">$1.5M+</button>
             </div>
-            <input type="text" id="sl-price" name="max_price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="go" />
+            <input type="text" id="sl-price" name="max_price" inputmode="numeric" placeholder="$750,000" pattern="\$\d{1,3}(,\d{3})+\+?" title="Enter the full price, like $850,000" autocomplete="off" required enterkeyhint="go" />
             <button type="button" class="sl-btn" data-step-next>Start my search</button>
-            <p class="sl-note"><span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> is a private network of agents. These homes aren't publicly listed.</p>
+            <p class="sl-note">Takes about a minute. Nothing to sign.</p>
           </div>
 
           <!-- 2. The search -->
           <div class="sl-step" data-step="2" hidden>
             <h2 class="sl-step__title" tabindex="-1">Where do you want to live?</h2>
-            <p class="sl-step__sub">So agents can check for homes that fit, before they're listed.</p>
+            <p class="sl-step__sub">Pick a city, neighborhood or ZIP. You can change it later.</p>
 
             <div class="sl-fields">
               <div class="sl-field">
@@ -175,36 +173,37 @@
               </div>
             </div>
 
-            <button type="button" class="sl-btn" data-step-next>Continue</button>
+            <button type="button" class="sl-btn" data-step-next>Next</button>
           </div>
 
           <!-- 3. Agent -->
           <div class="sl-step" data-step="3" hidden>
-            <h2 class="sl-step__title" tabindex="-1">Already have an agent?</h2>
-            <p class="sl-step__sub">You keep them. We'll invite them to look for homes for you.</p>
+            <h2 class="sl-step__title" tabindex="-1">Already working with an agent?</h2>
+            <p class="sl-step__sub">If you are, you keep them. If not, that's fine too.</p>
 
             <fieldset class="sl-choice">
-              <legend class="visually-hidden">Already have an agent?</legend>
+              <legend class="visually-hidden">Already working with an agent?</legend>
               <div class="sl-choice__opts">
                 <label class="sl-choice__opt">
                   <input type="radio" name="has_agent" value="Yes" data-agent-choice />
-                  <span>Yes, I do</span>
+                  <span>Yes, I have an agent</span>
                 </label>
                 <label class="sl-choice__opt">
                   <input type="radio" name="has_agent" value="No" data-agent-choice />
-                  <span>No, not yet</span>
+                  <span>Not yet</span>
                 </label>
               </div>
             </fieldset>
 
-            <div class="sl-agent" data-agent-yes hidden>
+            <div class="sl-agent" data-agent-yes hidden role="group" aria-labelledby="sl-agent-title">
+              <p class="sl-agent__title" id="sl-agent-title">Who's your agent? <span class="sl-optional">(optional)</span></p>
               <div class="sl-fields">
                 <div class="sl-field">
-                  <label for="sl-agent-name">Agent's name <span class="sl-optional">(optional)</span></label>
+                  <label for="sl-agent-name">Agent's name</label>
                   <input type="text" id="sl-agent-name" name="agent_name" autocomplete="off" disabled enterkeyhint="next" />
                 </div>
                 <div class="sl-field">
-                  <label for="sl-agent-email">Agent's email <span class="sl-optional">(optional)</span></label>
+                  <label for="sl-agent-email">Agent's email</label>
                   <input type="email" id="sl-agent-email" name="agent_email" autocomplete="off" disabled enterkeyhint="done" />
                 </div>
               </div>
@@ -217,14 +216,14 @@
               </div>
             </div>
 
-            <button type="button" class="sl-btn" data-step-next data-agent-next hidden>Continue</button>
+            <button type="button" class="sl-btn" data-step-next data-agent-next hidden>Next</button>
             <button type="button" class="sl-skip" data-agent-skip>Skip for now</button>
           </div>
 
           <!-- 4. Contact -->
           <div class="sl-step" data-step="4" hidden>
-            <h2 class="sl-step__title" tabindex="-1">Where should we send your matches?</h2>
-            <p class="sl-step__sub">We'll reach out when an agent has a home that fits.</p>
+            <h2 class="sl-step__title" tabindex="-1">Last step. Where should we send your matches?</h2>
+            <p class="sl-step__sub" data-match-line>We'll contact you when an agent has a home that fits.</p>
 
             <div class="sl-fields">
               <div class="sl-field">
@@ -232,19 +231,22 @@
                 <input type="text" id="sl-first-name" name="first_name" autocomplete="given-name" required enterkeyhint="next" />
               </div>
               <div class="sl-field">
-                <label for="sl-phone">Phone</label>
-                <input type="tel" id="sl-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone required enterkeyhint="next" />
+                <label for="sl-email">Email</label>
+                <input type="email" id="sl-email" name="email" autocomplete="email" required enterkeyhint="next" />
               </div>
               <div class="sl-field">
-                <label for="sl-email">Email</label>
-                <input type="email" id="sl-email" name="email" autocomplete="email" required enterkeyhint="done" />
+                <label for="sl-phone">Phone <span class="sl-optional">(optional)</span></label>
+                <input type="tel" id="sl-phone" name="phone" autocomplete="tel" inputmode="tel" pattern="\(\d{3}\) \d{3}-\d{4}" title="Enter a 10-digit phone number" data-phone enterkeyhint="done" aria-describedby="sl-phone-hint" />
+                <p class="sl-hint" id="sl-phone-hint">Add it if you'd like a call or text about a match.</p>
               </div>
             </div>
 
-            <label class="sl-consent">
-              <input type="checkbox" id="sl-consent" name="contact_consent" value="Yes" autocomplete="off" required />
+            <label class="sl-consent" data-consent hidden>
+              <input type="checkbox" id="sl-consent" name="contact_consent" value="Yes" autocomplete="off" required disabled />
               <span>I agree that <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> Network, the agent I named or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor may contact me by phone, text and email about homes that match my search. Consent is not required to buy or sell. Message and data rates may apply. <a href="privacy.html">Privacy Policy</a></span>
             </label>
+
+            <p class="sl-note">Only your agent or a <span class="brand-rumr"><span class="brand-wis">wis</span><span class="brand-pr">pr</span></span> advisor will contact you. Nothing to sign to start. <a href="privacy.html">Privacy Policy</a></p>
 
             <button type="submit" class="sl-btn"><span>Send me matches</span></button>
           </div>
@@ -444,6 +446,7 @@
       bar.style.width = (n / TOTAL * 100) + '%';
       live.textContent = n > 1 ? 'Step ' + n + ' of ' + TOTAL : '';
       closeMenu();
+      if (n === TOTAL) matchLine();
       if (n > 1) trackOnce('buyer_step' + n + '_view');
     }
 
@@ -511,7 +514,8 @@
         el.setAttribute('aria-describedby', id);
       } else {
         el.removeAttribute('aria-invalid');
-        el.removeAttribute('aria-describedby');
+        if (el.name === 'phone') el.setAttribute('aria-describedby', 'sl-phone-hint');
+        else el.removeAttribute('aria-describedby');
       }
     }
 
@@ -596,7 +600,8 @@
     var price = document.getElementById('sl-price');
     price.addEventListener('input', function () {
       var d = price.value.replace(/\D/g, '').replace(/^0+/, '').slice(0, 10);
-      price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') : '';
+      var plus = d && /\+$/.test(price.value) ? '+' : ''; /* from the $1.5M+ button */
+      price.value = d ? '$' + d.replace(/\B(?=(\d{3})+(?!\d))/g, ',') + plus : '';
       syncBudget();
     });
 
@@ -729,7 +734,7 @@
       document.getElementById('sl-beds').focus();
     });
 
-    /* "Already have an agent?": Yes offers the agent's name, email and phone, all optional; No hides them. */
+    /* "Already working with an agent?": Yes offers the agent's name, email and phone, all optional; No hides them. */
     var agentYes = form.querySelector('[data-agent-yes]');
     function syncAgent() {
       var picked = form.querySelector('[data-agent-choice]:checked');
@@ -768,8 +773,31 @@
       next();
     });
 
-    /* A tap on "No, not yet" goes on by itself. With a keyboard, arrow keys also pick
-       a radio, so there the choice waits for Continue. */
+    /* Last screen: repeats the area and budget, like "a home that fits Austin under $750,000". */
+    function matchLine() {
+      var budget = price.value;
+      var where = area.value.trim();
+      form.querySelector('[data-match-line]').textContent = 'We\'ll contact you when an agent has a home that fits' +
+        (where && budget ? ' ' + where + (/\+$/.test(budget) ? ' at ' : ' under ') + budget : '') + '.';
+    }
+
+    /* The consent box is only asked for when a phone is given. */
+    var phone = document.getElementById('sl-phone');
+    var consent = document.getElementById('sl-consent');
+    function syncConsent() {
+      var on = !!phone.value.trim();
+      form.querySelector('[data-consent]').hidden = !on;
+      consent.disabled = !on;
+      if (!on) {
+        consent.checked = false;
+        showError(consent, '');
+      }
+    }
+    phone.addEventListener('input', syncConsent);
+    phone.addEventListener('change', syncConsent);
+
+    /* A tap on "Not yet" goes on by itself. With a keyboard, arrow keys also pick
+       a radio, so there the choice waits for Next. */
     var tapped = false;
     var opts = form.querySelector('.sl-choice__opts');
     opts.addEventListener('pointerdown', function () { tapped = true; });
@@ -813,7 +841,7 @@
         if (stepOk(n)) continue;
         e.preventDefault();
         e.stopPropagation();
-        if (!document.getElementById('sl-consent').checked) track('buyer_consent_missing');
+        if (!consent.disabled && !consent.checked) track('buyer_consent_missing');
         if (n !== current) go(n, 'replace');
         stepValid(n);
         return;
@@ -886,6 +914,7 @@
         if (v.must_haves || (v.beds && v.beds !== 'Any') || (v.baths && v.baths !== 'Any')) openDetails();
       }
       syncBudget();
+      syncConsent();
       if (state.value && state.value !== findState(area.value)) stateFor = area.value.trim();
       syncState();
       syncAgent();
